@@ -4,6 +4,8 @@
 
 ## 2026.11.30-66 · Build 42.22.2 single-player
 
+Public release 2026.11.30-66. All 408 downloaded files matched the release package. [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928) · [Verification](publishing/verification-20261130.json)
+
 66 independently selectable patches. This update changes 11 existing entries and adds 14. Enable each upstream prerequisite listed in its guide.
 
 ### Updated

@@ -4,6 +4,8 @@
 
 ## 2026.11.30-66 · B42.22.2 单人
 
+已发布 2026.11.30-66。从 Steam 下载的 408 个文件均与发布包一致。[创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928) · [核验记录](publishing/verification-20261130.json)
+
 本期合集共 66 个可选补丁，更新 11 项，新增 14 项。各项前置见对应说明，可按需启用。
 
 ### 已更新
