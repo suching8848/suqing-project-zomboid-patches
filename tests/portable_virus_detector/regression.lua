@@ -2,6 +2,7 @@ local PREFIX = "UI_SuQingPortableVirusDetector_"
 local DETECTOR = "Gunpart.HeartbeatSensorPlus"
 local WATCH = "Base.WristWatch_Left_DigitalBlack"
 local assertions = 0
+local nextID = 0
 
 local function check(value, message)
     assert(value, message)
@@ -9,7 +10,10 @@ local function check(value, message)
 end
 
 local function newItem(kind, fullType, tag, location)
+    nextID = nextID + 1
     return {
+        id = nextID,
+        getID = function(self) return self.id end,
         kind = kind,
         tags = { [tag or "none"] = true },
         getFullType = function() return fullType end,
@@ -48,6 +52,10 @@ local function newContainer()
             end
             return self.nested and self.nested:getFirstTypeRecurse(fullType)
         end,
+        getFirstEvalRecurse = function(self, predicate)
+            for item in pairs(items) do if predicate(item) then return item end end
+            return self.nested and self.nested:getFirstEvalRecurse(predicate)
+        end,
         getFirstTagEvalRecurse = function(self, tag, predicate)
             for item in pairs(items) do
                 if item:hasTag(tag) and predicate(item) then return item end
@@ -60,11 +68,13 @@ end
 
 local handlers = {}
 local function event(name)
-    return { Add = function(callback) handlers[name] = callback end }
+    return { Add = function(callback) handlers[name] = callback end,
+        Remove = function(callback) if handlers[name] == callback then handlers[name] = nil end end }
 end
 
 Events = { OnFillInventoryObjectContextMenu = event("fill"),
-    OnGameStart = event("load"), OnMainMenuEnter = event("exit") }
+    OnGameStart = event("load"), OnMainMenuEnter = event("exit"),
+    OnPlayerUpdate = event("update"), OnSave = event("save") }
 ItemTag = { DIGITAL = "digital", SCREWDRIVER = "screwdriver" }
 ItemBodyLocation = { LEFT_WRIST = "leftWrist", RIGHT_WRIST = "rightWrist" }
 ISInventoryPane = {}
@@ -78,16 +88,34 @@ local function derive(base)
     return setmetatable(class, { __index = base })
 end
 local function ignore() end
+ISButton = { new = function(_, x, y, w, h, title, target, onclick)
+    return { initialise = ignore, target = target, onclick = onclick }
+end }
+local screenWidth, screenHeight = 1280, 720
+function getTextManager() return {
+    getFontHeight = function() return 14 end, MeasureStringX = function(_, _, text)
+        local labels = string.gsub(text, PREFIX, "")
+        return #labels * 7
+    end
+} end
 ISPanel = {
     derive = derive,
     new = function(class, x, y, width, height)
         return setmetatable({ x = x, y = y, width = width, height = height, visible = true, text = {} }, class)
     end,
     initialise = ignore,
+    setX = function(self, x) self.x = math.max(0, math.min(x, screenWidth - self.width)) end,
+    setY = function(self, y) self.y = math.max(0, math.min(y, screenHeight - self.height)) end,
+    getX = function(self) return self.x end, getY = function(self) return self.y end,
+    isMouseOver = function(self) return self.mx ~= nil end,
+    getMouseX = function(self) return self.mx end, getMouseY = function(self) return self.my end,
+    onMouseUp = ignore, onMouseUpOutside = ignore, addChild = ignore,
     addToUIManager = function(self) panel = self end,
     removeFromUIManager = function(self) if panel == self then panel = nil end end,
     setVisible = function(self, visible) self.visible = visible end,
     drawRect = ignore,
+    drawTextureScaled = function(self, texture) self.drawnGrid = texture end,
+    drawTextRight = function(self, text) self.text[#self.text + 1] = text end,
     drawRectBorder = ignore,
     drawTextCentre = function(self, text) self.text[#self.text + 1] = text end,
     drawText = function(self, text) self.text[#self.text + 1] = text end,
@@ -95,28 +123,36 @@ ISPanel = {
 ISBaseTimedAction = { derive = derive, stop = ignore,
     new = function(class, character) return setmetatable({ character = character }, class) end }
 ISTimedActionQueue = { add = function(action) queued = action end }
-function getText(key)
+function getText(key, ...)
     check(TRANSLATIONS[key], "missing translation " .. key)
+    local args = {...}
+    if #args > 0 then return key .. "|" .. table.concat(args, "|") end
     return key
 end
 function instanceof(item, name) return item.kind == name or (name == "InventoryItem" and item.kind ~= nil) end
 function isClient() return network end
 function isServer() return false end
 function getTimestampMs() return now end
+function getTexture(path) return path end
+function getTimestamp() return math.floor(now / 1000) end
 
 local inventory = newContainer()
 local bag, ground = newContainer(), newContainer()
 inventory.nested = bag
 local player = {
+    data = {},
+    getModData = function(self) return self.data end,
+    getCurrentSquare = function(self) return not self.loading and {} or nil end,
     getInventory = function() return inventory end,
-    getX = function() return 10 end,
+    getX = function(self) return self.x or 10 end,
     getY = function() return 20 end,
     getZ = function() return 2 end,
     isTimedActionInstant = function() return false end,
     isDead = function(self) return self.dead end,
     Say = function(self, line) self.line = line end,
 }
-function getSpecificPlayer() return player end
+local currentPlayer = player
+function getSpecificPlayer() return currentPlayer end
 
 local function zombie(x, y, z, dead)
     return { getX = function() return x end, getY = function() return y end,
@@ -142,7 +178,17 @@ function require(name)
     return loaded[name]
 end
 local Core = require("SuQingPortableVirusDetector/Core")
+local Memory = require("SuQingPortableVirusDetector/Memory")
 assert(loadstring(SOURCES.Menu, "Menu"))()
+player.loading = true
+handlers.load()
+check(handlers.update and not player.data.SuQingPortableVirusRadar, "first entry waits for the player's world square")
+player.loading = false
+handlers.update(player)
+local state = Memory.forPlayer(player)
+check(not handlers.update and #state.entries == 1 and state.entries[1].enabled == false, "old save starts off and records once")
+handlers.load()
+check(#state.entries == 1, "repeated start events do not duplicate history")
 
 local function menu(...)
     local options = {}
@@ -209,19 +255,25 @@ local gunPanel = {}
 HeartbeatSensor = { instance = gunPanel }
 use(enable)
 check(panel and #panel.contacts == 3 and scans == 1, "one scan excludes dead, distant and boundary contacts")
-check(panel.contacts[1].x == 30 and panel.contacts[1].color[3] == 1, "above contact relative position and blue")
-check(panel.contacts[2].y == 2 and panel.contacts[2].color[1] == 1, "same floor red")
-check(panel.contacts[3].color[2] == 1 and panel.contacts[3].color[3] == 1, "below contact cyan")
+check(panel.contacts[1].x == 30 and panel.contacts[1].level == "above", "above contact relative position")
+check(panel.contacts[2].y == 2 and panel.contacts[2].level == "same", "same floor")
+check(panel.nearest == panel.contacts[3] and panel.nearest.dz == -1, "closest horizontal contact across levels")
+check(panel.nearestText == PREFIX .. "Nearest|1.4|" .. PREFIX .. "NE|" .. PREFIX .. "DownFloors|1", "distance, bearing, floor offset")
 check(panel.moveWithMouse, "portable panel can be moved")
 panel:render()
-check(#panel.text == 4, "localized radar title and floor legend render")
+check(panel.drawnGrid == "media/ui/SuQingPortableVirusDetector/RangeGrid.png", "range grid uses the shared texture")
+check(panel.text[1] == PREFIX .. "Title" and panel.text[#panel.text] == "X 10    Y 20    Z 2", "title and entry coordinates rendered")
 panel:update()
 now = 1499
 panel:update()
 check(scans == 1, "scan throttle prevents per-frame scans")
 now = 1500
+panel.mx, panel.my = panel.width / 2 + 30 * 80 / 50, panel.gridY
 panel:update()
 check(scans == 2, "next scan after 500 ms")
+check(panel.hovered == panel.contacts[1] and panel.hoverText == PREFIX .. "Pointed|30.0|" .. PREFIX .. "E|" .. PREFIX .. "UpFloors|1",
+    "pointing to a different dot reports that target in the same scan")
+panel.mx = nil
 local previousPanel = panel
 local disable = menu(watch)
 check(disable.label == PREFIX .. "RadarOff", "right-click label follows radar state")
@@ -239,16 +291,82 @@ ground:Remove(watch)
 inventory:AddItem(watch)
 
 local onRight = newItem("AlarmClockClothing", "Base.WristWatch_Right_DigitalBlack", "digital", "rightWrist")
+use(menu(watch))
+inventory:Remove(watch)
 onRight.data = watch.data
-inventory:AddItem(onRight)
+bag:AddItem(onRight)
 check(Core.isInstalled(onRight), "vanilla wrist replacement can carry the mod data")
-use(menu(onRight))
-check(panel.watch == onRight, "right-wrist replacement opens the HUD")
+now = 3000
+panel:update()
+check(panel.watch == onRight, "right-wrist replacement keeps the active HUD even in a nested bag")
+panel:setX(175)
+panel:setY(207)
+panel:onMouseUpOutside()
+check(state.panelX == 175 and state.panelY == 207, "release after dragging remembers screen coordinates")
+panel:setX(191)
+handlers.save()
+check(state.panelX == 191, "save during drag captures latest position")
 handlers.exit()
-check(not panel, "return to menu clears the HUD")
-use(menu(onRight))
+check(not panel and state.watchId == watch:getID(), "leaving removes UI and retains selected watch")
+player.x = -2.25
 handlers.load()
-check(not panel and menu(onRight).label == PREFIX .. "RadarOn", "load retains installation with radar off")
+check(panel and panel.watch == onRight and panel.x == 191 and panel.y == 207, "reload restores the same watch and HUD position")
+check(#state.entries == 2 and state.entries[2].enabled and state.entries[2].x == -3, "new entry records restored switch and tile")
+check(panel.prevButton.enable and not panel.nextButton.enable, "latest entry selected")
+panel.prevButton.onclick(panel, panel.prevButton)
+check(not panel.prevButton.enable and panel.nextButton.enable and panel.entryIndex == 1, "history navigates backward")
+panel.nextButton.onclick(panel, panel.nextButton)
+check(panel.entryIndex == 2 and panel.entryPosition == "X -3    Y 20    Z 2", "history navigates forward")
+use(menu(onRight))
+handlers.exit()
+handlers.load()
+check(not panel and #state.entries == 3 and not state.entries[3].enabled and state.entries[2].enabled,
+    "explicit off survives reload without changing older records")
+use(menu(onRight))
+local spare = newItem("AlarmClockClothing", WATCH, "digital", "leftWrist")
+spare:getModData().SuQingPortableVirusDetector = true
+inventory:AddItem(spare)
+use(menu(spare))
+check(panel.watch == spare and state.watchId == spare:getID(), "second watch becomes the sole active one")
+handlers.exit()
+inventory:Remove(spare)
+handlers.load()
+check(not panel and state.watchId == nil and not state.entries[4].enabled, "missing selected watch does not activate another")
+use(menu(onRight))
+local samples = { {0,-4,"N"}, {3,-4,"NE"}, {4,0,"E"}, {3,4,"SE"}, {0,4,"S"},
+    {-3,4,"SW"}, {-4,0,"W"}, {-3,-4,"NW"}, {0,0,"Here"} }
+player.x = 10
+for _, sample in ipairs(samples) do
+    zombies = {zombie(10 + sample[1], 20 + sample[2], 4)}
+    now = now + 500
+    panel:update()
+    check(string.find(panel.nearestText, PREFIX .. sample[3] .. "|", 1, true) and panel.nearest.dz == 2, "bearing " .. sample[3])
+end
+zombies = { zombie(13, 24, 0), zombie(7, 16, 2) }
+now = now + 500
+panel:update()
+check(panel.nearest == panel.contacts[2] and panel.nearest.dz == 0, "same distance prefers closest floor")
+zombies = {}
+now = now + 500
+panel:update()
+check(#panel.contacts == 0 and not panel.nearest and panel.nearestText == PREFIX .. "Clear", "empty scan clears stale targets")
+handlers.exit()
+screenWidth, screenHeight = 600, 410
+handlers.load()
+check(panel.x + panel.width <= screenWidth and panel.y + panel.height <= screenHeight, "smaller resolution clamps the restored HUD")
+player.dead = true
+now = now + 500
+panel:update()
+check(not panel and state.watchId == nil, "death shuts down the active radar")
+handlers.exit()
+player.dead = false
+local other = setmetatable({ data = {} }, { __index = player })
+currentPlayer = other
+handlers.load()
+check(not panel and #Memory.forPlayer(other).entries == 1 and #state.entries == 5, "another character has independent history and settings")
+handlers.exit()
 network = true
+handlers.load()
+check(#Memory.forPlayer(other).entries == 1 and not handlers.update, "multiplayer does not write single-player history")
 check(not menu(onRight), "multiplayer menu is disabled")
 return "PASS " .. assertions .. " checks"

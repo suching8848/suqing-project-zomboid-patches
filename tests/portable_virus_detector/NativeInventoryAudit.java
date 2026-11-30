@@ -3,6 +3,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.regex.Pattern;
 import se.krka.kahlua.luaj.compiler.LuaCompiler;
+import se.krka.kahlua.vm.KahluaTable;
 import zombie.Lua.LuaManager;
 import zombie.ZomboidFileSystem;
 import zombie.core.random.RandLua;
@@ -99,6 +100,38 @@ public final class NativeInventoryAudit {
         check(detector.getContainer() == null && !bag.getInventory().contains(detector),
             "native nested container removed exactly the detector");
 
+        run("require = function(name) assert(name == 'SuQingPortableVirusDetector/Core'); return Core end");
+        var memory = LuaCompiler.loadstring(Files.readString(Path.of(args[3])), "Memory", LuaManager.env);
+        var memoryResult = LuaManager.thread.pcall(memory, new Object[0]);
+        check(Boolean.TRUE.equals(memoryResult[0]), "memory module loads into native Lua");
+        LuaManager.env.rawset("Memory", memoryResult[1]);
+        run("""
+            PlayerData = {}
+            Character.getModData = function() return PlayerData end
+            Character.getX = function() return 142.8 end
+            Character.getY = function() return 210.1 end
+            Character.getZ = function() return -1 end
+            local state = Memory.forPlayer(Character)
+            Memory.selectWatch(state, Watch)
+            state.panelX, state.panelY = 231, 318
+            Memory.recordEntry(Character, state, false)
+            Memory.recordEntry(Character, state, true)
+            assert(Memory.findWatch(Character, state) == Watch)
+            """);
+        var playerBytes = ByteBuffer.allocate(8192);
+        ((KahluaTable) LuaManager.env.rawget("PlayerData")).save(playerBytes);
+        playerBytes.flip();
+        var restoredData = LuaManager.platform.newTable();
+        restoredData.load(playerBytes, IsoWorld.WorldVersion);
+        LuaManager.env.rawset("PlayerData", restoredData);
+        run("""
+            local state = Memory.forPlayer(Character)
+            assert(state.panelX == 231 and state.panelY == 318 and state.watchId == Watch:getID())
+            assert(#state.entries == 2 and not state.entries[1].enabled and state.entries[2].enabled)
+            assert(state.entries[2].x == 142 and state.entries[2].y == 210 and state.entries[2].z == -1)
+            assert(type(state.entries[2].time) == 'number')
+            """);
+
         var alarm = (AlarmClockClothing) watch;
         alarm.setHour(16);
         alarm.setMinute(40);
@@ -117,6 +150,9 @@ public final class NativeInventoryAudit {
         changedWrist.copyModData(reloaded.getModData());
         LuaManager.env.rawset("ChangedWrist", changedWrist);
         run("assert(Core.isInstalled(ChangedWrist)); return 'native clothing replacement mod-data copy'");
+        inventory.Remove(watch);
+        bag.getInventory().AddItem(changedWrist);
+        run("assert(Memory.findWatch(Character, Memory.forPlayer(Character)) == ChangedWrist)");
         System.out.println("NATIVE_PORTABLE_VIRUS_DETECTOR PASS " + checks);
     }
 }

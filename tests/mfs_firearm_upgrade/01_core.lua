@@ -27,6 +27,7 @@ local function newItem(fullType, class, tag)
         class = class,
         tag = tag,
         getFullType = function(self) return self.fullType end,
+        getDisplayName = function(self) return self.fullType end,
         getContainer = function(self) return self.container end,
         isBroken = function(self) return self.broken == true end,
     }
@@ -56,6 +57,14 @@ function inventoryMethods:getAllTypeRecurse(fullType)
     if self.bag then
         local nested = self.bag:getAllTypeRecurse(fullType)
         for index = 0, nested:size() - 1 do matches[#matches + 1] = nested:get(index) end
+    end
+    return list(matches)
+end
+
+function inventoryMethods:getItemsFromFullType(fullType)
+    local matches = {}
+    for _, item in ipairs(self.items) do
+        if item.fullType == fullType then matches[#matches + 1] = item end
     end
     return list(matches)
 end
@@ -94,10 +103,19 @@ local function newWeapon(fullType, ammo)
     gun.baseMin, gun.baseMax = 1.7, 2
     gun.min, gun.max = gun.baseMin, gun.baseMax
     gun.baseRange, gun.range = 51, 51
+    gun.hitChance = 50
+    gun.soundRadius, gun.soundVolume = 170, 100
+    gun.baseSoundRadius = 170
+    function gun:getSoundRadius() return self.soundRadius end
+    function gun:setSoundRadius(value) self.soundRadius = math.floor(value) end
+    function gun:getSoundVolume() return self.soundVolume end
+    function gun:setSoundVolume(value) self.soundVolume = math.floor(value) end
+    function gun:getType() return self.fullType:sub(6) end
+    gun.minRange, gun.minRangeRanged, gun.maxSightRange = 0.61, 0.2, 15
     gun.baseWearRoll, gun.wearRoll = 118, 118
     gun.condition, gun.conditionMax = 19, 25
     gun.ammo, gun.loaded, gun.md = ammo or "Base.Bullets9mm", 0, { MFS = "keep" }
-    gun.critChance, gun.critMultiplier, gun.parts = 20, 2, {}
+    gun.critChance, gun.critMultiplier, gun.parts = 20, fullType == "Base.MaoMaoDianLanZhuZui" and 4 or 2, {}
     function gun:IsWeapon() return true end
     function gun:isRanged() return not self.melee end
     function gun:isAimedFirearm() return not self.melee end
@@ -110,6 +128,7 @@ local function newWeapon(fullType, ammo)
             getMaxDamage = function() return self.baseMax end,
             getMaxRange = function() return self.baseRange end,
             getConditionLowerChance = function() return self.baseWearRoll end,
+            getSoundRadius = function() return self.baseSoundRadius end,
         }
     end
     function gun:getModData() return self.md end
@@ -122,6 +141,8 @@ local function newWeapon(fullType, ammo)
     function gun:isContainsClip() return self.clip == true end
     function gun:getCurrentAmmoCount() return self.loaded end
     function gun:getAllWeaponParts() return list(self.parts) end
+    function gun:getHitChance() return self.hitChance end
+    function gun:setHitChance(value) self.hitChance = value end
     function gun:getCriticalChance() return self.critChance end
     function gun:getCriticalDamageMultiplier() return self.critMultiplier end
     function gun:setCriticalChance(value) self.critChance = value end
@@ -148,6 +169,13 @@ local function newWeapon(fullType, ammo)
         end
         self.wearRoll = value
     end
+    function gun:getMinRange() return self.minRange end
+    function gun:setMinRange(value) self.minRange = value end
+    function gun:getMinRangeRanged() return self.minRangeRanged end
+    function gun:setMinRangeRanged(value) self.minRangeRanged = value end
+    function gun:getActiveSight() return self.activeSight end
+    function gun:getMaxSightRange() return self.maxSightRange end
+    function gun:setMaxSightRange(value) self.maxSightRange = value end
     function gun:getMaxRange() return self.range end
     function gun:setMaxRange(value) self.range = value end
     function gun:getMinDamage() return self.min end
@@ -401,4 +429,38 @@ assert(core.getState(unloaded) == 0 and count(bag, metal) == 1 and count(bag, po
 close(unloaded.min, 1.7)
 close(unloaded.max, 2)
 
-MFSUpgradeFixture = { new = fixture, newWeapon = newWeapon, count = count, close = close, metal = metal, polymer = polymer }
+do
+    local tester, weapons = fixture(40, 29)
+    local rifle = weapons:AddItem(newWeapon("Base.MaoMaoDianLanZhuZui", "Base.MaoMaoEnergyBullet"))
+    rifle.baseMin, rifle.baseMax, rifle.baseRange = 2, 3.2, 45
+    rifle.min, rifle.max, rifle.range = 2, 3.2, 45
+    assert(core.isSupported(rifle), "the Nekomata energy rifle is supported")
+    assert(core.getDamageBonus(rifle) == nil, "unupgraded rifle has no upgrade bonus")
+    blocked(tester, rifle, "maomao", 0, "MaoMaoNeedsMax")
+    blocked(player, gun, "maomao", 5, "Unsupported")
+    rifle.ammo = "Base.Bullets9mm"
+    assert(not core.isSupported(rifle), "the Nekomata rifle must use its designated energy ammo")
+    rifle.ammo = "Base.MaoMaoEnergyBullet"
+
+    for level = 0, 4 do
+        assert(core.commit(tester, rifle, "upgrade", level))
+    end
+    assert(core.getState(rifle) == 5)
+    local minBonus, maxBonus = core.getDamageBonus(rifle)
+    close(minBonus, 1)
+    close(maxBonus, 1.6)
+    close(rifle:getMinDamage(), 3)
+    close(rifle:getMaxDamage(), 4.8)
+    close(rifle:getMaxRange(), 67.5)
+    close(rifle:getCriticalDamageMultiplier(), 8)
+    close(rifle:getHitChance(), 50)
+    rifle.failWear = true
+    blocked(tester, rifle, "maomao", 5, "Failed")
+    assert(core.getState(rifle) == 5)
+    close(rifle:getHitChance(), 50)
+    assert(count(weapons, metal) == 10 and count(weapons, polymer) == 8)
+    MFSUpgradeMaoMaoFixture = { tester = tester, rifle = rifle, close = close, inventory = weapons }
+end
+
+MFSUpgradeFixture = { new = fixture, newContainer = newInventory, newItem = newItem, list = list, newWeapon = newWeapon, count = count, close = close, metal = metal, polymer = polymer }
+

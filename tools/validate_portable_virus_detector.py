@@ -64,9 +64,12 @@ def verify(game, workshop, javac, output):
     translations = [json.loads((LUA / f"shared/Translate/{language}/UI.json").read_bytes())
                     for language in ("CN", "EN")]
     assert translations[0].keys() == translations[1].keys()
+    for key in translations[0]:
+        assert sorted(re.findall(r"%\d", translations[0][key])) == sorted(re.findall(r"%\d", translations[1][key])), key
     core_path = LUA / "shared/SuQingPortableVirusDetector/Core.lua"
     sources = {
         "SuQingPortableVirusDetector/Core": core_path.read_text(encoding="utf-8"),
+        "SuQingPortableVirusDetector/Memory": (LUA / "client/SuQingPortableVirusDetector/Memory.lua").read_text(encoding="utf-8"),
         "SuQingPortableVirusDetector/Radar": (LUA / "client/SuQingPortableVirusDetector/Radar.lua").read_text(encoding="utf-8"),
         "Menu": (LUA / "client/SuQingPortableVirusDetectorMenu.lua").read_text(encoding="utf-8"),
     }
@@ -96,7 +99,8 @@ def verify(game, workshop, javac, output):
         report = run([*base_args, "-cp", classpath, "KahluaValidation", script], output, output / f"{name}.log")
         assert result.startswith("PASS ") and f"[true, {result}]" in report
         results[name] = result
-    report = run([*base_args, "-cp", classpath, "NativeInventoryAudit", game, detector_script, core_path],
+    memory_path = LUA / "client/SuQingPortableVirusDetector/Memory.lua"
+    report = run([*base_args, "-cp", classpath, "NativeInventoryAudit", game, detector_script, core_path, memory_path],
                  output, output / "native-inventory.log")
     native = re.search(r"NATIVE_PORTABLE_VIRUS_DETECTOR PASS (\d+)", report)
     assert native, "Missing native inventory result"

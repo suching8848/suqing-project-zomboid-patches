@@ -21,12 +21,27 @@ function getText(key, ...)
     local text = assert(MFSUpgradeTranslations[key], "untranslated key: " .. tostring(key))
     return (text:gsub("%%(%d+)", function(index) return assert(args[tonumber(index)], key) end))
 end
-function getSpecificPlayer(index) if index == 0 then return player end end
+local menuPlayer = player
+function getSpecificPlayer(index) if index == 0 then return menuPlayer end end
 function getItemNameFromFullType(fullType) return fullType end
 
 local fill
-Events = { OnFillInventoryObjectContextMenu = { Add = function(listener) fill = listener end } }
+local sightUpdate
+Events = {
+    OnFillInventoryObjectContextMenu = { Add = function(listener) fill = listener end },
+    OnPlayerUpdate = { Add = function(listener) sightUpdate = listener end },
+    OnEquipPrimary = { Add = function(listener) assert(listener == sightUpdate) end },
+    OnPlayerDeath = { Add = function(listener) assert(listener == sightUpdate) end },
+}
 ISInventoryPane = { getActualItems = function(items) return items end }
+local accessible = {}
+ISInventoryPaneContextMenu = {
+    getContainers = function(character)
+        assert(character == menuPlayer)
+        return fixture.list(accessible)
+    end,
+}
+
 ISToolTip = {
     new = function()
         return { initialise = function(self) self.initialised = true end }
@@ -66,7 +81,7 @@ local function newContext()
 end
 
 require("SuQingMFSFirearmUpgradeMenu")
-assert(fill, "inventory context menu callback was not registered")
+assert(fill and sightUpdate, "inventory and sight callbacks must be registered")
 
 local function options(items)
     local context = newContext()
@@ -94,6 +109,8 @@ assert(upgrade.toolTip.description:find("×2.20", 1, true))
 assert(upgrade.toolTip.description:find("51.00 tiles", 1, true))
 assert(upgrade.toolTip.description:find("56.10 tiles", 1, true))
 assert(upgrade.toolTip.description:find("1/118 → 1/131", 1, true))
+assert(upgrade.toolTip.description:find("170 tiles (100%) → 153 tiles (90%)", 1, true))
+assert(upgrade.toolTip.description:find("Audible gunshot volume 100% → 98%", 1, true))
 assert(upgrade.toolTip.description:find(fixture.metal, 1, true))
 assert(upgrade.toolTip.description:find("Base.Screwdriver", 1, true))
 
@@ -116,6 +133,7 @@ fixture.close(gun.critChance, 40)
 fixture.close(gun.critMultiplier, 2.2)
 fixture.close(gun.range, 56.1)
 assert(gun.wearRoll == 131 and gun.condition == 19)
+assert(gun:getSoundRadius() == 153, "MFS reads the upgraded radius immediately")
 assert(player.lastMessage == getText(prefix .. "Upgraded", "1"))
 assert(fixture.count(inventory, fixture.metal) == 0 and fixture.count(inventory, fixture.polymer) == 0)
 
@@ -137,6 +155,7 @@ fixture.close(gun.critChance, 20)
 fixture.close(gun.critMultiplier, 2)
 fixture.close(gun.range, gun.baseRange)
 assert(gun.wearRoll == 118 and gun.condition == 19)
+assert(gun:getSoundRadius() == 170, "clearing an old upgrade restores radius after an ammo-family change")
 assert(fixture.count(inventory, fixture.metal) == 0 and fixture.count(inventory, fixture.polymer) == 0)
 
 gun.ammo = 'Base.Bullets9mm'
@@ -150,6 +169,7 @@ gun.chambered = false
 local function dryTowel(uses)
     local towel = { class = "DrainableComboItem", fullType = "Base.BathTowel", uses = uses }
     function towel:getFullType() return self.fullType end
+    function towel:getDisplayName() return self.fullType end
     function towel:getCurrentUses() return self.uses end
     function towel:setCurrentUses(value) self.uses = value end
     function towel:getContainer() return self.container end
@@ -246,3 +266,132 @@ assert(core.getState(gun) == 0 and gun.wearRoll == 118)
 maintenanceBlocked("FullCondition")
 gun.condition = 24
 maintenanceBlocked("DryTowel")
+
+local ordinaryPlayer, _, ordinaryGun = fixture.new(30, 21)
+menuPlayer = ordinaryPlayer
+for level = 0, 4 do
+    assert(core.commit(ordinaryPlayer, ordinaryGun, "upgrade", level))
+end
+local ordinaryOptions = options({ ordinaryGun })[2].submenu.options
+assert(#ordinaryOptions == 2 and ordinaryOptions[1].label == getText(prefix .. "AtMaxLevel"))
+assert(ordinaryOptions[2].label == getText(prefix .. "Reset"))
+
+-- The cat-specific option uses the normal timed action and costs one +5 upgrade.
+local cat = MFSUpgradeMaoMaoFixture
+local catRifle = cat.rifle
+menuPlayer = cat.tester
+menuPlayer.isTimedActionInstant, menuPlayer.Say = player.isTimedActionInstant, player.Say
+catRifle.setJobType, catRifle.setJobDelta, catRifle.getContainer = gun.setJobType, gun.setJobDelta, gun.getContainer
+local catOptions = options({ catRifle })[2].submenu.options
+assert(#catOptions == 3 and catOptions[1].notAvailable)
+local maoMao = catOptions[2]
+assert(maoMao.label == getText(prefix .. "MaoMao"))
+assert(maoMao.toolTip.description:find("10/10", 1, true))
+assert(maoMao.toolTip.description:find("8/8", 1, true))
+assert(maoMao.toolTip.description:find("6.00–9.60", 1, true))
+assert(maoMao.toolTip.description:find("0.00–800.00", 1, true))
+assert(maoMao.toolTip.description:find("×8.00", 1, true))
+assert(maoMao.toolTip.description:find("50% → 90%", 1, true))
+local catAction = choose(maoMao)
+assert(catAction.maxTime == 90)
+catAction:start()
+assert(catRifle.jobType == getText(prefix .. "MaoMaoWorking"))
+assert(catAction:complete())
+assert(menuPlayer.lastMessage == getText(prefix .. "MaoMaoDone"))
+fixture.close(catRifle:getMinDamage(), 6)
+fixture.close(catRifle:getMaxDamage(), 9.6)
+fixture.close(catRifle:getMinRange(), 0)
+fixture.close(catRifle:getMinRangeRanged(), 0)
+fixture.close(catRifle:getMaxRange(), 800)
+fixture.close(catRifle:getMaxSightRange(), 800)
+fixture.close(catRifle:getHitChance(), 90)
+assert(not catAction:complete() and menuPlayer.lastMessage == getText(prefix .. "Error_MaoMaoAlready"))
+assert(fixture.count(cat.inventory, fixture.metal) == 0 and fixture.count(cat.inventory, fixture.polymer) == 0)
+assert(options({ catRifle })[2].submenu.options[2].notAvailable)
+
+
+-- GFL2 uses the same right-click and timed-action path as other upgrades.
+do
+    local specialPlayer, specialInventory = fixture.new(0, 0)
+    menuPlayer = specialPlayer
+    menuPlayer.isTimedActionInstant, menuPlayer.Say = player.isTimedActionInstant, player.Say
+    local rifle = specialInventory:AddItem(fixture.newWeapon("GFL2.NightRoaming", "Base.308Bullets"))
+    rifle.setJobType, rifle.setJobDelta, rifle.getContainer = gun.setJobType, gun.setJobDelta, gun.getContainer
+    local powder = { uses = 2, class = "DrainableComboItem", fullType = "Base.GunPowder" }
+    function powder:getFullType() return "Base.GunPowder" end
+    function powder:getContainer() return self.container end
+    function powder:getCurrentUses() return self.uses end
+    function powder:getCurrentUsesFloat() return self.uses end
+    function powder:Use() self.uses = self.uses - 1 end
+    local powderBox = fixture.newContainer()
+    function powderBox:getType() return "crate" end
+    powderBox:AddItem(powder)
+    accessible = { powderBox }
+    local actions = options({rifle})[2].submenu.options
+    assert(#actions == 2 and actions[2].label == getText(prefix .. "Gfl2"))
+    assert(actions[2].toolTip.description:find("Base.GunPowder", 1, true))
+    assert(not actions[2].toolTip.description:find("Base.Hammer", 1, true))
+    assert(actions[2].toolTip.description:find("50% → 100%", 1, true))
+    assert(not actions[2].notAvailable, actions[2].toolTip.description)
+    local action = choose(actions[2])
+    assert(action.maxTime == 90)
+    action:start()
+    assert(rifle.jobType == getText(prefix .. "Gfl2Working"))
+    assert(action:complete() and powder.uses == 1)
+    assert(specialPlayer.lastMessage == getText(prefix .. "Gfl2Done"))
+    local upgraded = options({rifle})[2]
+    assert(upgraded.label:find(getText(prefix .. "Gfl2"), 1, true))
+    assert(upgraded.submenu.options[2].notAvailable)
+    assert(upgraded.submenu.options[3].label == getText(prefix .. "Reset"))
+    assert(choose(upgraded.submenu.options[3]):complete())
+    assert(not core.isGfl2Upgraded(rifle) and powder.uses == 1)
+    assert(powder:getContainer() == powderBox)
+    accessible = {}
+end
+
+
+-- Normal right-click action uses the live crafting container list.
+do
+    local actor, inv, firearm = fixture.new(1, 0)
+    actor.Say, actor.isTimedActionInstant = player.Say, player.isTimedActionInstant
+    actor.setMetabolicTarget = player.setMetabolicTarget
+    firearm.setJobType, firearm.setJobDelta, firearm.getContainer = gun.setJobType, gun.setJobDelta, gun.getContainer
+    menuPlayer = actor
+    local box, floor, hidden = fixture.newContainer(), fixture.newContainer(), fixture.newContainer()
+    function box:getType() return "crate" end
+    function floor:getType() return "floor" end
+    function hidden:getType() return "bag" end
+    local pocket = inv:getAllTypeRecurse(fixture.metal):get(0)
+    local metal = box:AddItem(fixture.newItem(fixture.metal))
+    local polymer = box:AddItem(fixture.newItem(fixture.polymer))
+    floor:AddItem(fixture.newItem(fixture.metal))
+    floor:AddItem(fixture.newItem(fixture.polymer))
+    hidden:AddItem(fixture.newItem(fixture.metal))
+    hidden:AddItem(fixture.newItem(fixture.polymer))
+    box.bag = hidden
+
+    accessible = { inv, floor }
+    assert(options({firearm})[2].submenu.options[1].notAvailable)
+    accessible = { inv, floor, box, box }
+    local entry = options({firearm})[2].submenu.options[1]
+    assert(entry.toolTip.description:find(getText(prefix .. "Components"), 1, true))
+    assert(not entry.notAvailable)
+    local work = choose(entry)
+    accessible = { inv, floor }
+    assert(not work:complete())
+    assert(inv:contains(pocket, true) and box:contains(metal) and box:contains(polymer))
+    assert(core.getState(firearm) == 0)
+
+    accessible = { inv, box, box }
+    box.failRemoval = polymer
+    assert(not choose(options({firearm})[2].submenu.options[1]):complete())
+    assert(inv:contains(pocket, true) and box:contains(metal) and box:contains(polymer), "rollback restores both origins")
+    assert(core.getState(firearm) == 0)
+    box.failRemoval = nil
+    assert(choose(options({firearm})[2].submenu.options[1]):complete())
+    assert(core.getState(firearm) == 1 and not inv:contains(pocket, true))
+    assert(not box:contains(metal) and not box:contains(polymer))
+    assert(#floor.items == 2 and #hidden.items == 2)
+    accessible = {}
+    menuPlayer = player
+end

@@ -91,5 +91,20 @@
     "steamcmd_anonymous_download": true,
     "every_downloaded_file_sha256_matches_frozen_content": true,
     "existing_title_preview_gallery_tags_visibility_dependencies_preserved": true
+  },
+  "additional_offline_regressions": {
+    "firearm_upgrade": {
+      "summary": "PASS: 4 Lua files, 5 suites, 69 CN/EN keys",
+      "engines": [
+        "Lua 5.1",
+        "game Kahlua",
+        "PZO-agent Kahlua"
+      ]
+    },
+    "portable_virus_detector": {
+      "vanilla_checks": 266,
+      "cleanui_checks": 266,
+      "native_inventory_checks": 13
+    }
   }
 }
