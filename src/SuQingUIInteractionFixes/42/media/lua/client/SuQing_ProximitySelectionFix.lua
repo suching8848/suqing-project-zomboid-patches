@@ -8,7 +8,7 @@ local M = SuQingUIInteractionFixes.proximitySelection or {}
 SuQingUIInteractionFixes.proximitySelection = M
 if M.loaded then return end
 M.loaded = true
-M.version = "1.0.5"
+M.version = "1.0.6"
 M.enabled = true
 M.stats = { captured = 0, restored = 0, invalidated = 0 }
 
@@ -194,7 +194,7 @@ local function install()
     local branchName = type(branch) == "string" and branch:gsub("\\", "/"):match("/([^/]+)/?$")
     local reviewedBranch = branchName == "42.19" or branchName == "42.22"
     local reviewedRecent = reviewedBranch
-        and (cleanVersion == "2.10.5" or cleanVersion == "2.10.6" or cleanVersion == "2.10.7")
+        and (cleanVersion == "2.10.5" or cleanVersion == "2.10.6" or cleanVersion == "2.10.7" or cleanVersion == "2.10.8")
     if cleanVersion ~= "2.10.3" and cleanVersion ~= "2.10.4" and not reviewedRecent then
         print("[SuQing UI Interaction] proximity selection inactive; unreviewed CleanUI version or branch")
         return
@@ -207,7 +207,7 @@ local function install()
     if not ISInventoryPane or type(ISInventoryPane.refreshContainer) ~= "function"
         or type(ISInventoryPane.renderdetails) ~= "function" then return end
 
-    if cleanVersion == "2.10.7" and not knownClosure(rawget(ISInventoryPane, "_cleanUIOwnRenderdetails"),
+    if (cleanVersion == "2.10.7" or cleanVersion == "2.10.8") and not knownClosure(rawget(ISInventoryPane, "_cleanUIOwnRenderdetails"),
         "CleanUI", cleanVersion, "isui/isinventorypane.lua") then
         print("[SuQing UI Interaction] proximity selection inactive; unreviewed CleanUI base renderer")
         return

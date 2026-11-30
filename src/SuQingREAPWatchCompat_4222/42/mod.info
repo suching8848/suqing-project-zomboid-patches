@@ -1,0 +1,10 @@
+name=SuQing's REAP Vambrace and Digital Watch Compatibility
+namezh=蘇清的 REAP 护臂电子表兼容补丁
+id=SuQingREAPWatchCompat_4222
+author=蘇清
+modversion=0.1.0
+versionMin=42.22.2
+versionMax=42.22.2
+require=4123567854998
+description=Wear a digital watch with both REAP tactical vambraces. Corrects their left/right names. Build 42.22.2 single-player.
+descriptionzh=双侧 REAP 战术护臂可以和电子表一起佩戴，并修正左右名称。适用 B42.22.2 单人。

@@ -1,0 +1,44 @@
+{
+  "SuQingTailorFantasy_4222": {
+    "version": "0.2.0",
+    "sha256": {
+      "42/media/lua/shared/Translate/CN/ItemName.json": "909f7fdee264ce3b72693fd8f41142e857b3b0e784ef48e4cbd8cb4605278b44",
+      "42/media/lua/shared/Translate/CN/Mod.json": "2e36c2a7eaaf4d856926be1ccbe5a813b1d480449dec29e8211797a6477c42d3",
+      "42/media/lua/shared/Translate/CN/Recipes.json": "c80b1f08a96d9bb6764ac8674bb3b3354066ace89080a48587b8c3679bf394a3",
+      "42/media/lua/shared/Translate/EN/ItemName.json": "4ce8aca1bdcd2d31cb972092093bf6bd78a022319f39547b7cc8b93b4778c9d9",
+      "42/media/lua/shared/Translate/EN/Mod.json": "9eb638a060852291a47f99a6e6047a78b772dc8e077e838c22a4477381de4cfb",
+      "42/media/lua/shared/Translate/EN/Recipes.json": "3671e177fa92cd7ea4fe30724dcf9195037f26917928c70002157688addb0e91",
+      "42/media/scripts/SQTFW_Items.txt": "ba01b6bd3739b9b993d308d39fb6e8fcd44a144ebfb22bcb37f1638ca2e526bc",
+      "42/media/scripts/SQTFW_Recipes.txt": "c74891ca6e26f40267ab2ce29e939ac99827df5ca0b22e77cd6f90c9efb55b83",
+      "42/mod.info": "9930e7ca51159452cbc95ac743888c4061b33b9c55b0bf5906e071fc1d62a50e"
+    }
+  },
+  "SuQingTailorTwoDimension_4222": {
+    "version": "0.2.0",
+    "sha256": {
+      "42/media/lua/shared/Translate/CN/ItemName.json": "5bf587247e3c57b32ae6e10886baae3f87cac82426b10abf67c065a8b1057296",
+      "42/media/lua/shared/Translate/CN/Mod.json": "be607f829a4e0e93efe31a244edb19799ff2c28c528b60043f11e8babe24485e",
+      "42/media/lua/shared/Translate/CN/Recipes.json": "1658794436dc5b76a01a837e775e245f3dd48357bccb115a4910534f75ca80d5",
+      "42/media/lua/shared/Translate/EN/ItemName.json": "9f28f370529258f60e2430f753713243e5f527c84309af1af1d0b42db73470a9",
+      "42/media/lua/shared/Translate/EN/Mod.json": "255db6f102d15912b4c7ed0c56e4fb41ca1d097ba9fee8d84702d11f3582ad48",
+      "42/media/lua/shared/Translate/EN/Recipes.json": "aa444971a83174dd6f1f239c7fc6503adb830312b943521bf15fb48e34348cf4",
+      "42/media/scripts/SQTTDW_Items.txt": "3ddfaea3cc1a5115a405ea29cd59fc5141822a9998398913ca0de820f098e5b4",
+      "42/media/scripts/SQTTDW_Recipes.txt": "62343147be29daa58a59f59a7e79f2f0384d4fd32a8bf17dd395dbbef79d3e32",
+      "42/mod.info": "3c70abe348a96e131e48ac171a8b9977d25eb6518d389903b962939158c4f8ab"
+    }
+  },
+  "SuQingTailorPrimitive_4222": {
+    "version": "0.2.0",
+    "sha256": {
+      "42/media/lua/shared/Translate/CN/ItemName.json": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+      "42/media/lua/shared/Translate/CN/Mod.json": "f42206363206a05f6063a46764a808b8b8f603315ab1db5cfd3e26237436e11c",
+      "42/media/lua/shared/Translate/CN/Recipes.json": "f7cac2f425b4f94a52220961355654246cc6f9c5a8561e75c8e872da64f430c8",
+      "42/media/lua/shared/Translate/EN/ItemName.json": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+      "42/media/lua/shared/Translate/EN/Mod.json": "778fa5821cc824978ac3b2c075783cf4d790dd0b88dda830d7449bf88ac5ad06",
+      "42/media/lua/shared/Translate/EN/Recipes.json": "84514d50535b42d16a26382e723227fb2fca505b52536492e86550ed0fcdecd5",
+      "42/media/scripts/SQTPR_Items.txt": "1e435a79ef764564ed0533b80e1bf4bbce5f769405244fedb36fec7d29c1e647",
+      "42/media/scripts/SQTPR_Recipes.txt": "8fe6bc5983043d4d629382df818e58d001319e0823b696ae88d6fbad06d88433",
+      "42/mod.info": "3fea7a3feb576b56fdfe6d42d8c498709ab2d9b1361ea94040535059966f5556"
+    }
+  }
+}

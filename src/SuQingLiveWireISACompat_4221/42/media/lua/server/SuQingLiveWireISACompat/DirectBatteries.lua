@@ -14,14 +14,18 @@ local function replaceOnce(source, before, after)
 end
 
 function Direct.patch(native, version, gate, isa, mark, ready)
-    if version ~= "2.1.4" and version ~= "2.1.5" and version ~= "2.1.6" and version ~= "2.1.8" and version ~= "2.2.0" then return native end
+    if version ~= "2.1.4" and version ~= "2.1.5" and version ~= "2.1.6" and version ~= "2.1.8" and version ~= "2.2.0" and version ~= "2.2.1"
+        and version ~= "2.3.0" and version ~= "2.3.1" and version ~= "2.3.2" then return native end
 
     local source, path = gate.batterySource(version)
     local mod = "batman_LiveWire"
     assert(source and gate.fromMod(native.entry, mod, path)
         and gate.fromMod(native.restore, mod, path)
         and gate.fromMod(native.snapshot, mod, path), "unreviewed LiveWire battery entry points")
-    local adapter = { capacity = isa.effectiveCapacityKWh, mark = mark }
+    local adapter = {
+        capacity = isa.effectiveCapacityKWh, mark = mark,
+        energy = isa.energy, setEnergy = isa.setEnergy,
+    }
 
     function adapter.ah(item)
         if ready() and models[item:getFullType()] then return isa.ratedAh(item) end
@@ -59,8 +63,9 @@ function Direct.patch(native, version, gate, isa, mark, ready)
         [[local isaAh = Direct.ah(it)
             local cond = isaAh and it:getCondition() or Batteries.condition(it)
             local cap = isaAh and Direct.capacity(isaAh, cond) or Batteries.capacity(it:getFullType(), cond)
+            local readEnergy = isaAh and Direct.energy or Batteries.energy
             entries[#entries + 1] = Batteries.entry(bank, it:getFullType(), Direct.id(it), cond,
-                cap > 0 and Batteries.energy(it, cap) / cap or 0,
+                cap > 0 and readEnergy(it, cap) / cap or 0,
                 not isaAh and it:getModData()[Batteries.CYCLES_KEY] or nil, it, isaAh)]])
     source = replaceOnce(source, [[local it = e.item
         if it then]], [[local it = e.item
@@ -68,7 +73,7 @@ function Direct.patch(native, version, gate, isa, mark, ready)
             slots[#slots].isaAh = e.isaAh
             if it and warm > 0 then
                 local oldFraction = it:getCurrentUsesFloat()
-                Batteries.setEnergy(it, e.charge, warm)
+                Direct.setEnergy(it, e.charge, warm)
                 Direct.mark(it)
                 if math.abs(it:getCurrentUsesFloat() - oldFraction) >= 0.005 then sendItemStats(it) end
             end
@@ -79,7 +84,7 @@ function Direct.patch(native, version, gate, isa, mark, ready)
             if s.model == it:getFullType() and Direct.ah(it) == s.isaAh and it:getCondition() == s.cond then
                 local cap = Direct.capacity(s.isaAh, s.cond)
                 if cap > 0 then
-                    Batteries.setEnergy(it, LiveWire.clamp(s.charge or 0, 0, 1) * cap, cap)
+                    Direct.setEnergy(it, LiveWire.clamp(s.charge or 0, 0, 1) * cap, cap)
                     Direct.mark(it)
                     sendItemStats(it)
                 end

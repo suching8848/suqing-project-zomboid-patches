@@ -1,0 +1,11 @@
+name=SuQing's Tailor's Bench VGE Simplified Chinese Patch
+namezh=蘇清的裁缝工作台 VGE 简中补丁
+id=SuQingTailorVGE_CN_4222
+author=SuQing
+modversion=1.0.0
+versionMin=42.22
+versionMax=42.22
+require=TerziMasasi_VGE
+loadModAfter=TerziMasasi_VGE,SuQingTerziMasasiCN_4222,B42Trans_CN,B42ModTrans_CN,GardeniaTranslate_CN
+description=Simplified Chinese item and recipe names for Fingolfin's Vanilla Gear Expanded patch for Tailor's Bench.
+descriptionzh=补充裁缝工作台原版装备扩展适配的简中物品与配方名称。

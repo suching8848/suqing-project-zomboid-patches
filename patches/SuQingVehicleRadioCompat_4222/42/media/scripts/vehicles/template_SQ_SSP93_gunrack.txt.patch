@@ -1,0 +1,12 @@
+--- a/42/media/scripts/vehicles/template_SQ_SSP93_gunrack.txt
++++ b/42/media/scripts/vehicles/template_SQ_SSP93_gunrack.txt
+@@ -1,7 +1,7 @@
+ module Base
+ {
+-	template vehicle DAMNGunrack
++	template vehicle SSP93Gunrack
+ 	{
+-		part DAMNGunrack
++		part SSP93Gunrack
+ 		{
+ 			category = bodywork,

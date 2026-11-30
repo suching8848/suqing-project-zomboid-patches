@@ -1,10 +1,10 @@
 # 蘇清的提示框与融合物品栏修复
 
-1.0.5 恢复 CleanUI 2.10.7 融合物品栏的近邻容器选区和 Shift 连选。在未验证的函数来源下保留原行为。原版 Kahlua 的两个 CleanUI 分支分别通过 30 和 25 场景，各 89 项断言。游戏内选取与拖动待复测。
+**1.0.6 · 2026-11-30**
 
-1.0.5 restores proximity container selection and Shift range selection with reviewed CleanUI 2.10.7 renderers. The two native Lua fixtures passed 30 and 25 scenarios, each with 89 assertions. Selection and dragging still need gameplay verification.
+CleanUI 2.10.8 背包选区与 Shift 连选 适用范围与依赖按本版 mod.info。游戏内验收按各项记录。
 
-## 先前版本记录 / Earlier release notes
+Inventory selection and Shift ranges with CleanUI 2.10.8 See the current mod.info for prerequisites and supported builds. Gameplay checks are tracked per feature.
 
 
 SuQing's Tooltip and Proximity Selection Fixes 1.0.1
@@ -40,3 +40,21 @@ In-game UI and mouse input await user validation.
 在 42.19 和 42.22 分支恢复附近容器融合列表的选区和 Shift 起点。启用 Snake Utils 时保留 CleanUI 自己的渲染器。B42.21.0 和 B42.22.2 各通过 89 条离线断言，待游戏内验收。
 
 Restores selection and Shift anchors in the Proximity Inventory list for CleanUI 2.10.5 branches 42.19 and 42.22. When Snake Utils is active, CleanUI retains control of its renderer. B42.21.0 and B42.22.2 each passed 89 offline assertions. In-game testing is pending.
+
+## 1.0.4 · CleanUI 2.10.6
+
+恢复 42.19 和 42.22 分支的融合物品栏选区保持及 Shift 起点。适配 CleanUI 与 Has Been Read 的绘制挂钩，拼音与 Neat 的已核对组合仍显示阅读及收集标记。两个游戏版本各通过 89 条基础离线断言，并通过阅读标记重绑定回归。游戏内选区和标记显示待验收。
+
+Restores Proximity Inventory selection and Shift anchors for CleanUI 2.10.6 branches 42.19 and 42.22. Preserves Has Been Read overlays in the reviewed Pinyin and Neat chains. Each game version passed 89 core offline assertions plus overlay rebind checks. In-game selection and markers await testing.
+
+## 1.0.5 · CleanUI 2.10.7
+
+恢复 42.19 和 42.22 分支的融合物品栏选区、展开行和 Shift 起点。适配前核对 CleanUI 基础渲染器来源，沿用新版原生阅读标记回调。B42.21.0 与 B42.22.2 各通过 89 条基础离线断言，并通过拼音与 Neat 的阅读标记联合检查。进档后的选区与标记显示待验收。
+
+Restores Proximity Inventory selections, expanded rows and Shift anchors for CleanUI 2.10.7 branches 42.19 and 42.22. Checks the source of CleanUI's base renderer and uses its native reading marker callback. B42.21.0 and B42.22.2 each passed 89 core offline assertions and combined reading marker checks with the reviewed Pinyin and Neat chains. In-game selection and markers await testing.
+
+## 1.0.6 · CleanUI 2.10.8
+
+恢复 42.19 和 42.22 分支的融合物品栏选区、展开子行和 Shift 连选起点，两版各通过 89 条核心离线断言。正式档已部署，游戏内验收待完成。
+
+Restores Proximity Inventory selections, expanded rows and Shift anchors on branches 42.19 and 42.22. Each game build passed 89 core offline assertions. Installed in the local single-player setup. Gameplay testing is pending.

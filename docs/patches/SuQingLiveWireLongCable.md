@@ -1,5 +1,30 @@
 # 蘇清的 Live Wire 长距离接电 / SuQing's Live Wire Long Cable
 
+**0.1.0-rc.11 · 2026-11-30**
+
+LiveWire 2.3.2 远距离布线 适用范围与依赖按本版 mod.info。游戏内验收按各项记录。
+
+Long cable connections in LiveWire 2.3.2 See the current mod.info for prerequisites and supported builds. Gameplay checks are tracked per feature.
+
+
+## 0.1.0-rc.11 · LiveWire 2.3.2
+
+恢复长距离接电及已安装设备的恢复流程。 适用 B42.22.2 单人档，游戏内待验收。
+
+Restores long-distance wiring and recovery of placed devices. Targets B42.22.2 single-player. In-game acceptance is pending.
+
+## 0.1.0-rc.10
+
+适配 LiveWire 2.3.0。核对新版核心，沿用现有接线距离、结算和设备恢复。单人档离线验证，游戏内待验收。
+
+LiveWire 2.3.0 compatibility. Verifies the new core for existing cable ranges, material accounting and device recovery. Offline single-player checks completed. In-game acceptance is pending.
+
+## 0.1.0-rc.9
+
+支持 LiveWire 2.2.1 的已核对源码，保留 2.2.0 和既有版本的兼容规则。长线接电、线材结算与设备重载沿用原有逻辑。本机游戏内验收待完成。
+
+Supports the verified LiveWire 2.2.1 sources and retains compatibility with 2.2.0 and earlier reviewed versions. Long wiring, material accounting and device recovery follow the existing behavior. In-game acceptance is pending.
+
 ## 0.1.0-rc.8
 
 适配 LiveWire 2.2.0 的接线与设备恢复。继续由原生事务扣线、返还旧线及同步设备，长线范围仍适用于原有 LiveWire 设备。

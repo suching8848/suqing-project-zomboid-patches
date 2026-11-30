@@ -1,0 +1,11 @@
+--- a/42/media/scripts/vehicles/93mustangSVTcobraR.txt
++++ b/42/media/scripts/vehicles/93mustangSVTcobraR.txt
+@@ -444,7 +444,7 @@
+ 				scale = 1.0,
+ 			}
+ 
+-			itemType = Radio.HamRadio2,
++			itemType = Base.HamRadio2,
+ 		}
+ 
+ 		template = Headlight,

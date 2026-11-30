@@ -1,10 +1,11 @@
 # 蘇清的批量转移库存刷新优化补丁 / SuQing’s Bulk Transfer Inventory Refresh Optimization Patch
 
-1.2.6 修复 CleanUI 2.10.7 批量转移的库存刷新，保留默认库存转移规则和原生回退。适配已审查的 42.19 和 42.22 分支。原版 Kahlua 两份分支各通过 210 场景、1,053 项断言，包括与搜索、近邻容器选区和冷藏显示的联动。游戏内启动已确认，实际库存操作待复测。
+**1.2.7 · 2026-11-30**
 
-1.2.6 restores bulk transfer inventory refresh with the reviewed CleanUI 2.10.7 branches for B42.19 and B42.22. Each branch passed 210 offline scenarios and 1,053 assertions. Startup is verified in game. Transfer behavior should be checked with each enabled inventory integration.
+CleanUI 2.10.8 批量转移刷新合并 适用范围与依赖按本版 mod.info。游戏内验收按各项记录。
 
-## 先前版本记录 / Earlier release notes
+Batch inventory transfer refreshes with CleanUI 2.10.8 See the current mod.info for prerequisites and supported builds. Gameplay checks are tracked per feature.
+
 
 [返回总目录 / Back to index](../../README.md) · [English overview](../../README.en.md)
 
@@ -12,8 +13,8 @@
 | --- | --- |
 | Mod ID | `Codex_InventoryTransferPerformance_4221` |
 | 文件夹 / Folder | `InventoryTransferPerformance_4221_Local` |
-| 版本 / Version | `1.2.2` |
-| 适用 / Target | Project Zomboid Build 42.21; single-player scope |
+| 版本 / Version | `1.2.7` |
+| 适用 / Target | Project Zomboid B42.21.0 / B42.22.2 · single-player |
 | 元数据硬依赖 / Declared prerequisites | `CleanUI` |
 | 原样require / Literal require | `CleanUI` |
 | 加载在其后 / Load after | `CleanUI`, `NeatUI_Equipment`, `Codex_AttachedGrouping_4221`, `PinyinSearch_SafeSources_4221_LocalFix`, `Codex_PetGunWeightKits_4221`, `ProximityInventory` |
@@ -69,3 +70,21 @@ In-game UI and mouse input await user validation.
 在已审查的 42.19 和 42.22 分支恢复批量转移刷新合并与搜索优先级同步。42.22 同时保留展开堆叠的可见子行选区。启用 Snake Utils 时保留 CleanUI 自己的渲染器。B42.21.0 和 B42.22.2 各通过 180 场景、945 条离线断言，游戏内转移与帧率待验收。
 
 Restores bulk-transfer refresh coalescing and search-priority synchronization for CleanUI 2.10.5 branches 42.19 and 42.22. The 42.22 branch also preserves visible child-row selection in expanded stacks. When Snake Utils is active, CleanUI retains control of its renderer. The B42.21.0 and B42.22.2 offline suites each passed 180 cases and 945 assertions. In-game transfers and frame rates await testing.
+
+## 1.2.5 · CleanUI 2.10.6
+
+恢复 42.19 和 42.22 分支的自动库存刷新合并。识别已核对的拼音和 Neat 渲染组合，保留 CleanUI 的 Has Been Read 阅读及收集标记。拿取全部和转移全部快捷键进入现有刷新流程，移到地面、删除全部的确认框及搜索聚焦继续由 CleanUI 处理。两个游戏版本各通过 208 场景、1,043 条基础离线断言，并通过 Has Been Read 重绑定回归。B42.22.2 另通过五个快捷键的分派测试。游戏内转移、标记显示及帧率待验收。
+
+Restores automatic inventory refresh coalescing for CleanUI 2.10.6 branches 42.19 and 42.22. Retains CleanUI's Has Been Read overlays with the reviewed Pinyin and Neat renderer combinations. Take All and Transfer All use the existing refresh-before-action paths. CleanUI handles Move to Floor, Delete All confirmation, and Focus Search. Each game version passed 208 core offline cases and 1,043 assertions, plus overlay rebind checks. The B42.22.2 suite also exercises dispatch for all five shortcuts. In-game transfers, markers and FPS await testing.
+
+## 1.2.6 · CleanUI 2.10.7
+
+恢复 42.19 和 42.22 分支在静止批量转移时的自动刷新合并，安装前核对 CleanUI 基础渲染器的函数来源。2.10.7 从原生渲染器调用阅读标记回调，旧版 2.10.6 继续使用此前的包装方式。两个游戏版本各通过 210 个基础离线场景和 1,053 条断言，并通过阅读标记联合检查。进档后核对批量转移和阅读标记。
+
+Restores automatic refresh coalescing during stationary bulk transfers for CleanUI 2.10.7 branches 42.19 and 42.22, with a source check on CleanUI's base renderer. CleanUI 2.10.7 calls the reading marker callback from its native renderer. CleanUI 2.10.6 retains its existing wrapper. Both game builds passed 210 core offline scenarios and 1,053 assertions each, along with combined reading marker checks. Bulk transfers and reading markers await in-game testing.
+
+## 1.2.7 · CleanUI 2.10.8
+
+恢复 42.19 和 42.22 分支的批量转移刷新合并，保留基础渲染器来源校验。两版各通过 210 个离线场景和 1,053 条断言。正式档已部署，游戏内验收待完成。
+
+Restores bulk-transfer refresh coalescing on branches 42.19 and 42.22 and keeps the base renderer source check. Each game build passed 210 offline scenarios and 1,053 assertions. Installed in the local single-player setup. Gameplay testing is pending.

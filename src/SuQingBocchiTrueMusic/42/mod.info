@@ -1,0 +1,11 @@
+name=蘇清的《孤独摇滚！》曲包 / SuQing's Kessoku Band Music Pack
+id=SuQingBocchiTrueMusic
+author=蘇清
+modversion=1.0.0-rc.1
+require=truemusic,SuQingMusicCollections
+loadModAfter=truemusic,SuQingMusicCollections,Codex_TrueMusic_Headphones_4221
+versionMin=42.22
+versionMax=42.22
+description=单人磁带与黑胶专辑及单曲。 Kessoku Band albums and singles on cassette and vinyl for single-player.
+poster=poster.png
+icon=icon.png

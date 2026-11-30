@@ -2,6 +2,43 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## 2026.11.30-66 · B42.22.2 单人
+
+本期合集共 66 个可选补丁，更新 11 项，新增 14 项。各项前置见对应说明，可按需启用。
+
+### 已更新
+
+- [批量转移库存刷新优化](docs/patches/Codex_InventoryTransferPerformance_4221.md) 1.2.7 · CleanUI 2.10.8 批量转移刷新合并
+- [蘇清的提示框与融合物品栏修复](docs/patches/SuQingUIInteractionFixes.md) 1.0.6 · CleanUI 2.10.8 背包选区与 Shift 连选
+- [蘇清的好彩香烟菜单修复](docs/patches/SuQingLuckyStrikeMenuFix_4221.md) 0.1.1-rc.5 · CleanUI 2.10.8 混组香烟右键菜单
+- [蘇清的 CleanUI 容器拖动排序修复](docs/patches/SuQingCleanUIContainerDrag_4222.md) 1.0.2 · CleanUI 2.10.8 侧栏滚动后拖排
+- [蘇清的现代枪械强化补丁](docs/patches/SuQingMFSFirearmUpgrade_4221.md) 0.14.0 · 少前枪械强化、附近材料与配件联动。超载音效从猫又岭读取
+- [蘇清的 Live Wire × ISA 统一电网](docs/patches/SuQingLiveWireISACompat_4221.md) 0.1.3-rc.21 · 兼容 LiveWire 2.3.2，修复并网、ISA 电池及 Monitor
+- [蘇清的 Live Wire × Waterpipes 水路桥接 [单人]](docs/patches/SuQingLiveWireWaterBridge.md) 0.1.1-rc.16 · LiveWire 2.3.2 与 Waterpipes 水路兼容
+- [蘇清的 LiveWire 长距离接电 [单人]](docs/patches/SuQingLiveWireLongCable.md) 0.1.0-rc.11 · LiveWire 2.3.2 远距离布线
+- [蘇清的 Project Iron 简体中文补丁](docs/patches/SuQingProjectIronCN_4221.md) 1.0.2-rc.1 · 补齐 Project Iron 0.7.0 白色器械翻译
+- [蘇清的蛋白饮料训练强化 [单人]](docs/patches/SuQingProteinTrainingBoost.md) 1.1.1-rc.2 · 恢复 Project Iron 0.7.0 训练加成
+- [蘇清的便携病毒侦测器](docs/patches/SuQingPortableVirusDetector_4222.md) 0.2.0 · 旧 MFS 雷达可保存开关、位置与探测记录。同类独立腕表雷达请择一使用
+
+### 已新增
+
+- [蘇清的晾晒架存档保护](docs/patches/SuQingDryingRackSaveGuard_4222.md) 0.1.0-rc.2
+- [蘇清的少前枪械 MFS 配件适配](docs/patches/SuQingGFL2MFSParts_4222.md) 0.1.0
+- [蘇清的等距投掷预览](docs/patches/SuQingIsometricThrowPreview_4222.md) 0.1.1
+- [蘇清的现代枪械弹药盒统一补丁](docs/patches/SuQingMFS762Box50_4222.md) 1.1.0
+- [蘇清的单点扳机补丁](docs/patches/SuQingMFSSingleTrigger_4222.md) 1.1.0
+- [蘇清的枪械升级扩展](docs/patches/SuQingMFSFirearmUpgradeWeight_4222.md) 0.1.0
+- [蘇清的能量弹匣电池快装](docs/patches/SuQingMFSEnergyBatteryReload_4222.md) 0.1.0
+- [批量操作菜单汉化 / More Batch Operation Menus Translation](docs/patches/SuQingOpenMoreOptionsCN_4222.md) 1.0.0
+- [蘇清的 REAP 护臂电子表兼容补丁](docs/patches/SuQingREAPWatchCompat_4222.md) 0.1.0
+- [蘇清的衣物减重](docs/patches/SuQingTailorClothingWeight_4222.md) 1.0.1
+- [蘇清的裁缝工作台 VGE 简中补丁](docs/patches/SuQingTailorVGE_CN_4222.md) 1.0.0
+- [蘇清的裁缝工作台简中补丁](docs/patches/SuQingTerziMasasiCN_4222.md) 1.0.0
+- [蘇清的双马尾头饰帽檐灯适配](docs/patches/SuQingKoroeCapLight_4222.md) 0.1.0
+- [蘇清的猫又岭挂画搬运修复 / Nekomata Ridge Poster Pickup Fix](docs/patches/SuQingNekomataPosterFix_4222.md) 0.1.0
+
+[车辆电台修复](docs/patches/SuQingVehicleRadioCompat_4222.md)、[三项裁缝生成器](docs/patches/SuQingTailorClothingCompat_4222.md)和[孤独摇滚曲包构建器](docs/patches/SuQingBocchiTrueMusic.md)使用本机已安装的原作构建。本轮已做离线校验，玩法验收按功能分别记录。
+
 ## 2026.11.23-52
 
 [已核验的工坊发布](publishing/workshop.json)沿用原条目，包含 52 个可选子模组。本次更新了其中两项。

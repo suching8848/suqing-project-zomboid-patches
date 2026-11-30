@@ -1,0 +1,9 @@
+name=SuQing's Single-Fire Trigger
+namezh=蘇清的单点扳机补丁
+id=SuQingMFSSingleTrigger_4222
+author=SuQing
+modversion=1.1.0
+versionMin=42.22
+versionMax=42.22
+description=Single-player trigger reset for MFS and nine SuQing Left 4 Dead select-fire weapons. Supports either package independently.
+descriptionzh=单人档单点每次只打一发，支持 MFS 及九把蘇清求生枪械，可分别独立使用。

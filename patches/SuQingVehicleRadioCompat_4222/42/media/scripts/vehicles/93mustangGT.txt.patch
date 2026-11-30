@@ -1,0 +1,11 @@
+--- a/42/media/scripts/vehicles/93mustangGT.txt
++++ b/42/media/scripts/vehicles/93mustangGT.txt
+@@ -462,7 +462,7 @@
+                 rotate = 0.0000 0.0000 0.0000,
+             }
+ 
+-            itemType = Radio.HamRadio2,
++            itemType = Base.HamRadio2,
+         }
+ 
+         template = Headlight,

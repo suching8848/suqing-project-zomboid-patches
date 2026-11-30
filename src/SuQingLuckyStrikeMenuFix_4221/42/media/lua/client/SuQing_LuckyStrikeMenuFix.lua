@@ -7,7 +7,7 @@ SuQingLuckyStrikeMenuFix = SuQingLuckyStrikeMenuFix or {}
 local M = SuQingLuckyStrikeMenuFix
 if M.loaded then return end
 M.loaded = true
-M.version = "0.1.1-rc.4"
+M.version = "0.1.1-rc.5"
 M.normalizedMenus = 0
 
 -- The reviewed revisions use the same entry instruction lines on both branches.
@@ -16,6 +16,7 @@ local reviewedVersions = {
     ["2.10.5"] = true,
     ["2.10.6"] = true,
     ["2.10.7"] = true,
+    ["2.10.8"] = true,
 }
 local reviewedBranches = {
     ["42.21.0"] = "/42.19",

@@ -23,3 +23,8 @@ See [pinned input paths and hashes](../upstream-sources.json) and the [per-outpu
 拼音补丁中的backup、旧mod.info、default.txt、current-save-mods.txt和.bak已排除。各模块原始个人README也未逐字复制，使用说明在docs/patches中重新整理。没有复制全局启用名单、存档、配置、订阅状态或Steam凭据。
 
 Pinyin backups, old mod.info, default.txt, current-save-mods.txt and .bak files are excluded. Personal historical README files are replaced by the current per-patch documentation. Global enabled lists, saves, configuration, subscription state and Steam credentials are not copied.
+
+
+车辆电台和野马枪架只提供差异及重建哈希。裁缝三项服装适配用已安装前置生成派生物品与配方。孤独摇滚曲包从已安装的录音生成。详见 [裁缝生成器](patches/SuQingTailorClothingCompat_4222.md)、[本地曲包构建](patches/SuQingBocchiTrueMusic.md) 和 [车辆重建](patches/SuQingVehicleRadioCompat_4222.md)。
+
+The vehicle radio and rack fixes are provided as diffs with pinned input hashes. The three clothing adapters generate variants and recipes from installed prerequisites. The Bocchi builder uses locally installed recordings. See the linked guides for local builds.

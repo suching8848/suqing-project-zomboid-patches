@@ -1,5 +1,7 @@
 # 蘇清的原始装备储液提示修复补丁 / SuQing’s Primitive Equipment Fluid Tooltip Fix Patch
 
+1.0.1 · 2026-11-30 · 本地运行包从已安装前置重建。 Build the runtime locally from the installed prerequisites.
+
 [返回总目录 / Back to index](../../README.md) · [English overview](../../README.en.md)
 
 | 项目 / Field | 当前值 / Current value |

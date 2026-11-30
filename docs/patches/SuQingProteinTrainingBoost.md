@@ -1,5 +1,12 @@
 # 蘇清的蛋白饮料训练强化 / SuQing's Protein Shake Training Boost
 
+**1.1.1-rc.2 · 2026-11-30**
+
+恢复 Project Iron 0.7.0 训练加成 适用范围与依赖按本版 mod.info。游戏内验收按各项记录。
+
+Restore training bonuses for Project Iron 0.7.0 See the current mod.info for prerequisites and supported builds. Gameplay checks are tracked per feature.
+
+
 ## 42.22.2 离线候选 / Offline candidate
 
 `1.1.1-rc.1` 支持 B42.21–42.22 单人。保留饮用计量和原有存档字段。与当前 Project Iron 0.6.0 按既有规则叠乘。游戏内待验。
@@ -57,7 +64,7 @@ python tools/rebuild.py --mod-id SuQingProteinTrainingBoost --output ../protein-
 Use a new output directory. The generated mod contains `common` and `42`. Enable `VanillaFoodsExpanded` and this patch. The same Mod ID works with Project Iron. The protein boost runs independently when Project Iron is absent. If the enabled Project Iron version, interface or hook fails validation, Project Iron keeps its original XP handling and the protein XP boost pauses. The game log records the reason. Disabling the patch turns off its protein boost and compatibility logic. Earned XP remains on the character.
 
 ```powershell
-python tools/validate_protein_training_boost.py --game-root "D:/steam/steamapps/common/ProjectZomboid" --kahlua-runner-dir "D:/steam/steamapps/common/ProjectZomboid/CodexAssets/InventoryTransferAdapt_20261102_234116/tests" --project-iron-dir "D:/steam/steamapps/workshop/content/108600/3830338118/mods/SweatWorkz/42" --report .validation/protein-training-boost.json
+python tools/validate_protein_training_boost.py --game-root "/path/to/ProjectZomboid" --kahlua-runner-dir "/path/to/ProjectZomboid/CodexAssets/InventoryTransferAdapt_20261102_234116/tests" --project-iron-dir "D:/steam/steamapps/workshop/content/108600/3830338118/mods/SweatWorkz/42" --report .validation/protein-training-boost.json
 ```
 
 离线工具使用 `lupa.lua51` 和已有的 `KahluaValidation.class`。其饮用集成用例接入原版 `ISDrinkFluidAction:updateEat()`，在隔离环境运行。1.0.0 的离线验证记录为 2026-11-03。2026-11-08 的 1.1.0 在 Lua 5.1、原版 Kahlua 和当前 PZO Kahlua 各通过五套离线测试。Project Iron 专项载入实包的补剂和状态界面脚本，共 157 项检查。个人安装已逐文件校验，游戏内验收及工坊发布待完成。

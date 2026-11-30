@@ -25,5 +25,6 @@
     "ContextMenu_SWZ_PutDumbbell": "放上一个哑铃",
     "ContextMenu_SWZ_PutAllDumbbells": "放上全部哑铃",
     "ContextMenu_SWZ_TakeDumbbell": "取下一个哑铃",
-    "ContextMenu_SWZ_TakeAllDumbbells": "取下全部哑铃"
+    "ContextMenu_SWZ_TakeAllDumbbells": "取下全部哑铃",
+    "ContextMenu_SWZ_WhiteMachines": "白色器械"
 }

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "target_game": "Project Zomboid Build 42. See each mod's branch and compatibility range.",
-  "scope": "61 registered individual patches. See publishing/workshop.json for the verified collection release and per-patch guides for rebuilding and dependencies.",
+  "scope": "80 registered individual patches. See publishing/workshop.json for the current collection and docs/patches for build and dependency details.",
   "mods": [
     {
       "id": "Codex_AmmoBox_CN_TextFix_4221",
@@ -93,7 +93,7 @@
       "summary_zh": "为六种KI5房车车辆脚本补原生GloveBox容器。第三方整份车辆脚本不直接入库；从已安装42.20来源应用六份上下文差异重建42.21覆盖。",
       "summary_en": "Adds the native GloveBox container to six KI5 camper scripts. Full third-party vehicle scripts are not stored here; six context diffs reconstruct the 42.21 overlays from pinned installed 42.20 sources.",
       "runtime_files": 7,
-      "runtime_bytes": 63017,
+      "runtime_bytes": 63014,
       "reconstruction_modes": {
         "patch": 6,
         "own": 1
@@ -101,7 +101,9 @@
       "excluded_files": [],
       "source_roots": [
         "workshop"
-      ]
+      ],
+      "compatibility_candidate_game": "42.22.2",
+      "distribution": "git_diffs_local_rebuild"
     },
     {
       "id": "Codex_ChineseCrop_Tooltip_4221",
@@ -274,7 +276,7 @@
       "folder": "Codex_StimCompatibility_4221",
       "title_zh": "针剂减重与肾上腺素笔兼容",
       "title_en": "Stim Weight and Adrenapen Compatibility",
-      "version": "1.0.1",
+      "version": "1.0.4",
       "description_original": "塔科夫针剂重量调整、肾上腺素笔汉化与针剂盒兼容；肾上腺素药效240游戏分钟。",
       "requires_raw": "TarkovCombatStims,AdrenalineShot",
       "load_after_raw": "TarkovCombatStims,AdrenalineShot,Codex_SuQingWearableCompat_4221",
@@ -290,10 +292,10 @@
       "doc": "docs/patches/Codex_StimCompatibility_4221.md",
       "reconstruction_status": "recipes_ready",
       "source_runtime_info": "42/mod.info",
-      "summary_zh": "13种成品CombatStims针剂及Adrenapen默认重量0.05、空针筒0.03，并增加针剂盒兼容、肾上腺素笔汉化及240游戏分钟药效。保留已有自定义重量和过量机制；这是含玩法调整的补丁。",
-      "summary_en": "Sets default weight of 13 finished CombatStims injectors and Adrenapen to 0.05 and empty syringes to 0.03, adds case compatibility/localization and a 240-game-minute adrenaline duration. Existing custom weights and overdose rules stay. This includes gameplay changes.",
+      "summary_zh": "13种成品CombatStims针剂及Adrenapen默认重量0.01、空针筒0.01，并增加针剂盒兼容、肾上腺素笔汉化及240游戏分钟药效。保留已有自定义重量和过量机制；这是含玩法调整的补丁。",
+      "summary_en": "Sets default weight of 13 finished CombatStims injectors and Adrenapen to 0.01 and empty syringes to 0.01, adds case compatibility/localization and a 240-game-minute adrenaline duration. Existing custom weights and overdose rules stay. This includes gameplay changes.",
       "runtime_files": 20,
-      "runtime_bytes": 65872,
+      "runtime_bytes": 66033,
       "reconstruction_modes": {
         "own": 15,
         "copy": 4,
@@ -307,7 +309,9 @@
       ],
       "source_roots": [
         "workshop"
-      ]
+      ],
+      "compatibility_candidate_game": "42.22.2",
+      "distribution": "git_diffs_local_rebuild"
     },
     {
       "id": "Codex_SuQingWearableCompat_4221",
@@ -381,7 +385,7 @@
       "folder": "CodexCBRTIndependent_4221",
       "title_zh": "Chemical独立兼容构建",
       "title_en": "Chemical Independent Compatibility Build",
-      "version": "1.0.0-local",
+      "version": "1.0.1-local",
       "description_original": "独立生化套装，与 Fantasy 的原战术套装分别保留。保持原版 C.B.R.T. Chemical 关闭。",
       "requires_raw": "",
       "load_after_raw": "",
@@ -393,7 +397,7 @@
       "summary_zh": "把Chemical装备放到独立CodexCBRT命名空间，与幻想工坊原套装分别保留。26份模型/PNG素材来自原作者，仅按映射从本机原件重建；Git不收这些素材。使用说明要求原CBRT模组保持关闭，但本工具不会替用户改启用列表。",
       "summary_en": "Places Chemical equipment in the independent CodexCBRT namespace, separate from the Fantasy Workshop set. Twenty-six model/PNG files belong to the upstream author and are reconstructed only from local originals. They are absent from Git. The original build instructions keep the original CBRT mod disabled; this tool never changes enabled lists.",
       "runtime_files": 44,
-      "runtime_bytes": 25047282,
+      "runtime_bytes": 25047298,
       "reconstruction_modes": {
         "copy": 26,
         "patch": 8,
@@ -402,7 +406,8 @@
       "excluded_files": [],
       "source_roots": [
         "workshop"
-      ]
+      ],
+      "distribution": "git_diffs_local_rebuild"
     },
     {
       "id": "CodexCharacterMenuTweaks_4221",
@@ -698,7 +703,7 @@
       "folder": "InventoryTransferPerformance_4221_Local",
       "title_zh": "批量转移库存刷新优化",
       "title_en": "[B42.21] Inventory Transfer Performance (Local)",
-      "version": "1.2.6",
+      "version": "1.2.7",
       "description_original": "Coalesces automatic inventory UI rebuilds during stationary single-player bulk transfers. Keeps native transfers, interaction, rendering and tooltips. Requires CleanUI. Local reversible performance patch.",
       "requires_raw": "CleanUI",
       "load_after_raw": "CleanUI,NeatUI_Equipment,Codex_AttachedGrouping_4221,PinyinSearch_SafeSources_4221_LocalFix,Codex_PetGunWeightKits_4221,ProximityInventory",
@@ -716,10 +721,10 @@
       "doc": "docs/patches/Codex_InventoryTransferPerformance_4221.md",
       "reconstruction_status": "recipes_ready",
       "source_runtime_info": "42/mod.info",
-      "summary_zh": "合并单人批量转移的库存刷新。支持 CleanUI 2.10.5 的 42.19 和 42.22 分支，保留已审查旧版的适配。",
-      "summary_en": "Coalesces automatic inventory UI rebuilds during stationary single-player bulk transfers. Keeps native transfers, interaction, rendering and tooltips. Requires CleanUI. Local reversible performance patch.",
+      "summary_zh": "CleanUI 2.10.8 批量转移刷新合并",
+      "summary_en": "Batch inventory transfer refreshes with CleanUI 2.10.8",
       "runtime_files": 2,
-      "runtime_bytes": 29289,
+      "runtime_bytes": 29347,
       "reconstruction_modes": {
         "own": 2
       },
@@ -918,7 +923,7 @@
       "folder": "PrimitiveTooltip_4221_LocalFix",
       "title_zh": "原始装备储液提示修复",
       "title_en": "Primitive Equipment Fluid Tooltip Fix",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description_original": "Prevents the Primitive Equipment shield tooltip from calling InventoryItem methods on fluid containers. Preserves original shield durability and delegated tooltip rendering. This local PE_Shield.lua overlay is based on the installed SuPrimitiveEquipment 1.0 script; review it after author updates.",
       "requires_raw": "SuPrimitiveEquipment",
       "load_after_raw": "SuPrimitiveEquipment",
@@ -934,7 +939,7 @@
       "summary_zh": "避免原始装备盾牌提示在储液对象上调用物品方法，保留盾牌耐久和原提示渲染；完整PE_Shield覆盖由上游差异重建。",
       "summary_en": "Prevents Primitive Equipment shield tooltips from calling item methods on fluid objects while preserving shield durability and delegated rendering. The full PE_Shield overlay is rebuilt from an upstream diff.",
       "runtime_files": 2,
-      "runtime_bytes": 10169,
+      "runtime_bytes": 10175,
       "reconstruction_modes": {
         "patch": 1,
         "own": 1
@@ -942,7 +947,9 @@
       "excluded_files": [],
       "source_roots": [
         "workshop"
-      ]
+      ],
+      "compatibility_candidate_game": "42.22.2",
+      "distribution": "git_diffs_local_rebuild"
     },
     {
       "id": "SuQingBatchFarmingMenu_4221",
@@ -1038,10 +1045,10 @@
     {
       "id": "SuQingProteinTrainingBoost",
       "folder": "SuQingProteinTrainingBoost",
-      "title_zh": "蛋白饮料训练强化",
-      "title_en": "Protein Shake Training Boost",
-      "version": "1.1.1-rc.1",
-      "description_original": "After drinking Vanilla Foods Expanded protein shakes, multiply normally awarded Strength and Fitness XP by 10. A 500 mL dose grants 3 game hours; partial drinks scale by actual protein-shake volume, stacking duration up to 3 hours. Stacks once with Project Iron 0.6.0 pre-workout (x20 combined at its default setting). Single-player only.",
+      "title_zh": "蘇清的蛋白饮料训练强化 [单人]",
+      "title_en": "SuQing's Protein Shake Training Boost [SP]",
+      "version": "1.1.1-rc.2",
+      "description_original": "After drinking Vanilla Foods Expanded protein shakes, multiply normally awarded Strength and Fitness XP by 10. A 500 mL dose grants 3 game hours; partial drinks scale by actual protein-shake volume, stacking duration up to 3 hours. Stacks once with Project Iron 0.6.0 / 0.7.0 pre-workout (x20 combined at its default setting). Single-player only.",
       "requires_raw": "VanillaFoodsExpanded",
       "load_after_raw": "VanillaFoodsExpanded,SkillRecoveryJournal,CleanUI",
       "required_mods": [
@@ -1055,10 +1062,10 @@
       "doc": "docs/patches/SuQingProteinTrainingBoost.md",
       "reconstruction_status": "recipes_ready",
       "source_runtime_info": "42/mod.info",
-      "summary_zh": "原蛋白饮料力量与体格经验×10，按摄入量最多3游戏小时；单人适配 Project Iron 0.6.0，默认双增益×20，排除恢复日志经验。",
-      "summary_en": "Dose-scaled Strength/Fitness XP x10 for up to three game hours. Single-player Project Iron 0.6.0 compatibility stacks both boosts once (x20 by default) and excludes recovery XP.",
+      "summary_zh": "恢复 Project Iron 0.7.0 训练加成",
+      "summary_en": "Restore training bonuses for Project Iron 0.7.0",
       "runtime_files": 9,
-      "runtime_bytes": 26362,
+      "runtime_bytes": 26436,
       "reconstruction_modes": {
         "own": 9
       },
@@ -1255,8 +1262,8 @@
       "folder": "SuQingUIInteractionFixes",
       "title_zh": "蘇清的提示框与融合物品栏修复",
       "title_en": "蘇清的提示框与融合物品栏修复 / SuQing's Tooltip and Proximity Selection Fixes",
-      "version": "1.0.5",
-      "description_original": "修复鼠标跟随文字提示的局部/屏幕坐标竞争，以及融合物品栏刷新时丢失 Shift 连选起点、展开大堆叠时选中行错位的问题。独立客户端补丁，不修改物品或转移机制。 <LINE> Fixes mouse-following text tooltip coordinates and preserves visible-row selections and the Shift anchor during Proximity Inventory refreshes. Standalone client-side patch for the reviewed B42.21–42.22 / CleanUI 2.10.3/2.10.4/2.10.5/2.10.6/2.10.7 combinations.",
+      "version": "1.0.6",
+      "description_original": "修复鼠标跟随文字提示的局部/屏幕坐标竞争，以及融合物品栏刷新时丢失 Shift 连选起点、展开大堆叠时选中行错位的问题。独立客户端补丁，不修改物品或转移机制。 <LINE> Fixes mouse-following text tooltip coordinates and preserves visible-row selections and the Shift anchor during Proximity Inventory refreshes. Standalone client-side patch for the reviewed B42.21–42.22 / CleanUI 2.10.3/2.10.4/2.10.5/2.10.6/2.10.7/2.10.8 combinations.",
       "requires_raw": "CleanUI,ProximityInventory",
       "required_mods": [
         "CleanUI",
@@ -1273,10 +1280,10 @@
       "doc": "docs/patches/SuQingUIInteractionFixes.md",
       "reconstruction_status": "recipes_ready",
       "source_runtime_info": "42/mod.info",
-      "summary_zh": "修复跟随鼠标的文字提示坐标竞争，并在融合附近物品栏刷新时按实际可见行恢复所选物品与Shift起点，处理大堆叠展开、搜索及Ctrl+A后的选中错位。只针对已审查的CleanUI 2.10.3、2.10.4 和 2.10.5，未知版本不安装选中保持功能；不改物品或转移机制。",
-      "summary_en": "修复鼠标跟随文字提示的局部/屏幕坐标竞争，以及融合物品栏刷新时丢失 Shift 连选起点、展开大堆叠时选中行错位的问题。独立客户端补丁，不修改物品或转移机制。 <LINE> Fixes mouse-following text tooltip coordinates and preserves visible-row selections and the Shift anchor during Proximity Inventory refreshes. Standalone client-side patch for the reviewed B42.21–42.22 / CleanUI 2.10.3/2.10.4/2.10.5/2.10.6/2.10.7 combinations.",
+      "summary_zh": "CleanUI 2.10.8 背包选区与 Shift 连选",
+      "summary_en": "Inventory selection and Shift ranges with CleanUI 2.10.8",
       "runtime_files": 3,
-      "runtime_bytes": 21925,
+      "runtime_bytes": 21990,
       "reconstruction_modes": {
         "own": 3
       },
@@ -1359,8 +1366,8 @@
       "folder": "SuQingLuckyStrikeMenuFix_4221",
       "title_zh": "蘇清的好彩香烟菜单修复",
       "title_en": "蘇清的好彩香烟菜单修复 / SuQing's Lucky Strike Menu Fix",
-      "version": "0.1.1-rc.4",
-      "description_original": "区分好彩香烟单根与盒装的中文名称，修复 CleanUI 中两种类型混组时的右键菜单报错。B42.21.0 与 B42.22.2 单人 / CleanUI 2.10.4/2.10.5/2.10.6/2.10.7；离线验证，游戏内待验收。 <LINE> Distinguishes the Chinese names of Lucky Strike singles and packs and guards their mixed-stack context menu in CleanUI. B42.21.0 and B42.22.2 SP / CleanUI 2.10.4/2.10.5/2.10.6/2.10.7; offline validation, in-game acceptance pending.",
+      "version": "0.1.1-rc.5",
+      "description_original": "区分好彩香烟单根与盒装的中文名称，修复 CleanUI 中两种类型混组时的右键菜单报错。B42.21.0 与 B42.22.2 单人 / CleanUI 2.10.4/2.10.5/2.10.6/2.10.7/2.10.8；离线验证，游戏内待验收。 <LINE> Distinguishes the Chinese names of Lucky Strike singles and packs and guards their mixed-stack context menu in CleanUI. B42.21.0 and B42.22.2 SP / CleanUI 2.10.4/2.10.5/2.10.6/2.10.7/2.10.8; offline validation, in-game acceptance pending.",
       "requires_raw": "CleanUI,MREfood4213",
       "load_after_raw": "CleanUI,MREfood4213,GardeniaTranslate_CN,SuQingUIInteractionFixes,Codex_InventoryTransferPerformance_4221",
       "required_mods": [
@@ -1377,10 +1384,10 @@
       "doc": "docs/patches/SuQingLuckyStrikeMenuFix_4221.md",
       "reconstruction_status": "recipes_ready",
       "source_runtime_info": "42/mod.info",
-      "summary_zh": "区分好彩香烟单根与盒装的中文名称，仅保护已审查CleanUI 2.10.4/2.10.5的好彩混组菜单；保留全部成员、吸烟与转移规则。",
-      "summary_en": "区分好彩香烟单根与盒装的中文名称，修复 CleanUI 中两种类型混组时的右键菜单报错。B42.21.0 与 B42.22.2 单人 / CleanUI 2.10.4/2.10.5/2.10.6/2.10.7；离线验证，游戏内待验收。 <LINE> Distinguishes the Chinese names of Lucky Strike singles and packs and guards their mixed-stack context menu in CleanUI. B42.21.0 and B42.22.2 SP / CleanUI 2.10.4/2.10.5/2.10.6/2.10.7; offline validation, in-game acceptance pending.",
+      "summary_zh": "CleanUI 2.10.8 混组香烟右键菜单",
+      "summary_en": "Mixed cigarette stacks in the CleanUI 2.10.8 context menu",
       "runtime_files": 4,
-      "runtime_bytes": 6653,
+      "runtime_bytes": 6704,
       "reconstruction_modes": {
         "own": 4
       },
@@ -1428,8 +1435,8 @@
       "folder": "SuQingProjectIronCN_4221",
       "title_zh": "蘇清的 Project Iron 简体中文补丁",
       "title_en": "SuQing's Project Iron Chinese Patch",
-      "version": "1.0.1-rc.1",
-      "description_original": "Simplified Chinese menus, equipment, supplements, status text and sandbox options for Project Iron 0.6.0 on Builds 42.21–42.22.",
+      "version": "1.0.2-rc.1",
+      "description_original": "Simplified Chinese menus, equipment, supplements, status text and sandbox options for Project Iron 0.7.0 on Builds 42.21–42.22.",
       "requires_raw": "SweatWorkz",
       "load_after_raw": "SweatWorkz,B42ModTrans_CN,GardeniaTranslate_CN",
       "required_mods": [
@@ -1443,10 +1450,10 @@
       "doc": "docs/patches/SuQingProjectIronCN_4221.md",
       "reconstruction_status": "recipes_ready",
       "source_runtime_info": "42/mod.info",
-      "summary_zh": "汉化 Project Iron 0.6.0 的器械、补剂、状态、菜单、沙盒设置及音效名称。",
-      "summary_en": "Translates equipment, supplements, status text, menus, sandbox options and sound names for Project Iron 0.6.0.",
+      "summary_zh": "补齐 Project Iron 0.7.0 白色器械翻译",
+      "summary_en": "Chinese strings for the white equipment in Project Iron 0.7.0",
       "runtime_files": 12,
-      "runtime_bytes": 15900,
+      "runtime_bytes": 16854,
       "reconstruction_modes": {
         "own": 12
       },
@@ -1523,8 +1530,8 @@
       "folder": "SuQingMFSFirearmUpgrade_4221",
       "title_zh": "蘇清的现代枪械强化补丁",
       "title_en": "SuQing's Modern Firearm Upgrade Patch",
-      "version": "0.12.1",
-      "description_original": "Five levels of per-firearm upgrades, maintenance with dry towels or clean cloth, and throwable and energy magazine recipes, and a dedicated MaoMao rifle upgrade. Requires Modern Firearms System and Nekomata Ridge. Build 42.21–42.22 single-player.",
+      "version": "0.14.0",
+      "description_original": "Five firearm upgrade levels with materials from nearby containers, dedicated MaoMao and GFL2 upgrades, firearm maintenance, and throwable and energy magazine recipes. Requires Modern Firearms System and Nekomata Ridge. Build 42.21–42.22 single-player.",
       "requires_raw": "ModernFirearmsSystem,Nekomata Ridge",
       "load_after_raw": "ModernFirearmsSystem,Nekomata Ridge",
       "required_mods": [
@@ -1538,10 +1545,10 @@
       "doc": "docs/patches/SuQingMFSFirearmUpgrade_4221.md",
       "reconstruction_status": "recipes_ready",
       "source_runtime_info": "42/mod.info",
-      "summary_zh": "五档单枪强化、用干毛巾或干净布料擦拭维护和三条投掷物配方。需要现代枪械系统。适用 Build 42.21–42.22 单人模式。",
-      "summary_en": "Five levels of per-firearm upgrades, maintenance with dry towels or clean cloth, and three throwable recipes. Requires Modern Firearms System. Build 42.21–42.22 single-player.",
+      "summary_zh": "少前枪械强化、附近材料与配件联动。超载音效从猫又岭读取",
+      "summary_en": "GFL2 firearm upgrades and nearby crafting materials. Overload audio comes from the installed Nekomata Ridge mod",
       "runtime_files": 16,
-      "runtime_bytes": 72567,
+      "runtime_bytes": 78792,
       "reconstruction_modes": {
         "own": 16
       },
@@ -1586,8 +1593,8 @@
       "folder": "SuQingLiveWireISACompat_4221",
       "title_zh": "蘇清的 Live Wire × ISA 统一电网",
       "title_en": "SuQing's Live Wire × ISA Unified Grid",
-      "version": "0.1.3-rc.15",
-      "description_original": "Manually connect one ISA power bank to a Live Wire grid for shared solar generation, battery storage and load settlement. Single-player, LiveWire 1.7.2, 2.0.0–2.0.3 or 2.1.0–2.1.6, 2.1.8 or 2.2.0 with ISA 1.2.15–1.2.16. LiveWire 2.1.4–2.1.6, 2.1.8 and 2.2.0 also accepts ISA batteries in LiveWire power banks. LiveWire Extended is unsupported.",
+      "version": "0.1.3-rc.21",
+      "description_original": "Manually connect one ISA power bank to a Live Wire grid for shared solar generation, battery storage and load settlement. Single-player, LiveWire 1.7.2, 2.0.0–2.0.3 or 2.1.0–2.1.6, 2.1.8 or 2.2.0–2.2.1 or 2.3.0–2.3.2 with ISA 1.2.15–1.2.16. LiveWire 2.1.4–2.1.6, 2.1.8 and 2.2.0–2.2.1 and 2.3.0–2.3.2 also accept ISA batteries in LiveWire power banks. LiveWire Extended is unsupported.",
       "requires_raw": "batman_LiveWire,ISA",
       "load_after_raw": "batman_LiveWire,ISA,SuQingPortals",
       "required_mods": [
@@ -1602,10 +1609,10 @@
       "doc": "docs/patches/SuQingLiveWireISACompat_4221.md",
       "reconstruction_status": "recipes_ready",
       "source_runtime_info": "42/mod.info",
-      "summary_zh": "将一台 ISA 电池柜手动接入 Live Wire 电网，共享光伏发电、储电和负载结算。支持单人模式、LiveWire 1.7.2、2.0.0–2.0.3 或 2.1.0–2.1.6、2.1.8 或 2.2.0 与 ISA 1.2.15–1.2.16。LiveWire 2.1.4–2.1.6、2.1.8 和 2.2.0 的电池组也可直接使用 ISA 电池。暂不支持 LiveWire Extended。",
-      "summary_en": "Manually connect one ISA power bank to a Live Wire grid for shared solar generation, battery storage and load settlement. Single-player, LiveWire 1.7.2, 2.0.0–2.0.3 or 2.1.0–2.1.6, 2.1.8 or 2.2.0 with ISA 1.2.15–1.2.16. LiveWire 2.1.4–2.1.6, 2.1.8 and 2.2.0 also accepts ISA batteries in LiveWire power banks. LiveWire Extended is unsupported.",
+      "summary_zh": "兼容 LiveWire 2.3.2，修复并网、ISA 电池及 Monitor",
+      "summary_en": "LiveWire 2.3.2 grid integration, ISA batteries and Monitor support",
       "runtime_files": 15,
-      "runtime_bytes": 111285,
+      "runtime_bytes": 118566,
       "reconstruction_modes": {
         "own": 15
       },
@@ -1620,7 +1627,7 @@
       "folder": "SuQingLiveWireWaterBridge",
       "title_zh": "蘇清的 Live Wire × Waterpipes 水路桥接 [单人]",
       "title_en": "SuQing's Live Wire and Waterpipes Bridge [SP]",
-      "version": "0.1.1-rc.13",
+      "version": "0.1.1-rc.16",
       "description_original": "Share rain collectors, supply opened Useful Barrels, and connect a Live Wire pump to a dedicated Waterpipes line. Single player.",
       "requires_raw": "Waterpipes,batman_LiveWire",
       "load_after_raw": "Waterpipes,batman_LiveWire,SuQingSprinklerFertilizer,UsefulBarrelsMP",
@@ -1637,10 +1644,10 @@
       "doc": "docs/patches/SuQingLiveWireWaterBridge.md",
       "reconstruction_status": "recipes_ready",
       "source_runtime_info": "42.21/mod.info",
-      "summary_zh": "共用集雨桶，给 Useful Barrels 的开盖桶补水，并将 Live Wire 水泵接入独立的 Waterpipes 管线。仅单人。",
-      "summary_en": "Share rain collectors, supply opened Useful Barrels, and connect a Live Wire pump to a dedicated Waterpipes line. Single player.",
+      "summary_zh": "LiveWire 2.3.2 与 Waterpipes 水路兼容",
+      "summary_en": "Waterpipes integration for LiveWire 2.3.2",
       "runtime_files": 9,
-      "runtime_bytes": 46033,
+      "runtime_bytes": 46809,
       "reconstruction_modes": {
         "own": 9
       },
@@ -1686,7 +1693,7 @@
     {
       "id": "SuQingLiveWireLongCable",
       "folder": "SuQingLiveWireLongCable",
-      "version": "0.1.0-rc.8",
+      "version": "0.1.0-rc.11",
       "title_zh": "蘇清的 LiveWire 长距离接电 [单人]",
       "title_en": "SuQing's LiveWire Long Cable [SP]",
       "description_original": "Wire LiveWire equipment directly to its master inverter up to 100 tiles away. Single player.",
@@ -1703,10 +1710,10 @@
       "doc": "docs/patches/SuQingLiveWireLongCable.md",
       "reconstruction_status": "recipes_ready",
       "source_runtime_info": "42.21/mod.info",
-      "summary_zh": "让 LiveWire 设备直接接入最远 100 格外的主逆变器。仅单人。",
-      "summary_en": "Wire LiveWire equipment directly to its master inverter up to 100 tiles away. Single player.",
+      "summary_zh": "LiveWire 2.3.2 远距离布线",
+      "summary_en": "Long cable connections in LiveWire 2.3.2",
       "runtime_files": 11,
-      "runtime_bytes": 16435,
+      "runtime_bytes": 16583,
       "reconstruction_modes": {
         "own": 11
       },
@@ -1718,10 +1725,10 @@
     {
       "id": "SuQingCleanUIContainerDrag_4222",
       "folder": "SuQingCleanUIContainerDrag_4222",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "title_zh": "蘇清的 CleanUI 容器拖动排序修复",
       "title_en": "SuQing's CleanUI Container Drag Fix",
-      "description_original": "Fixes container button drag sorting after scrolling the CleanUI 2.10.6/2.10.7 container sidebar.",
+      "description_original": "Fixes container button drag sorting after scrolling the CleanUI 2.10.6/2.10.7/2.10.8 container sidebar.",
       "requires_raw": "CleanUI",
       "load_after_raw": "CleanUI",
       "required_mods": [
@@ -1733,16 +1740,17 @@
       "doc": "docs/patches/SuQingCleanUIContainerDrag_4222.md",
       "reconstruction_status": "recipes_ready",
       "source_runtime_info": "42/mod.info",
-      "summary_zh": "修复 CleanUI 2.10.6/2.10.7 容器侧栏滚动后拖动排序位置错位。",
-      "summary_en": "Fixes container button drag sorting after scrolling the CleanUI 2.10.6/2.10.7 container sidebar.",
+      "summary_zh": "CleanUI 2.10.8 侧栏滚动后拖排",
+      "summary_en": "Container reordering after scrolling in CleanUI 2.10.8",
       "runtime_files": 2,
-      "runtime_bytes": 2496,
+      "runtime_bytes": 2534,
       "reconstruction_modes": {
         "own": 2
       },
       "excluded_files": [],
       "source_roots": [],
-      "compatibility_candidate_game": "42.22.2"
+      "compatibility_candidate_game": "42.22.2",
+      "distribution": "optional_in_patch_collection"
     },
     {
       "id": "SuQingLeatherRackSpeed_4222",
@@ -1982,10 +1990,10 @@
     {
       "id": "SuQingNarcoticsMoodlesCompat_4222",
       "folder": "SuQingNarcoticsMoodlesCompat_4222",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "title_zh": "蘇清的 N&C 状态图标兼容修复",
       "title_en": "SuQing's N&C Moodles in Lua Fix",
-      "description_original": "Fixes a texture refresh error when using N&C's Narcotics and Moodles in Lua together.",
+      "description_original": "Fixes the N&C and Moodles in Lua texture refresh error. Keeps N&C and They Knew built-in moodles in separate rows.",
       "requires_raw": "\\moodlesinlua,\\N&CsNarcotics",
       "load_after_raw": "moodlesinlua,N&CsNarcotics",
       "required_mods": [
@@ -1999,19 +2007,20 @@
       "doc": "docs/patches/SuQingNarcoticsMoodlesCompat_4222.md",
       "reconstruction_status": "recipes_ready",
       "source_runtime_info": "42/mod.info",
-      "summary_zh": "修复 N&C 药物模组与 Moodles in Lua 共用时的状态图标贴图刷新报错。",
-      "summary_en": "Fixes a texture refresh error when using N&C's Narcotics and Moodles in Lua together.",
-      "runtime_files": 2,
-      "runtime_bytes": 23084,
+      "summary_zh": "修复 N&C 与 Moodles in Lua 共用时的状态图标贴图刷新报错。让 N&C 和 They Knew 自绘状态图标错开排列。",
+      "summary_en": "Fixes the N&C and Moodles in Lua texture refresh error. Keeps N&C and They Knew built-in moodles in separate rows.",
+      "runtime_files": 3,
+      "runtime_bytes": 24718,
       "reconstruction_modes": {
-        "patch": 1,
-        "own": 1
+        "own": 2,
+        "patch": 1
       },
       "excluded_files": [],
       "source_roots": [
         "workshop"
       ],
-      "compatibility_candidate_game": "42.22.2"
+      "compatibility_candidate_game": "42.22.2",
+      "distribution": "git_diffs_local_rebuild"
     },
     {
       "id": "SuQingMeleeWeaponWipe_4222",
@@ -2072,7 +2081,7 @@
       "folder": "SuQingPortableVirusDetector_4222",
       "title_zh": "蘇清的便携病毒侦测器",
       "title_en": "SuQing's Portable Virus Detector",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description_original": "Mount an MFS virus detector on a digital wristwatch with a screwdriver. Right-click the watch to switch its radar on or off.",
       "requires_raw": "ModernFirearmsSystem",
       "load_after_raw": "",
@@ -2083,12 +2092,12 @@
       "doc": "docs/patches/SuQingPortableVirusDetector_4222.md",
       "reconstruction_status": "recipes_ready",
       "source_runtime_info": "42/mod.info",
-      "summary_zh": "用螺丝刀把 MFS 病毒侦测器装在电子表上。右键手表即可开启或关闭雷达。",
-      "summary_en": "Mount an MFS virus detector on a digital wristwatch with a screwdriver. Right-click the watch to switch its radar on or off.",
-      "runtime_files": 6,
-      "runtime_bytes": 12577,
+      "summary_zh": "旧 MFS 雷达可保存开关、位置与探测记录。同类独立腕表雷达请择一使用",
+      "summary_en": "The legacy MFS detector saves its switch, window position and observations. Choose one radar when using the standalone wrist radar",
+      "runtime_files": 8,
+      "runtime_bytes": 35696,
       "reconstruction_modes": {
-        "own": 6
+        "own": 8
       },
       "excluded_files": [],
       "source_roots": [],
@@ -2125,6 +2134,437 @@
       "source_roots": [],
       "compatibility_candidate_game": "42.22.2",
       "distribution": "optional_in_patch_collection"
+    },
+    {
+      "id": "SuQingDryingRackSaveGuard_4222",
+      "version": "0.1.0-rc.2",
+      "folder": "SuQingDryingRackSaveGuard_4222",
+      "title_zh": "蘇清的晾晒架存档保护",
+      "title_en": "SuQing's Drying Rack Save Guard",
+      "description_original": "Keeps a recovery journal for the three vanilla leather drying racks. Single-player B42.22.2 with PZ Optimization fad57862.",
+      "requires_raw": "\\ZombieBuddy",
+      "load_after_raw": "",
+      "required_mods": [
+        "ZombieBuddy"
+      ],
+      "load_after_mods": [],
+      "doc": "docs/patches/SuQingDryingRackSaveGuard_4222.md",
+      "reconstruction_status": "recipes_ready",
+      "source_runtime_info": "42/mod.info",
+      "summary_zh": "为原版小、中、大皮革晾晒架保留恢复记录。适用单人 B42.22.2 与 PZ Optimization fad57862。",
+      "summary_en": "Keeps a recovery journal for the three vanilla leather drying racks. Single-player B42.22.2 with PZ Optimization fad57862.",
+      "runtime_files": 2,
+      "runtime_bytes": 27305,
+      "reconstruction_modes": {
+        "own": 2
+      },
+      "distribution": "optional_in_patch_collection",
+      "compatibility_candidate_game": "42.22.2"
+    },
+    {
+      "id": "SuQingGFL2MFSParts_4222",
+      "version": "0.1.0",
+      "folder": "SuQingGFL2MFSParts_4222",
+      "title_zh": "蘇清的少前枪械 MFS 配件适配",
+      "title_en": "SuQing's GFL2 MFS Attachment Compatibility",
+      "description_original": "Lets selected MFS weapon parts apply their normal stats to GFL2 firearms while retaining the original gun appearance. Build 42.22.2 single-player.",
+      "requires_raw": "ModernFirearmsSystem,GFL2Exilium",
+      "load_after_raw": "ModernFirearmsSystem,GFL2Exilium",
+      "required_mods": [
+        "ModernFirearmsSystem",
+        "GFL2Exilium"
+      ],
+      "load_after_mods": [
+        "ModernFirearmsSystem",
+        "GFL2Exilium"
+      ],
+      "doc": "docs/patches/SuQingGFL2MFSParts_4222.md",
+      "reconstruction_status": "recipes_ready",
+      "source_runtime_info": "42/mod.info",
+      "summary_zh": "给少前枪械装配适用的 MFS 配件，使用原配件数值并保留枪械外观。适用 Build 42.22.2 单人模式。",
+      "summary_en": "Lets selected MFS weapon parts apply their normal stats to GFL2 firearms while retaining the original gun appearance. Build 42.22.2 single-player.",
+      "runtime_files": 5,
+      "runtime_bytes": 11137,
+      "reconstruction_modes": {
+        "own": 5
+      },
+      "distribution": "optional_in_patch_collection",
+      "compatibility_candidate_game": "42.22.2"
+    },
+    {
+      "id": "SuQingIsometricThrowPreview_4222",
+      "version": "0.1.1",
+      "folder": "SuQingIsometricThrowPreview_4222",
+      "title_zh": "蘇清的等距投掷预览",
+      "title_en": "SuQing's Isometric Throw Preview",
+      "description_original": "Shows predicted landing tiles and blast, fire or smoke coverage when aiming hand-thrown items in isometric view. Build 42.22.2 single-player.",
+      "requires_raw": "ModernFirearmsSystem",
+      "load_after_raw": "",
+      "required_mods": [
+        "ModernFirearmsSystem"
+      ],
+      "load_after_mods": [],
+      "doc": "docs/patches/SuQingIsometricThrowPreview_4222.md",
+      "reconstruction_status": "recipes_ready",
+      "source_runtime_info": "42/mod.info",
+      "summary_zh": "在等距视角瞄准手投物时，标出预计落点和爆炸、火焰或烟雾覆盖。适用 B42.22.2 单人。",
+      "summary_en": "Shows predicted landing tiles and blast, fire or smoke coverage when aiming hand-thrown items in isometric view. Build 42.22.2 single-player.",
+      "runtime_files": 5,
+      "runtime_bytes": 18793,
+      "reconstruction_modes": {
+        "own": 5
+      },
+      "distribution": "optional_in_patch_collection",
+      "compatibility_candidate_game": "42.22.2"
+    },
+    {
+      "id": "SuQingMFS762Box50_4222",
+      "version": "1.1.0",
+      "folder": "SuQingMFS762Box50_4222",
+      "title_zh": "蘇清的现代枪械弹药盒统一补丁",
+      "title_en": "SuQing's Modern Firearms Ammo Box Counts",
+      "description_original": "Uses the active MFS crafting quantities for 5.56, 7.62, .44 and .30-30 ammo boxes. Build 42.22.2 single-player.",
+      "requires_raw": "ModernFirearmsSystem,[B42][MP]MoreMenuOptions",
+      "load_after_raw": "",
+      "required_mods": [
+        "ModernFirearmsSystem",
+        "[B42][MP]MoreMenuOptions"
+      ],
+      "load_after_mods": [],
+      "doc": "docs/patches/SuQingMFS762Box50_4222.md",
+      "reconstruction_status": "recipes_ready",
+      "source_runtime_info": "42/mod.info",
+      "summary_zh": "按现装 MFS 制作配方统一 5.56、7.62、.44 和 .30-30 弹药盒数量。适用 B42.22.2 单人。",
+      "summary_en": "Uses the active MFS crafting quantities for 5.56, 7.62, .44 and .30-30 ammo boxes. Build 42.22.2 single-player.",
+      "runtime_files": 3,
+      "runtime_bytes": 3068,
+      "reconstruction_modes": {
+        "own": 3
+      },
+      "distribution": "optional_in_patch_collection",
+      "compatibility_candidate_game": "42.22.2"
+    },
+    {
+      "id": "SuQingMFSSingleTrigger_4222",
+      "version": "1.1.0",
+      "folder": "SuQingMFSSingleTrigger_4222",
+      "title_zh": "蘇清的单点扳机补丁",
+      "title_en": "SuQing's Single-Fire Trigger",
+      "description_original": "Single-player trigger reset for MFS and nine SuQing Left 4 Dead select-fire weapons. Supports either package independently.",
+      "requires_raw": "",
+      "load_after_raw": "",
+      "required_mods": [],
+      "load_after_mods": [],
+      "doc": "docs/patches/SuQingMFSSingleTrigger_4222.md",
+      "reconstruction_status": "recipes_ready",
+      "source_runtime_info": "42/mod.info",
+      "summary_zh": "单人档单点每次只打一发，支持 MFS 及九把蘇清求生枪械，可分别独立使用。",
+      "summary_en": "Single-player trigger reset for MFS and nine SuQing Left 4 Dead select-fire weapons. Supports either package independently.",
+      "runtime_files": 2,
+      "runtime_bytes": 3220,
+      "reconstruction_modes": {
+        "own": 2
+      },
+      "distribution": "optional_in_patch_collection",
+      "compatibility_candidate_game": "42.22.2"
+    },
+    {
+      "id": "SuQingMFSFirearmUpgradeWeight_4222",
+      "version": "0.1.0",
+      "folder": "SuQingMFSFirearmUpgradeWeight_4222",
+      "title_zh": "蘇清的枪械升级扩展",
+      "title_en": "SuQing's Firearm Upgrade Extension",
+      "description_original": "Halves the weight of firearms and their attached parts at upgrade level +5. Requires SuQing's Modern Firearm Upgrade Patch and ZombieBuddy 2.3.4. Build 42.22.2 single-player.",
+      "requires_raw": "\\ZombieBuddy,SuQingMFSFirearmUpgrade_4221",
+      "load_after_raw": "ZombieBuddy,SuQingMFSFirearmUpgrade_4221",
+      "required_mods": [
+        "ZombieBuddy",
+        "SuQingMFSFirearmUpgrade_4221"
+      ],
+      "load_after_mods": [
+        "ZombieBuddy",
+        "SuQingMFSFirearmUpgrade_4221"
+      ],
+      "doc": "docs/patches/SuQingMFSFirearmUpgradeWeight_4222.md",
+      "reconstruction_status": "recipes_ready",
+      "source_runtime_info": "42/mod.info",
+      "summary_zh": "枪械强化达到 +5 时，枪身和已装配件重量减半。需要蘇清的现代枪械强化补丁及 ZombieBuddy 2.3.4。适用 Build 42.22.2 单人模式。",
+      "summary_en": "Halves the weight of firearms and their attached parts at upgrade level +5. Requires SuQing's Modern Firearm Upgrade Patch and ZombieBuddy 2.3.4. Build 42.22.2 single-player.",
+      "runtime_files": 2,
+      "runtime_bytes": 3988,
+      "reconstruction_modes": {
+        "own": 2
+      },
+      "distribution": "optional_in_patch_collection",
+      "compatibility_candidate_game": "42.22.2"
+    },
+    {
+      "id": "SuQingMFSEnergyBatteryReload_4222",
+      "version": "0.1.0",
+      "folder": "SuQingMFSEnergyBatteryReload_4222",
+      "title_zh": "蘇清的能量弹匣电池快装",
+      "title_en": "SuQing's Energy Magazine Quick Fill",
+      "description_original": "Use a battery in the MFS auto-loader to fill a DianLanZhuZui energy magazine to 100 in one action. Supports the firearm radial menu. B42.22.2 single-player.",
+      "requires_raw": "ModernFirearmsSystem,Nekomata Ridge",
+      "load_after_raw": "ModernFirearmsSystem,Nekomata Ridge,SuQingMFSAutoReload25_4222",
+      "required_mods": [
+        "ModernFirearmsSystem",
+        "Nekomata Ridge"
+      ],
+      "load_after_mods": [
+        "ModernFirearmsSystem",
+        "Nekomata Ridge",
+        "SuQingMFSAutoReload25_4222"
+      ],
+      "doc": "docs/patches/SuQingMFSEnergyBatteryReload_4222.md",
+      "reconstruction_status": "recipes_ready",
+      "source_runtime_info": "42/mod.info",
+      "summary_zh": "消耗自动装弹机构里一节有电的电池，一次将靛蓝逐罪能量弹匣补到 100 发。支持枪械轮盘。适用 B42.22.2 单人模式。",
+      "summary_en": "Use a battery in the MFS auto-loader to fill a DianLanZhuZui energy magazine to 100 in one action. Supports the firearm radial menu. B42.22.2 single-player.",
+      "runtime_files": 6,
+      "runtime_bytes": 9133,
+      "reconstruction_modes": {
+        "own": 6
+      },
+      "distribution": "optional_in_patch_collection",
+      "compatibility_candidate_game": "42.22.2"
+    },
+    {
+      "id": "SuQingOpenMoreOptionsCN_4222",
+      "version": "1.0.0",
+      "folder": "SuQingOpenMoreOptionsCN_4222",
+      "title_zh": "批量操作菜单汉化 / More Batch Operation Menus Translation",
+      "title_en": "批量操作菜单汉化 / More Batch Operation Menus Translation",
+      "description_original": "补齐 OpenMoreOptions 的打包、装箱、拆包、拆箱和数量选项。 <LINE> Restores packing, unpacking and quantity labels for OpenMoreOptions.",
+      "requires_raw": "OpenMoreOptions",
+      "load_after_raw": "OpenMoreOptions",
+      "required_mods": [
+        "OpenMoreOptions"
+      ],
+      "load_after_mods": [
+        "OpenMoreOptions"
+      ],
+      "doc": "docs/patches/SuQingOpenMoreOptionsCN_4222.md",
+      "reconstruction_status": "recipes_ready",
+      "source_runtime_info": "42/mod.info",
+      "summary_zh": "批量操作菜单汉化 / More Batch Operation Menus Translation",
+      "summary_en": "补齐 OpenMoreOptions 的打包、装箱、拆包、拆箱和数量选项。 <LINE> Restores packing, unpacking and quantity labels for OpenMoreOptions.",
+      "runtime_files": 5,
+      "runtime_bytes": 1394,
+      "reconstruction_modes": {
+        "own": 5
+      },
+      "distribution": "optional_in_patch_collection",
+      "compatibility_candidate_game": "42.22.2"
+    },
+    {
+      "id": "SuQingREAPWatchCompat_4222",
+      "version": "0.1.0",
+      "folder": "SuQingREAPWatchCompat_4222",
+      "title_zh": "蘇清的 REAP 护臂电子表兼容补丁",
+      "title_en": "SuQing's REAP Vambrace and Digital Watch Compatibility",
+      "description_original": "Wear a digital watch with both REAP tactical vambraces. Corrects their left/right names. Build 42.22.2 single-player.",
+      "requires_raw": "4123567854998",
+      "load_after_raw": "",
+      "required_mods": [
+        "4123567854998"
+      ],
+      "load_after_mods": [],
+      "doc": "docs/patches/SuQingREAPWatchCompat_4222.md",
+      "reconstruction_status": "recipes_ready",
+      "source_runtime_info": "42/mod.info",
+      "summary_zh": "双侧 REAP 战术护臂可以和电子表一起佩戴，并修正左右名称。适用 B42.22.2 单人。",
+      "summary_en": "Wear a digital watch with both REAP tactical vambraces. Corrects their left/right names. Build 42.22.2 single-player.",
+      "runtime_files": 8,
+      "runtime_bytes": 6876,
+      "reconstruction_modes": {
+        "own": 8
+      },
+      "distribution": "optional_in_patch_collection",
+      "compatibility_candidate_game": "42.22.2"
+    },
+    {
+      "id": "SuQingTailorClothingWeight_4222",
+      "version": "1.0.1",
+      "folder": "SuQingTailorClothingWeight_4222",
+      "title_zh": "蘇清的衣物减重",
+      "title_en": "SuQing's Clothing Weight Reduction",
+      "description_original": "Use the advanced Tailor's Bench to halve the current weight of individual garments weighing at least 0.8.",
+      "requires_raw": "TerziMasasi",
+      "load_after_raw": "TerziMasasi,TrueWeight",
+      "required_mods": [
+        "TerziMasasi"
+      ],
+      "load_after_mods": [
+        "TerziMasasi",
+        "TrueWeight"
+      ],
+      "doc": "docs/patches/SuQingTailorClothingWeight_4222.md",
+      "reconstruction_status": "recipes_ready",
+      "source_runtime_info": "42/mod.info",
+      "summary_zh": "在进阶裁缝工作台，可将当前重量至少为 0.8 的单件衣物减重一半。",
+      "summary_en": "Use the advanced Tailor's Bench to halve the current weight of individual garments weighing at least 0.8.",
+      "runtime_files": 11,
+      "runtime_bytes": 7015,
+      "reconstruction_modes": {
+        "own": 11
+      },
+      "distribution": "optional_in_patch_collection",
+      "compatibility_candidate_game": "42.22.2"
+    },
+    {
+      "id": "SuQingTailorVGE_CN_4222",
+      "version": "1.0.0",
+      "folder": "SuQingTailorVGE_CN_4222",
+      "title_zh": "蘇清的裁缝工作台 VGE 简中补丁",
+      "title_en": "SuQing's Tailor's Bench VGE Simplified Chinese Patch",
+      "description_original": "Simplified Chinese item and recipe names for Fingolfin's Vanilla Gear Expanded patch for Tailor's Bench.",
+      "requires_raw": "TerziMasasi_VGE",
+      "load_after_raw": "TerziMasasi_VGE,SuQingTerziMasasiCN_4222,B42Trans_CN,B42ModTrans_CN,GardeniaTranslate_CN",
+      "required_mods": [
+        "TerziMasasi_VGE"
+      ],
+      "load_after_mods": [
+        "TerziMasasi_VGE",
+        "SuQingTerziMasasiCN_4222",
+        "B42Trans_CN",
+        "B42ModTrans_CN",
+        "GardeniaTranslate_CN"
+      ],
+      "doc": "docs/patches/SuQingTailorVGE_CN_4222.md",
+      "reconstruction_status": "recipes_ready",
+      "source_runtime_info": "42/mod.info",
+      "summary_zh": "补充裁缝工作台原版装备扩展适配的简中物品与配方名称。",
+      "summary_en": "Simplified Chinese item and recipe names for Fingolfin's Vanilla Gear Expanded patch for Tailor's Bench.",
+      "runtime_files": 3,
+      "runtime_bytes": 7688,
+      "reconstruction_modes": {
+        "own": 3
+      },
+      "distribution": "optional_in_patch_collection",
+      "compatibility_candidate_game": "42.22.2"
+    },
+    {
+      "id": "SuQingTerziMasasiCN_4222",
+      "version": "1.0.0",
+      "folder": "SuQingTerziMasasiCN_4222",
+      "title_zh": "蘇清的裁缝工作台简中补丁",
+      "title_en": "SuQing's Tailor's Bench Simplified Chinese Patch",
+      "description_original": "Simplified Chinese names, recipes and tooltips for Fingolfin's Tailor's Bench.",
+      "requires_raw": "TerziMasasi",
+      "load_after_raw": "TerziMasasi,B42Trans_CN,B42ModTrans_CN,GardeniaTranslate_CN",
+      "required_mods": [
+        "TerziMasasi"
+      ],
+      "load_after_mods": [
+        "TerziMasasi",
+        "B42Trans_CN",
+        "B42ModTrans_CN",
+        "GardeniaTranslate_CN"
+      ],
+      "doc": "docs/patches/SuQingTerziMasasiCN_4222.md",
+      "reconstruction_status": "recipes_ready",
+      "source_runtime_info": "42/mod.info",
+      "summary_zh": "为 Fingolfin 的裁缝工作台补充简中物品名、配方、界面和提示。",
+      "summary_en": "Simplified Chinese names, recipes and tooltips for Fingolfin's Tailor's Bench.",
+      "runtime_files": 5,
+      "runtime_bytes": 94705,
+      "reconstruction_modes": {
+        "own": 5
+      },
+      "distribution": "optional_in_patch_collection",
+      "compatibility_candidate_game": "42.22.2"
+    },
+    {
+      "id": "SuQingKoroeCapLight_4222",
+      "version": "0.1.0",
+      "folder": "SuQingKoroeCapLight_4222",
+      "title_zh": "蘇清的双马尾头饰帽檐灯适配",
+      "title_en": "SuQing's Koroe Headlight Compatibility",
+      "description_original": "Lets the Koroe Mask (Twin-Tails) provide the Legendary Cap headlight attachment slot.",
+      "requires_raw": "LCB42,FantasyWorkshopVS42_4.0",
+      "load_after_raw": "LCB42,FantasyWorkshopVS42_4.0",
+      "required_mods": [
+        "LCB42",
+        "FantasyWorkshopVS42_4.0"
+      ],
+      "load_after_mods": [
+        "LCB42",
+        "FantasyWorkshopVS42_4.0"
+      ],
+      "doc": "docs/patches/SuQingKoroeCapLight_4222.md",
+      "reconstruction_status": "recipes_ready",
+      "source_runtime_info": "42/mod.info",
+      "summary_zh": "让 koroe面具(双马尾) 可以挂载传奇帽檐灯。",
+      "summary_en": "Lets the Koroe Mask (Twin-Tails) provide the Legendary Cap headlight attachment slot.",
+      "runtime_files": 2,
+      "runtime_bytes": 1758,
+      "reconstruction_modes": {
+        "own": 2
+      },
+      "distribution": "optional_in_patch_collection",
+      "compatibility_candidate_game": "42.22.2"
+    },
+    {
+      "id": "SuQingNekomataPosterFix_4222",
+      "version": "0.1.0",
+      "folder": "SuQingNekomataPosterFix_4222",
+      "title_zh": "蘇清的猫又岭挂画搬运修复 / Nekomata Ridge Poster Pickup Fix",
+      "title_en": "蘇清的猫又岭挂画搬运修复 / Nekomata Ridge Poster Pickup Fix",
+      "description_original": "修复猫又岭指定挂画的拼接、墙面朝向与转角柱搬运。适用 B42.22.2 单人。 <LINE> Repairs poster grids, wall orientations and the exhibition poster's pillar attachment in Nekomata Ridge. Single-player Build 42.22.2.",
+      "requires_raw": "Nekomata Ridge",
+      "load_after_raw": "",
+      "required_mods": [
+        "Nekomata Ridge"
+      ],
+      "load_after_mods": [],
+      "doc": "docs/patches/SuQingNekomataPosterFix_4222.md",
+      "reconstruction_status": "recipes_ready",
+      "source_runtime_info": "42/mod.info",
+      "summary_zh": "蘇清的猫又岭挂画搬运修复 / Nekomata Ridge Poster Pickup Fix",
+      "summary_en": "修复猫又岭指定挂画的拼接、墙面朝向与转角柱搬运。适用 B42.22.2 单人。 <LINE> Repairs poster grids, wall orientations and the exhibition poster's pillar attachment in Nekomata Ridge. Single-player Build 42.22.2.",
+      "runtime_files": 5,
+      "runtime_bytes": 8216,
+      "reconstruction_modes": {
+        "own": 5
+      },
+      "distribution": "optional_in_patch_collection",
+      "compatibility_candidate_game": "42.22.2"
+    },
+    {
+      "id": "SuQingVehicleRadioCompat_4222",
+      "folder": "SuQingVehicleRadioCompat_4222",
+      "version": "0.1.1",
+      "title_zh": "蘇清的车辆军用电台兼容",
+      "title_en": "SuQing's Vehicle Military Radio Compatibility",
+      "description_original": "修复四款 1993 福特野马和 Pierce Arrow Quint 的军用电台，并补齐两款野马的枪架模板。",
+      "requires_raw": "93mustangSSP,90pierceArrow",
+      "load_after_raw": "93mustangSSP,90pierceArrow",
+      "required_mods": [
+        "93mustangSSP",
+        "90pierceArrow"
+      ],
+      "load_after_mods": [
+        "93mustangSSP",
+        "90pierceArrow"
+      ],
+      "doc": "docs/patches/SuQingVehicleRadioCompat_4222.md",
+      "reconstruction_status": "recipes_ready",
+      "source_runtime_info": "42/mod.info",
+      "summary_zh": "修正四款 1993 福特野马和 Pierce Arrow Quint 车载电台的旧物品 ID。补齐两款野马的枪架模板。",
+      "summary_en": "Corrects the military-radio item ID on four 1993 Ford Mustangs and the Pierce Arrow Quint. Restores the gun rack template for two Mustang variants.",
+      "runtime_files": 7,
+      "runtime_bytes": 52675,
+      "reconstruction_modes": {
+        "own": 1,
+        "patch": 6
+      },
+      "excluded_files": [],
+      "source_roots": [
+        "workshop"
+      ],
+      "compatibility_candidate_game": "42.22.2",
+      "distribution": "git_diffs_local_rebuild"
     }
   ]
 }

@@ -1,0 +1,6774 @@
+{
+  "mods": [
+    {
+      "id": "SuQingTailorFantasy_4222",
+      "prefix": "SQTFW",
+      "source_id": "FantasyWorkshopVS42_4.0",
+      "source_folder": "3717576490/mods/oldcat/42",
+      "title": {
+        "CN": "蘇清的幻想工坊裁缝兼容",
+        "EN": "SuQing's Tailoring for Fantasy Workshop"
+      },
+      "label": {
+        "CN": "幻想工坊",
+        "EN": "Fantasy Workshop"
+      },
+      "items": [
+        [
+          "AnnaSet.txt",
+          "clothes_cat16_L",
+          "JK青时雨长款(L)",
+          "JK Green Rain Long Top (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "TifaSet.txt",
+          "pant_cat16_L",
+          "JK青时雨裙(L)",
+          "JK Green Rain Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat47.txt",
+          "pant_cat16_1_L",
+          "JK青时雨裙·长(L)",
+          "JK Green Rain Long Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ClukaySet.txt",
+          "clothes_cat51",
+          "可露凯上衣(S)",
+          "Clukay Top (S)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ClukaySet.txt",
+          "clothes_cat51_L",
+          "可露凯上衣(L)",
+          "Clukay Top (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ClukaySet.txt",
+          "shoe_cat51",
+          "可露凯鞋",
+          "Clukay Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "ExusiaiSet.txt",
+          "clothes_cat54",
+          "能天使衣服(S)",
+          "Exusiai Outfit (S)",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "ExusiaiSet.txt",
+          "clothes_cat54_M",
+          "能天使衣服(M)",
+          "Exusiai Outfit (M)",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "ExusiaiSet.txt",
+          "clothes_cat54_L",
+          "能天使衣服(L)",
+          "Exusiai Outfit (L)",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "BunnyGirlSet.txt",
+          "Bunny_cat_L",
+          "兔女郎连体衣·cat(L)",
+          "Bunny Girl Jumpsuit (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "BunnyGirlSet.txt",
+          "Bunny_nan_L",
+          "兔女郎连体衣·nan(L)",
+          "Bunny Girl Jumpsuit (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "BunnyGirlSet.txt",
+          "Bunny_wa_nan_L",
+          "兔女郎连体衣·wa(L)",
+          "Bunny Girl Jumpsuit (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "CoreTechSet.txt",
+          "CoreTechMiniSkirt_L",
+          "核心技术短裙(L)",
+          "Core Tech Mini Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "CoreTechSet.txt",
+          "CoreTechShirt_L",
+          "核心技术衬衣(L)",
+          "Core Tech Shirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SilverFirWhite.txt",
+          "Fluffy01_cat_shoe",
+          "银杉白鞋子",
+          "Silver Fir White Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "MacchiatoSet.txt",
+          "MacchiatoPants_L",
+          "玛奇朵裤子(L)",
+          "Macchiato Pants (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "MacchiatoSet.txt",
+          "MacchiatoTop_L",
+          "玛奇朵衣服(L)",
+          "Macchiato Outfit (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "MaiXiaowenSet.txt",
+          "Mai_Clothes_01",
+          "麦鼠鼠衣服",
+          "Mai Clothes 01",
+          [
+            "Winter",
+            "RefurbishLeather"
+          ]
+        ],
+        [
+          "MaiXiaowenSet.txt",
+          "Mai_Gloves_01",
+          "麦鼠鼠手套",
+          "Mai Gloves 01",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "MaiXiaowenSet.txt",
+          "Mai_Pants_02",
+          "麦鼠鼠裤子",
+          "Mai Pants 02",
+          [
+            "Winter",
+            "RefurbishLeather"
+          ]
+        ],
+        [
+          "MaiXiaowenSet.txt",
+          "Mai_Pants_02_L",
+          "麦鼠鼠裤子(L)",
+          "Mai Xiaowen Pants (L)",
+          [
+            "Winter",
+            "RefurbishLeather"
+          ]
+        ],
+        [
+          "MaiXiaowenSet.txt",
+          "Mai_Shoes_01",
+          "麦鼠鼠鞋子",
+          "Mai Shoes 01",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "MaiXiaowenSet.txt",
+          "Mai_Shoes_02",
+          "麦鼠鼠鞋子02",
+          "Mai Shoes 02",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "old_cat47.txt",
+          "Pants_cat47",
+          "武装胖次",
+          "Armed Panties",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat74.txt",
+          "Pants_cat74",
+          "74套装裤子",
+          "Set 74 Pants",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat75.txt",
+          "Pants_cat75",
+          "75套装裤子",
+          "Set 75 Pants",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat_beike.txt",
+          "SM_cat1",
+          "SM束带",
+          "SM Garter Belt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "Tactical02Set.txt",
+          "SST02_Boots",
+          "02战术靴子",
+          "02 Tactical Boots",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "Tactical02Set.txt",
+          "SST02_Gloves",
+          "02战术手套",
+          "02 Tactical Gloves",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "Tactical02Set.txt",
+          "SST02_Pants",
+          "02战术裤子",
+          "02 Tactical Pants",
+          [
+            "Winter",
+            "RefurbishLeather"
+          ]
+        ],
+        [
+          "Tactical02Set.txt",
+          "SST02_Pants_FL",
+          "02战术裤子(L)",
+          "Tactical 02 Pants (L)",
+          [
+            "Winter",
+            "RefurbishLeather"
+          ]
+        ],
+        [
+          "Tactical01Set.txt",
+          "SST_Boots",
+          "战术靴子",
+          "Tactical Boots",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "Tactical01Set.txt",
+          "SST_Boots_1",
+          "战术靴子(黑)",
+          "Tactical Boots (Black)",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "Tactical01Set.txt",
+          "SST_Gloves",
+          "战术手套",
+          "Tactical Gloves",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "Tactical01Set.txt",
+          "SST_Gloves_1",
+          "战术手套(黑)",
+          "Tactical Gloves (Black)",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "TacticalJKSet.txt",
+          "SST_JK_Boots",
+          "战术JK靴子",
+          "Tactical JK Boots",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "TacticalJKSet.txt",
+          "SST_JK_Pants",
+          "战术JK下装",
+          "Tactical JK Bottom",
+          [
+            "Winter",
+            "RefurbishLeather"
+          ]
+        ],
+        [
+          "TacticalJKSet.txt",
+          "SST_JK_clothing",
+          "战术JK上衣",
+          "Tactical JK Top",
+          [
+            "Winter",
+            "RefurbishLeather"
+          ]
+        ],
+        [
+          "TacticalJKSet.txt",
+          "SST_JK_clothing1",
+          "战术JK内衣",
+          "Tactical JK Inner",
+          [
+            "Winter",
+            "RefurbishLeather"
+          ]
+        ],
+        [
+          "TacticalJKSet.txt",
+          "SST_JK_clothing_L",
+          "战术JK上衣(L)",
+          "Tactical JK Top (L)",
+          [
+            "Winter",
+            "RefurbishLeather"
+          ]
+        ],
+        [
+          "Tactical01Set.txt",
+          "SST_JK_pants_L",
+          "战术JK裤子(L)",
+          "Tactical JK Pants (L)",
+          [
+            "Winter",
+            "RefurbishLeather"
+          ]
+        ],
+        [
+          "Tactical01Set.txt",
+          "SST_Pants",
+          "战术裤子",
+          "Tactical Pants",
+          [
+            "Winter",
+            "RefurbishLeather"
+          ]
+        ],
+        [
+          "Tactical01Set.txt",
+          "SST_Pants_1",
+          "战术裤子(黑)",
+          "Tactical Pants (Black)",
+          [
+            "Winter",
+            "RefurbishLeather"
+          ]
+        ],
+        [
+          "Tactical01Set.txt",
+          "SST_Pants_L",
+          "战术裤子(L)",
+          "Tactical Pants (L)",
+          [
+            "Winter",
+            "RefurbishLeather"
+          ]
+        ],
+        [
+          "CoreTechSet.txt",
+          "Shoes28_nan0",
+          "核心技术运动鞋",
+          "Core Tech Sneakers",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "Socks02.txt",
+          "Socks01_cat01",
+          "吊带袜",
+          "Garter Stockings",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "Socks02.txt",
+          "Socks01_cat01_L",
+          "吊带袜(L)",
+          "Garter Stockings (L)",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "LittleDevilSet.txt",
+          "Socks06_nan0",
+          "小恶魔网眼袜",
+          "Devil Mesh Socks",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "LittleDevilSet.txt",
+          "Socks06_nan0_L",
+          "小恶魔网眼袜(L)",
+          "Devil Mesh Socks (L)",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "LittleDevilWhiteHeartSet.txt",
+          "Socks06_nan1",
+          "小恶魔网眼袜2",
+          "Devil Mesh Socks2",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "LittleDevilBlackWhiteSet.txt",
+          "Socks06_nan2",
+          "小恶魔网眼袜_白短",
+          "Devil Mesh Socks White Short",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "LittleDevilPureWhiteCoat.txt",
+          "Socks06_nan4",
+          "小恶魔网眼袜",
+          "Devil Mesh Socks",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "Socks02.txt",
+          "Socks0_cat",
+          "过膝袜",
+          "Over-the-Knee Socks",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "Socks02.txt",
+          "Socks0_cat_L",
+          "过膝袜(L)",
+          "Over-the-Knee Socks (L)",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "FallenAngelSet.txt",
+          "Socks11_nan0",
+          "堕天使丝袜",
+          "Fallen Angel Stockings",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "FallenAngelWhitePlaidSet.txt",
+          "Socks11_nan1",
+          "白格堕天使丝袜",
+          "Fallen Angel Stockings White Plaid",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "FallenAngelWhiteSet.txt",
+          "Socks11_nan2",
+          "白堕天使丝袜",
+          "Fallen Angel Stockings Pure White",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "FallenAngelPurpleSet.txt",
+          "Socks11_nan3",
+          "紫堕天使丝袜",
+          "Fallen Angel Stockings Purple",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "EclairSet.txt",
+          "Socks12_nan0",
+          "埃克莱尔短袜",
+          "Eclair Short Socks",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "UrbanGangGirlSet.txt",
+          "Socks15_nan0",
+          "都市帮派袜",
+          "Urban Gang Socks",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "ProPear.txt",
+          "Socks45_cat",
+          "Pro梨袜子",
+          "ProPear Socks",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "VictorSet.txt",
+          "Socks_cat52",
+          "维克托战术绑腿",
+          "Victor Tactical Leg Wraps",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "ExusiaiSet.txt",
+          "Socks_cat54",
+          "能天使过膝袜",
+          "Exusiai Knee-High Socks",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "Socks01.txt",
+          "Socks_nan0",
+          "黑色过膝袜",
+          "Black Over-Knee Socks",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "Socks01.txt",
+          "Socks_nan1",
+          "白色过膝袜",
+          "White Over-Knee Socks",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "LinneSet.txt",
+          "Socks_nan64",
+          "中筒袜",
+          "Calf Socks",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "RoseType1Set.txt",
+          "Tshirt_cat58",
+          "蔷薇1型袖子",
+          "Rose Type-1Sleeves",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "KikataKazuSet.txt",
+          "Tshirt_cat61",
+          "鬼方佳背带",
+          "Kikata Kazu Strap",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "KikataKazuSet.txt",
+          "Tshirt_cat61_M",
+          "鬼方佳背带(M)",
+          "Kikata Kazu Strap",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleRedShirt.txt",
+          "XXhong",
+          "小小红衬衣",
+          "Little Red Shirt",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleRedShirt.txt",
+          "XXhong_M",
+          "小小红衬衣(M)",
+          "Little Red Shirt",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "AnnaSet.txt",
+          "annaxiezi",
+          "YR的靴子",
+          "YR Boots",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "old_cat_beike.txt",
+          "beike_cat1",
+          "两片海贝壳(M)",
+          "Two Seashells (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat_beike.txt",
+          "beike_cat2",
+          "一片海贝壳",
+          "One Seashell",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "QuietSet.txt",
+          "bra_cat12_L",
+          "黑岩内衣(L)",
+          "Black Rock Underwear (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "QuietSet.txt",
+          "bra_cat19",
+          "静静战术内衣(S)",
+          "Quiet Tactical Underwear (S)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "QuietSet.txt",
+          "bra_cat19_1",
+          "静静战术内衣(M)",
+          "Quiet Tactical Underwear (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "QuietSet.txt",
+          "bra_cat19_L",
+          "静静战术内衣(L)",
+          "Quiet Tactical Underwear (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "QuietSet - 副本.txt",
+          "bra_nan17",
+          "静静战术内衣2",
+          "Quiet Tactical Underwear 2",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "QuietSet - 副本.txt",
+          "bra_nan17_L",
+          "静静战术内衣2(L)",
+          "Quiet Tactical Underwear 2 (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "Tshirt_01G.txt",
+          "cat_Tshirt_01_L",
+          "白色衬衫(L)",
+          "White Shirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsSet.txt",
+          "clothes01_nan0",
+          "城市少女运动内衣",
+          "Urban Girl Sports Underwear",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsSet.txt",
+          "clothes01_nan0G",
+          "城市少女运动内衣(M)",
+          "Urban Girl Sports Underwear (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsSet.txt",
+          "clothes01_nan0_L",
+          "城市少女运动内衣(L)",
+          "Urban Girl Sports Underwear (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsSet.txt",
+          "clothes01_nan1",
+          "城市少女外套",
+          "Urban Girl Coat",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsBlueBlackSet.txt",
+          "clothes01_nan10",
+          "城市少女运动内衣_蓝黑",
+          "Urban Girl Sports Underwear Blue-Black",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsBlueBlackSet.txt",
+          "clothes01_nan10G",
+          "城市少女运动内衣_M_蓝黑",
+          "Urban Girl Sports Underwear Large Blue-Black",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsBlueBlackSet.txt",
+          "clothes01_nan11",
+          "城市少女外套_蓝黑",
+          "Urban Girl Coat Blue-Black",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsBlueBlackSet.txt",
+          "clothes01_nan12",
+          "城市少女无袖衬衣_蓝黑",
+          "Urban Girl Sleeveless Shirt Blue-Black",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsBlueBlackSet.txt",
+          "clothes01_nan12G",
+          "城市少女无袖衬衣G_蓝黑",
+          "Urban Girl Sleeveless Shirt G Blue-Black",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsSet.txt",
+          "clothes01_nan2",
+          "城市少女无袖衬衣",
+          "Urban Girl Sleeveless Shirt",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsWhitePinkSet.txt",
+          "clothes01_nan20",
+          "城市少女运动内衣_白粉",
+          "Urban Girl Sports Underwear White-Pink",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsWhitePinkSet.txt",
+          "clothes01_nan20G",
+          "城市少女运动内衣G_白粉",
+          "Urban Girl Sports Underwear G White-Pink",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsWhitePinkSet.txt",
+          "clothes01_nan21",
+          "城市少女外套_白粉",
+          "Urban Girl Coat White-Pink",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsWhitePinkSet.txt",
+          "clothes01_nan22",
+          "城市少女无袖衬衣_白粉",
+          "Urban Girl Sleeveless Shirt White-Pink",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsWhitePinkSet.txt",
+          "clothes01_nan22G",
+          "城市少女无袖衬衣G_白粉",
+          "Urban Girl Sleeveless Shirt G White-Pink",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsSet.txt",
+          "clothes01_nan2G",
+          "城市少女无袖衬衣(M)",
+          "Urban Girl Sleeveless Shirt (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsSet.txt",
+          "clothes01_nan2_L",
+          "城市少女无袖衬衣(L)",
+          "Urban Girl Sleeveless Shirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "GothicSet.txt",
+          "clothes02_nan0",
+          "哥特连衣裙",
+          "Gothic Dress",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "GothicSet.txt",
+          "clothes02_nan0_M",
+          "哥特连衣裙(M)",
+          "Gothic Dress",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "GothicSet.txt",
+          "clothes02_nan1",
+          "哥特羊毛外套",
+          "Gothic Wool Coat",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ShinraSet.txt",
+          "clothes03_nan0",
+          "森罗衬衣",
+          "Shinra Shirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ShinraSet.txt",
+          "clothes03_nan0_L",
+          "森罗衬衣(L)",
+          "Shinra Shirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ShinraSet.txt",
+          "clothes03_nan0_M",
+          "森罗衬衣(M)",
+          "Shinra Shirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VowSet.txt",
+          "clothes04_nan0",
+          "誓约外套",
+          "Oath Coat",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VowSet.txt",
+          "clothes04_nan0G",
+          "誓约外套(M)",
+          "Oath Coat (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VowSet.txt",
+          "clothes04_nan0_L",
+          "誓约外套(L)",
+          "Oath Coat (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VowSet.txt",
+          "clothes04_nan1",
+          "誓约衬衣",
+          "Oath Shirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VowSet.txt",
+          "clothes04_nan1G",
+          "誓约衬衣(M)",
+          "Oath Shirt (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VowSet.txt",
+          "clothes04_nan1_L",
+          "誓约衬衣(L)",
+          "Oath Shirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "BelovedSet.txt",
+          "clothes05_nan0",
+          "心爱衣",
+          "Beloved Dress",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "BelovedSet.txt",
+          "clothes05_nan0G",
+          "心爱衣(M)",
+          "Beloved Dress (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "BelovedSet.txt",
+          "clothes05_nan0_L",
+          "心爱衣(L)",
+          "Beloved Dress (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleDevilSet.txt",
+          "clothes06_nan0",
+          "小恶魔外套",
+          "Devil Coat",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleDevilSet.txt",
+          "clothes06_nan0_1",
+          "小恶魔上衣",
+          "Devil Top",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleDevilSet.txt",
+          "clothes06_nan0_1_L",
+          "小恶魔上衣(L)",
+          "Devil Top (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleDevilSet.txt",
+          "clothes06_nan0_1_M",
+          "小恶魔上衣(M)",
+          "Little Devil Top",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleDevilWhiteHeartSet.txt",
+          "clothes06_nan1",
+          "小恶魔外套_白心",
+          "Devil Coat White Heart",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleDevilWhiteHeartSet.txt",
+          "clothes06_nan1_1",
+          "小恶魔上衣_粉格",
+          "Devil Top Plaid Pink",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleDevilBlackWhiteSet.txt",
+          "clothes06_nan2",
+          "小恶魔外套_黑心",
+          "Devil Coat Black Heart",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleDevilBlackWhiteSet.txt",
+          "clothes06_nan2_1",
+          "小恶魔上衣_灰格",
+          "Devil Top Grey Plaid",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleDevilPureWhiteCoat.txt",
+          "clothes06_nan4",
+          "小恶魔外套_白色",
+          "Devil Coat Pure White",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleDevilPureWhiteCoat.txt",
+          "clothes06_nan4_1",
+          "小恶魔上衣_黑网",
+          "Devil Top Black Mesh",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "YuriGirlSet.txt",
+          "clothes07_nan0",
+          "百合少女外套",
+          "Lily Girl Coat",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "JiraiKeiGirlSet.txt",
+          "clothes08_nan0",
+          "地雷系少女外套",
+          "Mine Girl Coat",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ArmedMaidSet.txt",
+          "clothes09_nan0",
+          "武装女仆外套",
+          "Armed Maid Coat",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ArmedMaidPinkSet.txt",
+          "clothes09_nan1",
+          "武装女仆外套_粉",
+          "Armed Maid Coat Pink",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "StreetGirlSet.txt",
+          "clothes10_nan0",
+          "街头少女背心",
+          "Street Girl Tank Top",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "StreetGirlSet.txt",
+          "clothes10_nan1",
+          "街头少女外套",
+          "Street Girl Coat",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "FallenAngelSet.txt",
+          "clothes11_nan0",
+          "堕天使夹克",
+          "Fallen Angel Jacket",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "FallenAngelSet.txt",
+          "clothes11_nan0_2",
+          "堕天使背心",
+          "Fallen Angel Tank Top",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "FallenAngelWhitePlaidSet.txt",
+          "clothes11_nan1",
+          "白格堕天使夹克",
+          "Fallen Angel Jacket White Plaid",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "FallenAngelWhitePlaidSet.txt",
+          "clothes11_nan1_2",
+          "白格堕天使背心",
+          "Fallen Angel Tank Top White Plaid",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "FallenAngelWhiteSet.txt",
+          "clothes11_nan2",
+          "白堕天使夹克",
+          "Fallen Angel Jacket Pure White",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "FallenAngelWhiteSet.txt",
+          "clothes11_nan2_2",
+          "白堕天使背心",
+          "Fallen Angel Tank Top Pure White",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "FallenAngelPurpleSet.txt",
+          "clothes11_nan3",
+          "紫堕天使夹克",
+          "Fallen Angel Jacket Purple",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "FallenAngelPurpleSet.txt",
+          "clothes11_nan3_2",
+          "紫堕天使背心",
+          "Fallen Angel Tank Top Purple",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "EclairSet.txt",
+          "clothes12_nan0",
+          "埃克莱尔连衣裙",
+          "Eclair Dress",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "EclairSet.txt",
+          "clothes12_nan0_L",
+          "埃克莱尔连衣裙(L)",
+          "Eclair Dress (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "EclairSet.txt",
+          "clothes12_nan0g",
+          "埃克莱尔连衣裙(M)",
+          "Eclair Dress (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "BloomSet.txt",
+          "clothes13_nan0",
+          "绽放连衣裙",
+          "Bloom Dress",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "BloomSet.txt",
+          "clothes13_nan0_L",
+          "绽放连衣裙(L)",
+          "Bloom Dress (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "BloomSet.txt",
+          "clothes13_nan0g",
+          "绽放连衣裙(M)",
+          "Bloom Dress (Large)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ChristmasSet.txt",
+          "clothes14_nan0",
+          "圣诞外套",
+          "Christmas Coat",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ChristmasSet.txt",
+          "clothes14_nan0G",
+          "圣诞外套(M)",
+          "Christmas Coat (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ChristmasSet.txt",
+          "clothes14_nan0_L",
+          "圣诞外套(L)",
+          "Christmas Coat (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGangGirlSet.txt",
+          "clothes15_nan0",
+          "都市帮派少女无袖衬衣",
+          "Urban Gang Girl Sleeveless Shirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGangGirlSet.txt",
+          "clothes15_nan0G",
+          "都市帮派少女无袖衬衣(M)",
+          "Urban Gang Girl Sleeveless Shirt (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGangGirlSet.txt",
+          "clothes15_nan0_1",
+          "都市帮派少女外套",
+          "Urban Gang Girl Coat",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGangGirlSet.txt",
+          "clothes15_nan0_L",
+          "都市帮派少女无袖衬衣(L)",
+          "Urban Gang Girl Sleeveless Shirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "TrendyGirl.txt",
+          "clothes27_nan1",
+          "潮流少女",
+          "Trendy Girl",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "TrendyGirl.txt",
+          "clothes27_nan1G",
+          "潮流少女巨乳",
+          "Trendy Girl Big Breast",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "CoreTechSet.txt",
+          "clothes28_nan0",
+          "核心技术衬衣",
+          "Core Tech Shirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "CoreTechSet.txt",
+          "clothes28_nan1",
+          "核心技术外套",
+          "Core Tech Coat",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleRedShirt.txt",
+          "clothes_XXhong_L",
+          "小小红衬衣(L)",
+          "Little Red Shirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2BSet.txt",
+          "clothes_cat1",
+          "寄叶战术衣服(S)",
+          "Yorha Tactical Outfit (S)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat9.txt",
+          "clothes_cat10_L",
+          "女仆上衣(L)",
+          "Maid Top (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "MeixueSet.txt",
+          "clothes_cat14",
+          "媚雪裙(M)",
+          "Snow Charm Skirt (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "MeixueSet.txt",
+          "clothes_cat14_1",
+          "媚雪裙(S)",
+          "Snow Charm Skirt (S)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "MeixueSet.txt",
+          "clothes_cat14_L",
+          "媚雪裙(L)",
+          "Snow Charm Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "BunnyGirlSet.txt",
+          "clothes_cat15",
+          "兔女郎连体衣(M)",
+          "Bunny Girl Jumpsuit (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "BunnyGirlSet.txt",
+          "clothes_cat15_L",
+          "兔女郎连体衣(L)",
+          "Bunny Girl Jumpsuit (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "AnnaSet.txt",
+          "clothes_cat17",
+          "安娜制服(M)",
+          "Anna Uniform (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "AnnaSet.txt",
+          "clothes_cat17_L",
+          "安娜制服(L)",
+          "Anna Uniform (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "TifaSet.txt",
+          "clothes_cat18",
+          "蒂法斗衣(M)",
+          "Tifa Combat Outfit (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "TifaSet.txt",
+          "clothes_cat18_L",
+          "蒂法斗衣(L)",
+          "Tifa Combat Outfit (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SeptemberSet.txt",
+          "clothes_cat20",
+          "九月连衣裙(S)",
+          "September Dress (S)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SeptemberSet.txt",
+          "clothes_cat20_1",
+          "九月连衣裙(S)",
+          "September Dress (S)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SeptemberSet.txt",
+          "clothes_cat20_L",
+          "九月连衣裙(L)",
+          "September Dress (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "OverallsShirt.txt",
+          "clothes_cat21",
+          "背带衬衣",
+          "Suspender Shirt",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "OverallsShirt.txt",
+          "clothes_cat21_L",
+          "背带衬衣(L)",
+          "Suspender Shirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SeptemberJKSet.txt",
+          "clothes_cat22",
+          "九月JK外套",
+          "September JK Coat",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SeptemberJKSet.txt",
+          "clothes_cat22_L",
+          "九月JK外套(L)",
+          "September JK Coat (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat23.txt",
+          "clothes_cat23",
+          "可爱少女",
+          "Cute Girl Outfit",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat23.txt",
+          "clothes_cat23_L",
+          "可爱少女(L)",
+          "Cute Girl Outfit (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LaraSet.txt",
+          "clothes_cat24",
+          "劳拉上衣(M)",
+          "Lara Top (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LaraSet.txt",
+          "clothes_cat24_L",
+          "劳拉上衣(L)",
+          "Lara Top (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "CowSet.txt",
+          "clothes_cat25",
+          "奶牛内衣(M)",
+          "Cow Underwear (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "CowSet.txt",
+          "clothes_cat25_L",
+          "奶牛内衣(L)",
+          "Cow Underwear (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "OLSet.txt",
+          "clothes_cat26",
+          "OL上衣(M)",
+          "OL Top (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "OLSet.txt",
+          "clothes_cat26_L",
+          "OL上衣(L)",
+          "OL Top (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "InvestigatorBodysuit.txt",
+          "clothes_cat27",
+          "搜查官紧身衣(M)",
+          "Inspector Tights (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "InvestigatorBodysuit.txt",
+          "clothes_cat27_L",
+          "搜查官紧身衣(L)",
+          "Inspector Tights (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "JillSet.txt",
+          "clothes_cat28",
+          "吉尔上衣(M)",
+          "Jill Top (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "JillSet.txt",
+          "clothes_cat28_L",
+          "吉尔上衣(L)",
+          "Jill Top (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "CheongsamSet.txt",
+          "clothes_cat29",
+          "旗袍上衣(M)",
+          "Cheongsam Top (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "CheongsamSet.txt",
+          "clothes_cat29_L",
+          "旗袍上衣(L)",
+          "Cheongsam Top (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "AnnaSet.txt",
+          "clothes_cat31",
+          "安娜女仆装(M)",
+          "Anna Maid Outfit (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "AnnaSet.txt",
+          "clothes_cat31_L",
+          "安娜女仆装(L)",
+          "Anna Maid Outfit (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "RapiSet.txt",
+          "clothes_cat32",
+          "拉毗旗袍(M)",
+          "Rapi Cheongsam (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "RapiSet.txt",
+          "clothes_cat32A",
+          "拉毗战术马甲",
+          "Rapi Tactical Vest",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "RapiSet.txt",
+          "clothes_cat32_L",
+          "拉毗旗袍(L)",
+          "Rapi Cheongsam (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "IshtarSet.txt",
+          "clothes_cat33",
+          "伊什塔尔圣衣",
+          "Ishtar Sacred Robe",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "IshtarSet.txt",
+          "clothes_cat33_L",
+          "伊什塔尔圣衣(L)",
+          "Ishtar Sacred Robe (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "MikoSet.txt",
+          "clothes_cat35",
+          "巫女服(S)",
+          "Miko Dress (S)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "MikoSet.txt",
+          "clothes_cat35_L",
+          "巫女服(L)",
+          "Miko Dress (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "MikoSet.txt",
+          "clothes_cat36_L",
+          "巫女服2(L)",
+          "Miko Outfit 2 (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "AdaWongSet.txt",
+          "clothes_cat38",
+          "艾达王旗袍(M)",
+          "Ada Wong Cheongsam (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "AdaWongSet.txt",
+          "clothes_cat38_1",
+          "艾达王战斗服(M)",
+          "Ada Wong Combat Suit (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "AdaWongSet.txt",
+          "clothes_cat38_L",
+          "艾达王旗袍(L)",
+          "Ada Wong Cheongsam (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "AdaWongSet.txt",
+          "clothes_cat39_L",
+          "艾达王旗袍2(L)",
+          "Ada Wong Qipao 2 (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SQSet.txt",
+          "clothes_cat40",
+          "SQ衣(S)",
+          "SQ Outfit (S)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SQSet.txt",
+          "clothes_cat40_L",
+          "SQ衣(L)",
+          "SQ Outfit (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "Minazuki.txt",
+          "clothes_cat44",
+          "水无月(M)",
+          "Minazuki (M)",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "ProPear.txt",
+          "clothes_cat45_L",
+          "Pro梨(L)",
+          "Pro Pear (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ProPear.txt",
+          "clothes_cat45_M",
+          "Pro梨(M)",
+          "Pro Pear",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat47.txt",
+          "clothes_cat47",
+          "武装死库水(M)",
+          "Armed School Swimsuit (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat47.txt",
+          "clothes_cat47_1",
+          "武装内衣(M)",
+          "Armed Underwear (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat47.txt",
+          "clothes_cat47_1_L",
+          "武装内衣(L)",
+          "Armed Underwear (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat47.txt",
+          "clothes_cat47_L",
+          "武装死库水(L)",
+          "Armed School Swimsuit (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SpeedStarSet.txt",
+          "clothes_cat48",
+          "速度之星衣服(M)",
+          "Speed Star Outfit (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SpeedStarSet.txt",
+          "clothes_cat48_L",
+          "速度之星衣服(L)",
+          "Speed Star Outfit (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ReverseBunny.txt",
+          "clothes_cat49",
+          "逆兔套装(M)",
+          "Reverse Bunny Suit (M)",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "ReverseBunny.txt",
+          "clothes_cat49_L",
+          "逆兔套装(L)",
+          "Reverse Bunny Suit (L)",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "NazawaSet.txt",
+          "clothes_cat50",
+          "无泽上衣(S)",
+          "Nazawa Top (S)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "NazawaSet.txt",
+          "clothes_cat50_L",
+          "无泽上衣(L)",
+          "Nazawa Top (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VictorSet.txt",
+          "clothes_cat52",
+          "维克托战术背心(S)",
+          "Victor Tactical Vest (S)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VictorSet.txt",
+          "clothes_cat52_1",
+          "维克托战术外套(S)",
+          "Victor Tactical Coat (S)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VictorSet.txt",
+          "clothes_cat52_L",
+          "维克托战术背心(L)",
+          "Victor Tactical Vest (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VictorSet.txt",
+          "clothes_cat52_M",
+          "维克托战术背心(M)",
+          "Victor Tactical Vest",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SabrinaSet.txt",
+          "clothes_cat53",
+          "塞布丽娜衣服(S)",
+          "Sabrina Outfit (S)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SabrinaSet.txt",
+          "clothes_cat53_L",
+          "塞布丽娜衣服(L)",
+          "Sabrina Outfit (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ExusiaiSet.txt",
+          "clothes_cat54_1",
+          "能天使衬裙",
+          "Exusiai Petticoat",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ExusiaiSet.txt",
+          "clothes_cat54_1_M",
+          "能天使衬裙(M)",
+          "Exusiai Slip",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "WarfarinSet.txt",
+          "clothes_cat55",
+          "能威玛西娜衣服(S)",
+          "Warfarin Outfit (S)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "WarfarinSet.txt",
+          "clothes_cat55_L",
+          "能威玛西娜衣服(L)",
+          "Warfarin Outfit (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "MacchiatoSet.txt",
+          "clothes_cat57",
+          "玛奇朵衣服(S)",
+          "Macchiato Outfit (S)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "RoseType1Set.txt",
+          "clothes_cat58",
+          "蔷薇1型(S)",
+          "Rose Type-1 (S)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "RoseType1Set.txt",
+          "clothes_cat58_1",
+          "蔷薇1型紧身衣(S)",
+          "Rose Type-1Bodysuit (S)",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "LayaSet.txt",
+          "clothes_cat60",
+          "莱雅衬衣",
+          "Laya Shirt",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LayaSet.txt",
+          "clothes_cat60_L",
+          "莱雅衬衣(L)",
+          "Laya Shirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LayaSet.txt",
+          "clothes_cat60_M",
+          "莱雅衬衣(M)",
+          "Laya Shirt",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "KikataKazuSet.txt",
+          "clothes_cat61",
+          "鬼方佳外套",
+          "Kikata Kazu Coat",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "BlackRobe.txt",
+          "clothes_cat62",
+          "黑色长袍",
+          "Black Robe",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "FluoriteSet.txt",
+          "clothes_cat63",
+          "萤石上衣",
+          "Fluorite Top",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "FluoriteSet.txt",
+          "clothes_cat63_1",
+          "萤石连体衣",
+          "Fluorite Bodysuit",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "LinneSet.txt",
+          "clothes_cat64",
+          "琳奈服饰(M)",
+          "Linne Outfit",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LinneSet.txt",
+          "clothes_cat64_L",
+          "琳奈服饰(L)",
+          "Linne Outfit (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "EveSet.txt",
+          "clothes_cat65",
+          "伊芙服饰",
+          "Eve Outfit",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "EveSet.txt",
+          "clothes_cat65_L",
+          "伊芙服饰(L)",
+          "Eve Outfit (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "GengchenSet.txt",
+          "clothes_cat66",
+          "庚辰服饰",
+          "Gengchen Outfit",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "GengchenSet.txt",
+          "clothes_cat66_L",
+          "庚辰服饰(L)",
+          "Gengchen Outfit (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "JuwangSet.txt",
+          "clothes_cat67",
+          "橘望服饰",
+          "Juwang Outfit",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "JuwangSet.txt",
+          "clothes_cat67_L",
+          "橘望服饰(L)",
+          "Juwang Outfit (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "JuwangSet.txt",
+          "clothes_cat67_M",
+          "橘望服饰(M)",
+          "Juwang Outfit",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VictorCampusSet.txt",
+          "clothes_cat68",
+          "维克托校园外套",
+          "Victor Campus Coat",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VictorCampusSet.txt",
+          "clothes_cat68_1",
+          "维克托校园毛衣",
+          "Victor Campus Sweater",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VictorCampusSet.txt",
+          "clothes_cat68_1_L",
+          "维克托校园毛衣(L)",
+          "Victor Campus Sweater (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "TacticalBodysuit.txt",
+          "clothes_cat71",
+          "战术紧身衣(中)",
+          "Tactical Bodysuit (Medium)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "DanjinSet.txt",
+          "clothes_cat72",
+          "丹瑾服饰",
+          "Danjin Outfit",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "DanjinSet.txt",
+          "clothes_cat72_L",
+          "丹瑾服饰(L)",
+          "Danjin Outfit (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "InoriSet.txt",
+          "clothes_cat73",
+          "楪祈服饰",
+          "Inori Outfit",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "InoriSet.txt",
+          "clothes_cat73_L",
+          "楪祈服饰(L)",
+          "Inori Outfit (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat74.txt",
+          "clothes_cat74",
+          "74套装上衣",
+          "Set 74 Top",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat74.txt",
+          "clothes_cat74_L",
+          "74套装上衣(L)",
+          "Set 74 Top (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat75.txt",
+          "clothes_cat75",
+          "75套装上衣",
+          "Set 75 Top",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat76.txt",
+          "clothes_cat76",
+          "76套装上衣",
+          "Set 76 Top",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat76.txt",
+          "clothes_cat76_L",
+          "76套装上衣(L)",
+          "Set 76 Top (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SeeSet.txt",
+          "clothes_cat77",
+          "海浪抹胸",
+          "Sea Wave Bandeau",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SeeSet.txt",
+          "clothes_cat77_1",
+          "透明睡衣",
+          "Sheer Sleepwear",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "Pasties.txt",
+          "clothes_cat8",
+          "Fuck乳贴(M)",
+          "Nipple Cover (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "Pasties.txt",
+          "clothes_cat8_1",
+          "Fuck逼贴",
+          "Private Cover",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "Pasties.txt",
+          "clothes_cat8_2",
+          "爱心乳贴(M)",
+          "Heart Nipple Cover (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "Pasties.txt",
+          "clothes_cat8_2_L",
+          "爱心乳贴(L)",
+          "Heart Nipple Cover (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "Pasties.txt",
+          "clothes_cat8_L",
+          "Fuck乳贴(L)",
+          "Nipple Cover (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat9.txt",
+          "clothes_cat9",
+          "害羞的修女(M)",
+          "Shy Nun Outfit (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat9.txt",
+          "clothes_cat9_L",
+          "害羞的修女(L)",
+          "Shy Nun Outfit (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "BacklessSweater.txt",
+          "clothes_catM",
+          "露背毛衣",
+          "Backless Sweater",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "BacklessSweater.txt",
+          "clothes_catM_L",
+          "露背毛衣(L)",
+          "Backless Sweater (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "BacklessSweater.txt",
+          "clothes_catMb",
+          "露背毛衣(M)",
+          "Backless Sweater (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2BSet.txt",
+          "clothes_cat_2b_L",
+          "寄叶战术衣服(L)",
+          "Yorha Tactical Outfit (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "QuietSet - 副本.txt",
+          "clothes_nan17",
+          "华法琳服饰·17",
+          "Warfarin Outfit 17",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "QuietSet - 副本 - 副本.txt",
+          "clothes_nan18",
+          "华法琳服饰·18",
+          "Warfarin Outfit 18",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "QuietSet - 副本 - 副本.txt",
+          "clothes_nan18_L",
+          "华法琳外套(L)",
+          "Warfarin Jacket (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsSet.txt",
+          "glove01_nan0",
+          "城市少女露指手套",
+          "Urban Girl Fingerless Gloves",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "UrbanGirlSportsBlueBlackSet.txt",
+          "glove01_nan10",
+          "城市少女露指手套_蓝黑",
+          "Urban Girl Fingerless Gloves Blue-Black",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "UrbanGirlSportsWhitePinkSet.txt",
+          "glove01_nan20",
+          "城市少女露指手套_白粉",
+          "Urban Girl Fingerless Gloves White-Pink",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "BelovedSet.txt",
+          "glove05_nan0",
+          "心爱袖",
+          "Beloved Sleeves",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "JiraiKeiGirlSet.txt",
+          "glove08_nan0",
+          "地雷系少女袖",
+          "Mine Girl Sleeves",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "ArmedMaidSet.txt",
+          "glove09_nan0",
+          "武装女仆袖",
+          "Armed Maid Sleeves",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "ArmedMaidPinkSet.txt",
+          "glove09_nan1",
+          "武装女仆袖_粉",
+          "Armed Maid Sleeves Pink",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "TifaSet.txt",
+          "glove_cat18",
+          "蒂法拳套",
+          "Tifa Gloves",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "QuietSet.txt",
+          "glove_cat19",
+          "静静战术手套",
+          "Quiet Tactical Gloves",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "SeptemberSet.txt",
+          "glove_cat20",
+          "九月斗铠",
+          "September Armor Gauntlet",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "JillSet.txt",
+          "glove_cat28",
+          "吉尔手套",
+          "Jill Gloves",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "IshtarSet.txt",
+          "glove_cat33",
+          "伊什塔尔护臂",
+          "Ishtar Arm Guards",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "MikoSet.txt",
+          "glove_cat35",
+          "巫女腕",
+          "Miko Wrist Ornament",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "NazawaSet.txt",
+          "glove_cat50",
+          "无泽毛绒手套",
+          "Nazawa Fluffy Gloves",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "ExusiaiSet.txt",
+          "glove_cat54",
+          "能天使手套",
+          "Exusiai Gloves",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "WarfarinSet.txt",
+          "glove_cat55",
+          "能威玛西娜手套",
+          "Warfarin Gloves",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "RoseType1Set.txt",
+          "glove_cat58",
+          "蔷薇1型手套",
+          "Rose Type-1Gloves",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "LayaSet.txt",
+          "glove_cat60",
+          "莱雅手套",
+          "Laya Gloves",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "FluoriteSet.txt",
+          "glove_cat63",
+          "萤石手套",
+          "Fluorite Gloves",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "TacticalBodysuit.txt",
+          "glove_cat71",
+          "战术战斗手套",
+          "Tactical Combat Gloves",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "UrbanGirlSportsSet.txt",
+          "pant01_nan0",
+          "城市少女运动短裤",
+          "Urban Girl Sports Shorts",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsSet.txt",
+          "pant01_nan0_L",
+          "城市少女运动短裤(L)",
+          "Urban Girl Sports Shorts (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsBlueBlackSet.txt",
+          "pant01_nan10",
+          "城市少女运动短裤_蓝黑",
+          "Urban Girl Sports Shorts Blue-Black",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsWhitePinkSet.txt",
+          "pant01_nan20",
+          "城市少女运动短裤_白粉",
+          "Urban Girl Sports Shorts White-Pink",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ShinraSet.txt",
+          "pant03_nan0",
+          "森罗热裤",
+          "Shinra Hot Pants",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ShinraSet.txt",
+          "pant03_nan0_L",
+          "森罗热裤(L)",
+          "Shinra Hot Pants (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VowSet.txt",
+          "pant04_nan0",
+          "誓约裙",
+          "Oath Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VowSet.txt",
+          "pant04_nan0_L",
+          "誓约裙(L)",
+          "Oath Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "BelovedSet.txt",
+          "pant05_nan0",
+          "心爱裙",
+          "Beloved Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "BelovedSet.txt",
+          "pant05_nan0_L",
+          "心爱裙(L)",
+          "Beloved Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleDevilSet.txt",
+          "pant06_nan0",
+          "小恶魔裙",
+          "Devil Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleDevilSet.txt",
+          "pant06_nan0_L",
+          "小恶魔裙(L)",
+          "Devil Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleDevilWhiteHeartSet.txt",
+          "pant06_nan1",
+          "小恶魔裙_粉格",
+          "Devil Skirt Plaid Pink",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleDevilBlackWhiteSet.txt",
+          "pant06_nan2",
+          "小恶魔裙3_灰格",
+          "Devil Skirt3 Grey Plaid",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleDevilPureWhiteCoat.txt",
+          "pant06_nan4",
+          "小恶魔裙_黑色",
+          "Devil Skirt Black",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "YuriGirlSet.txt",
+          "pant07_nan0",
+          "百合少女裙",
+          "Lily Girl Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "YuriGirlSet.txt",
+          "pant07_nan0_L",
+          "百合少女裙(L)",
+          "Lily Girl Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "JiraiKeiGirlSet.txt",
+          "pant08_nan0",
+          "地雷系少女裙",
+          "Mine Girl Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "JiraiKeiGirlSet.txt",
+          "pant08_nan0_L",
+          "地雷系少女裙(L)",
+          "Mine Girl Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ArmedMaidSet.txt",
+          "pant09_nan0",
+          "武装女仆过膝袜",
+          "Armed Maid Knee-High Socks",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "ArmedMaidPinkSet.txt",
+          "pant09_nan1",
+          "武装女仆过膝袜_粉",
+          "Armed Maid Knee-High Socks Pink",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "StreetGirlSet.txt",
+          "pant10_nan0",
+          "街头少女迷你裙",
+          "Street Girl Mini Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "StreetGirlSet.txt",
+          "pant10_nan0_L",
+          "街头少女迷你裙(L)",
+          "Street Girl Mini Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "FallenAngelSet.txt",
+          "pant11_nan0_1",
+          "堕天使百褶裙",
+          "Fallen Angel Pleated Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "FallenAngelSet.txt",
+          "pant11_nan0_1_L",
+          "堕天使百褶裙·长(L)",
+          "Fallen Angel Pleated Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "FallenAngelSet.txt",
+          "pant11_nan0_L",
+          "堕天使百褶裙(L)",
+          "Fallen Angel Pleated Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "FallenAngelWhitePlaidSet.txt",
+          "pant11_nan1_1",
+          "白格堕天使百褶裙",
+          "Fallen Angel Pleated Skirt White Plaid",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "FallenAngelWhiteSet.txt",
+          "pant11_nan2_1",
+          "白堕天使百褶裙",
+          "Fallen Angel Pleated Skirt Pure White",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "FallenAngelPurpleSet.txt",
+          "pant11_nan3_1",
+          "紫堕天使百褶裙",
+          "Fallen Angel Pleated Skirt Purple",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "StreetGirlSet.txt",
+          "pant14_nan0_L",
+          "街头少女短裙(L)",
+          "Street Girl Mini Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGangGirlSet.txt",
+          "pant15_nan0",
+          "都市帮派少女短裤",
+          "Urban Gang Girl Shorts",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGangGirlSet.txt",
+          "pant15_nan0_L",
+          "都市帮派少女短裤(L)",
+          "Urban Gang Girl Shorts (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LittleDevilSet.txt",
+          "pant16_nan0_L",
+          "小恶魔短裤(L)",
+          "Little Devil Shorts (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "TutuSkirt.txt",
+          "pant26_nan0",
+          "蛋糕裙",
+          "Cake Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "TutuSkirt.txt",
+          "pant26_nan0_L",
+          "芭蕾纱裙(L)",
+          "Tutu Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "CoreTechSet.txt",
+          "pant28_nan0",
+          "核心技术短裙",
+          "Core Tech Mini Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VowSet.txt",
+          "pant_cat11",
+          "誓约裤袜",
+          "Oath Pantyhose",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "BunnyGirlSet.txt",
+          "pant_cat15",
+          "兔女郎连体裤",
+          "Bunny Girl Overalls",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "TifaSet.txt",
+          "pant_cat18",
+          "蒂法背带裙",
+          "Tifa Suspender Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "TifaSet.txt",
+          "pant_cat18_L",
+          "蒂法背带裙(L)",
+          "Tifa Suspender Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "QuietSet.txt",
+          "pant_cat19",
+          "破洞裤袜",
+          "Ripped Pantyhose",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "old_cat47.txt",
+          "pant_cat1_L",
+          "武装胖次(L)",
+          "Armed Panties (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SeptemberJKSet.txt",
+          "pant_cat22",
+          "九月JK裙",
+          "September JK Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SeptemberJKSet.txt",
+          "pant_cat22_L",
+          "九月JK裙(L)",
+          "September JK Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LaraSet.txt",
+          "pant_cat24",
+          "劳拉短裤",
+          "Lara Shorts",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LaraSet.txt",
+          "pant_cat24_L",
+          "劳拉短裤(L)",
+          "Lara Shorts (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "CowSet.txt",
+          "pant_cat25",
+          "奶牛内裤",
+          "Cow Panties",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "CowSet.txt",
+          "pant_cat25_L",
+          "奶牛内裤(L)",
+          "Cow Panties (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "OLSet.txt",
+          "pant_cat26",
+          "OL包臀裙",
+          "OL Pencil Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "OLSet.txt",
+          "pant_cat26_L",
+          "OL包臀裙(L)",
+          "OL Pencil Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "JillSet.txt",
+          "pant_cat28",
+          "吉尔短裤",
+          "Jill Shorts",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "JillSet.txt",
+          "pant_cat28_L",
+          "吉尔短裤(L)",
+          "Jill Shorts (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "CheongsamSet.txt",
+          "pant_cat29",
+          "旗袍系带裤",
+          "Cheongsam Lace-Up Pants",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat47.txt",
+          "pant_cat2_L",
+          "武装胖次2(L)",
+          "Armored Briefs 2 (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "IshtarSet.txt",
+          "pant_cat33",
+          "伊什塔尔护腿",
+          "Ishtar Leg Guards",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "MikoSet.txt",
+          "pant_cat35",
+          "巫女裙",
+          "Miko Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat47.txt",
+          "pant_cat3_L",
+          "武装胖次3(L)",
+          "Armored Briefs 3 (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ProPear.txt",
+          "pant_cat45",
+          "Pro梨短裤",
+          "ProPear Shorts",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ProPear.txt",
+          "pant_cat45_L",
+          "Pro梨短裤(L)",
+          "ProPear Shorts (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SpeedStarSet.txt",
+          "pant_cat47_L",
+          "速度之星裤子(L)",
+          "Speed Star Pants (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SpeedStarSet.txt",
+          "pant_cat48",
+          "速度之星",
+          "Speed Star Pants",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SpeedStarSet.txt",
+          "pant_cat48_L",
+          "速度之星裤子2(L)",
+          "Speed Star Pants (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "NazawaSet.txt",
+          "pant_cat50",
+          "无泽短裙",
+          "Nazawa Mini Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "NazawaSet.txt",
+          "pant_cat50_L",
+          "无泽短裙(L)",
+          "Nazawa Mini Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VictorSet.txt",
+          "pant_cat52",
+          "维克托战术裤",
+          "Victor Tactical Pants",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VictorSet.txt",
+          "pant_cat52_L",
+          "维克托战术裤(L)",
+          "Victor Tactical Pants (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SabrinaSet.txt",
+          "pant_cat53",
+          "塞布丽娜裤子",
+          "Sabrina Pants",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SabrinaSet.txt",
+          "pant_cat53_L",
+          "塞布丽娜裤子(L)",
+          "Sabrina Pants (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ExusiaiSet.txt",
+          "pant_cat54",
+          "能天使裤子",
+          "Exusiai Pants",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "ExusiaiSet.txt",
+          "pant_cat54_L",
+          "能天使裤子(L)",
+          "Exusiai Pants (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "WarfarinSet.txt",
+          "pant_cat55",
+          "能威玛西娜裤子",
+          "Warfarin Pants",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "WarfarinSet.txt",
+          "pant_cat55_L",
+          "能威玛西娜裤子(L)",
+          "Warfarin Pants (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "MacchiatoSet.txt",
+          "pant_cat57",
+          "玛奇朵裤子",
+          "Macchiato Pants",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LayaSet.txt",
+          "pant_cat60",
+          "莱雅短裙",
+          "Laya Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LayaSet.txt",
+          "pant_cat60_L",
+          "莱雅短裙(L)",
+          "Laya Mini Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LinneSet.txt",
+          "pant_cat64",
+          "琳奈短裙",
+          "Linne Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "LinneSet.txt",
+          "pant_cat64_L",
+          "琳奈短裙(L)",
+          "Linne Mini Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "EveSet.txt",
+          "pant_cat65",
+          "伊芙短裙",
+          "Eve Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "EveSet.txt",
+          "pant_cat65_L",
+          "伊芙短裙(L)",
+          "Eve Mini Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "GengchenSet.txt",
+          "pant_cat66",
+          "庚辰短裙",
+          "Gengchen Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "GengchenSet.txt",
+          "pant_cat66_L",
+          "庚辰短裙(L)",
+          "Gengchen Mini Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "JuwangSet.txt",
+          "pant_cat67",
+          "橘望短裙",
+          "Juwang Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "JuwangSet.txt",
+          "pant_cat67_L",
+          "橘望短裙(L)",
+          "Juwang Mini Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VictorCampusSet.txt",
+          "pant_cat68",
+          "维克托校园短裙",
+          "Victor Campus Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "VictorCampusSet.txt",
+          "pant_cat68_L",
+          "维克托校园短裙(L)",
+          "Victor Campus Mini Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "TacticalBodysuit.txt",
+          "pant_cat71",
+          "战术战斗裤",
+          "Tactical Combat Pants",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "DanjinSet.txt",
+          "pant_cat72",
+          "丹瑾短裙",
+          "Danjin Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SeeSet.txt",
+          "pant_cat77",
+          "海浪裙",
+          "Sea Wave Skirt",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "SeeSet.txt",
+          "pant_cat77_L",
+          "海浪裙(L)",
+          "Sea Wave Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat9.txt",
+          "pant_cat7_L",
+          "害羞的修女裙(L)",
+          "Shy Nun Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "old_cat9.txt",
+          "pant_cat9",
+          "修女的蝴蝶结",
+          "Nun Bow Decoration",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "QuietSet - 副本.txt",
+          "pant_nan17",
+          "破洞连裤袜·17",
+          "Ripped Tights 17",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "QuietSet - 副本 - 副本.txt",
+          "pant_nan18",
+          "破洞连裤袜·18",
+          "Ripped Tights 18",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "SeptemberSet.txt",
+          "rutie20",
+          "乳贴",
+          "Nipple Cover",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "UrbanGirlSportsSet.txt",
+          "shoe01_nan0",
+          "城市少女运动鞋",
+          "Urban Girl Sneakers",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "UrbanGirlSportsBlueBlackSet.txt",
+          "shoe01_nan10",
+          "城市少女运动鞋_蓝黑",
+          "Urban Girl Sneakers Blue-Black",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "UrbanGirlSportsWhitePinkSet.txt",
+          "shoe01_nan20",
+          "城市少女运动鞋_白粉",
+          "Urban Girl Sneakers White-Pink",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "GothicSet.txt",
+          "shoe02_nan0",
+          "哥特厚底高跟鞋",
+          "Gothic Platform High Heels",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "ShinraSet.txt",
+          "shoe03_nan0",
+          "森罗绑带高跟鞋",
+          "Shinra Lace-Up High Heels",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "VowSet.txt",
+          "shoe04_nan0",
+          "誓约高跟鞋",
+          "Oath High Heels",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "LittleDevilSet.txt",
+          "shoe06_nan0",
+          "小恶魔松糕鞋",
+          "Devil Platform Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "LittleDevilWhiteHeartSet.txt",
+          "shoe06_nan1",
+          "小恶魔松糕鞋_白色",
+          "Devil Platform Shoes White",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "LittleDevilBlackWhiteSet.txt",
+          "shoe06_nan2",
+          "小恶魔松糕鞋_黑色",
+          "Devil Platform Shoes Black",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "LittleDevilPureWhiteCoat.txt",
+          "shoe06_nan4",
+          "小恶魔松糕鞋_白翅",
+          "Devil Platform Shoes White Wings",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "YuriGirlSet.txt",
+          "shoe07_nan0",
+          "百合少女鞋",
+          "Lily Girl Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "JiraiKeiGirlSet.txt",
+          "shoe08_nan0",
+          "地雷系少女鞋",
+          "Mine Girl Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "ArmedMaidSet.txt",
+          "shoe09_nan0",
+          "武装女仆鞋",
+          "Armed Maid Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "ArmedMaidPinkSet.txt",
+          "shoe09_nan1",
+          "武装女仆鞋_粉",
+          "Armed Maid Shoes Pink",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "FallenAngelSet.txt",
+          "shoe11_nan0",
+          "堕天使厚底鞋",
+          "Fallen Angel Platform Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "FallenAngelWhitePlaidSet.txt",
+          "shoe11_nan1",
+          "白格堕天使厚底鞋",
+          "Fallen Angel Platform Shoes White Plaid",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "FallenAngelWhiteSet.txt",
+          "shoe11_nan2",
+          "白堕天使厚底鞋",
+          "Fallen Angel Platform Shoes Pure White",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "FallenAngelPurpleSet.txt",
+          "shoe11_nan3",
+          "紫堕天使厚底鞋",
+          "Fallen Angel Platform Shoes Purple",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "EclairSet.txt",
+          "shoe12_nan0",
+          "埃克莱尔厚底鞋",
+          "Eclair Platform Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "UrbanGangGirlSet.txt",
+          "shoe15_nan0",
+          "都市帮派少女鞋",
+          "Urban Gang Girl Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "TacticalJKSet.txt",
+          "shoe_cat0",
+          "JK冰淇淋甜筒",
+          "JK Ice Cream Cone",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2BSet.txt",
+          "shoe_cat1",
+          "寄叶战术长筒靴",
+          "Yorha Tactical Long Boots",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "MeixueSet.txt",
+          "shoe_cat14",
+          "媚雪高跟鞋",
+          "Snow Charm High Heels",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "BunnyGirlSet.txt",
+          "shoe_cat15",
+          "兔女郎高跟鞋",
+          "Bunny Girl High Heels",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "AnnaSet.txt",
+          "shoe_cat17",
+          "安娜高跟鞋",
+          "Anna High Heels",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "TifaSet.txt",
+          "shoe_cat18",
+          "蒂法鞋",
+          "Tifa Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "QuietSet.txt",
+          "shoe_cat19",
+          "静静皮鞋",
+          "Quiet Leather Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "SeptemberSet.txt",
+          "shoe_cat20",
+          "九月战鞋",
+          "September Combat Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "LaraSet.txt",
+          "shoe_cat24",
+          "劳拉鞋",
+          "Lara Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "JillSet.txt",
+          "shoe_cat28",
+          "吉尔鞋",
+          "Jill Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "SQSet.txt",
+          "shoe_cat40",
+          "SQ鞋",
+          "SQ Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "ProPear.txt",
+          "shoe_cat45",
+          "Pro梨靴子",
+          "ProPear Boots",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "WeiyuSet.txt",
+          "shoe_cat46",
+          "未语高跟鞋",
+          "Weiyu High Heels",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "SpeedStarSet.txt",
+          "shoe_cat48",
+          "速度之星高跟鞋",
+          "Speed Star High Heels",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "NazawaSet.txt",
+          "shoe_cat50",
+          "无泽毛绒鞋",
+          "Nazawa Fluffy Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "VictorSet.txt",
+          "shoe_cat52",
+          "维克托战术鞋",
+          "Victor Tactical Boots",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "SabrinaSet.txt",
+          "shoe_cat53",
+          "塞布丽娜鞋子",
+          "Sabrina Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "ExusiaiSet.txt",
+          "shoe_cat54",
+          "能天使鞋子",
+          "Exusiai Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "WarfarinSet.txt",
+          "shoe_cat55",
+          "能威玛西娜鞋子",
+          "Warfarin Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "GiantBreastArmorSet.txt",
+          "shoe_cat56",
+          "巨乳战靴",
+          "Giant Breast Combat Boots",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "MacchiatoSet.txt",
+          "shoe_cat57",
+          "玛奇朵鞋子",
+          "Macchiato Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "RoseType1Set.txt",
+          "shoe_cat58",
+          "蔷薇1型高跟鞋",
+          "Rose Type-1High Heels",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "LayaSet.txt",
+          "shoe_cat60",
+          "莱雅长靴",
+          "Laya Long Boots",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "FluoriteSet.txt",
+          "shoe_cat63",
+          "萤石鞋子",
+          "Fluorite Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "LinneSet.txt",
+          "shoe_cat64",
+          "琳奈鞋子",
+          "Linne Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "EveSet.txt",
+          "shoe_cat65",
+          "伊芙鞋子",
+          "Eve Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "GengchenSet.txt",
+          "shoe_cat66",
+          "庚辰鞋子",
+          "Gengchen Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "JuwangSet.txt",
+          "shoe_cat67",
+          "橘望鞋子",
+          "Juwang Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "VictorCampusSet.txt",
+          "shoe_cat68",
+          "维克托校园鞋子",
+          "Victor Campus Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "DanjinSet.txt",
+          "shoe_cat72",
+          "丹瑾鞋子",
+          "Danjin Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "InoriSet.txt",
+          "shoe_cat73",
+          "楪祈鞋子",
+          "Inori Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "QuietSet - 副本.txt",
+          "shoe_nan17",
+          "皮鞋·17",
+          "Leather Shoes 17",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "QuietSet - 副本 - 副本.txt",
+          "shoe_nan18",
+          "皮鞋·18",
+          "Leather Shoes 18",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "ShinraSet.txt",
+          "socks_nan3",
+          "森罗袜子",
+          "Shinra Socks",
+          [
+            "WinterSmall"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "SuQingTailorTwoDimension_4222",
+      "prefix": "SQTTDW",
+      "source_id": "4123567854998",
+      "source_folder": "3497748766/mods/2DimensionWardrobe/42",
+      "title": {
+        "CN": "蘇清的二维衣橱裁缝兼容",
+        "EN": "SuQing's Tailoring for 2 Dimension Wardrobe"
+      },
+      "label": {
+        "CN": "二维衣橱",
+        "EN": "2 Dimension Wardrobe"
+      },
+      "items": [
+        [
+          "2dwclothes.txt",
+          "2dw_academicjacket",
+          "“阿卡迪米克”院校制服外套",
+          "Academic Uniform Jacket",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_academicskirt",
+          "“阿卡迪米克”院校制服裙",
+          "Academic Uniform Skirt",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_academicsocks",
+          "“阿卡迪米克”院校制服短袜",
+          "Academic Uniform Ankle Socks",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_academicshoes",
+          "“阿卡迪米克”院校制服皮鞋",
+          "Academic Uniform Dress Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes/comfywears/item.txt",
+          "2dw_comfyouters",
+          "“康喜”休闲牛仔外套(小码)",
+          "Kangxi Casual Denim Jacket (S)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishDenim"
+          ]
+        ],
+        [
+          "2dwclothes/comfywears/item.txt",
+          "2dw_comfyouterm",
+          "“康喜”休闲牛仔外套(中码)",
+          "Kangxi Casual Denim Jacket (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishDenim"
+          ]
+        ],
+        [
+          "2dwclothes/comfywears/item.txt",
+          "2dw_comfyouterl",
+          "“康喜”休闲牛仔外套(大码)",
+          "Kangxi Casual Denim Jacket (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishDenim"
+          ]
+        ],
+        [
+          "2dwclothes/comfywears/item.txt",
+          "2dw_comfyskirtsm",
+          "“康喜”休闲裙(均码)",
+          "Kangxi Casual Skirt (Standard)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/classicsailor/item.txt",
+          "2dw_classicsailorsocks",
+          "“经典”水手服短袜",
+          "Classic Sailor Ankle Socks",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "2dwclothes/autumn/item.txt",
+          "2dw_autumnsweaters",
+          "“秋日”秋季高领毛衣(小码)",
+          "Autumn Days Turtleneck Sweater (S)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/autumn/item.txt",
+          "2dw_autumnsweaterscut",
+          "“秋日”秋季高领毛衣(小码)(去袖)",
+          "Autumn Days Turtleneck Sweater (S) (Sleeveless)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/autumn/item.txt",
+          "2dw_autumnsweaterm",
+          "“秋日”秋季高领毛衣(中码)",
+          "Autumn Days Turtleneck Sweater (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/autumn/item.txt",
+          "2dw_autumnsweatermcut",
+          "“秋日”秋季高领毛衣(中码)(去袖)",
+          "Autumn Days Turtleneck Sweater (M) (Sleeveless)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/autumn/item.txt",
+          "2dw_autumnsweaterl",
+          "“秋日”秋季高领毛衣(大码)",
+          "Autumn Days Turtleneck Sweater (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/autumn/item.txt",
+          "2dw_autumnsweaterlcut",
+          "“秋日”秋季高领毛衣(大码)(去袖)",
+          "Autumn Days Turtleneck Sweater (L) (Sleeveless)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/autumn/item.txt",
+          "2dw_autumnshoes",
+          "“秋日”秋季帆布鞋(全码)",
+          "Autumn Days Canvas Shoes (One Size)",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes/autumn/item.txt",
+          "2dw_autumnsocks",
+          "“秋日”秋季堆堆袜(全码)",
+          "Autumn Days Slouch Socks (One Size)",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "2dwclothes/classicjk/item.txt",
+          "2dw_classicJKsocks",
+          "“古典”水手服长袜(全码)",
+          "Vintage Sailor Uniform Knee Socks (One Size)",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "2dwclothes/classicjk/item.txt",
+          "2dw_classicJKshoes",
+          "“古典”水手服鞋子(全码)",
+          "Vintage Sailor Uniform Shoes (One Size)",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes/classicjk/item.txt",
+          "2dw_classicJKdresssm",
+          "“古典”水手服长裙(均码)",
+          "Vintage Sailor Uniform Long Skirt (Standard)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/classicjk/item.txt",
+          "2dw_classicJKdressl",
+          "“古典”水手服长裙(大码)",
+          "Vintage Sailor Uniform Long Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/classicjk/item.txt",
+          "2dw_classicJKsailors",
+          "“古典”水手服水手服(小码)",
+          "Vintage Sailor Uniform Top (S)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/classicjk/item.txt",
+          "2dw_classicJKsailorcuts",
+          "“古典”水手服水手服(无袖)(小码)",
+          "Vintage Sailor Uniform Top (Sleeveless) (S)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/classicjk/item.txt",
+          "2dw_classicJKsailorm",
+          "“古典”水手服水手服(中码)",
+          "Vintage Sailor Uniform Top (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/classicjk/item.txt",
+          "2dw_classicJKsailorcutm",
+          "“古典”水手服水手服(无袖)(中码)",
+          "Vintage Sailor Uniform Top (Sleeveless) (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/classicjk/item.txt",
+          "2dw_classicJKsailorl",
+          "“古典”水手服水手服(大码)",
+          "Vintage Sailor Uniform Top (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/classicjk/item.txt",
+          "2dw_classicJKsailorcutl",
+          "“古典”水手服水手服(无袖)(大码)",
+          "Vintage Sailor Uniform Top (Sleeveless) (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/classicsailor/item.txt",
+          "2dw_classicsailorshoes",
+          "“经典”水手服乐福鞋(全码)",
+          "Classic Sailor Uniform Loafers (One Size)",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes/classicsailor/item.txt",
+          "2dw_classicsailorskirtsm",
+          "“经典”水手服短裙(均码)",
+          "Classic Sailor Uniform Short Skirt (Standard)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/classicsailor/item.txt",
+          "2dw_classicsailorskirtl",
+          "“经典”水手服短裙(大码)",
+          "Classic Sailor Uniform Short Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/classicsailor/item.txt",
+          "2dw_classicsailors",
+          "“经典”水手服水手服(小码)",
+          "Classic Sailor Uniform Top (S)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/classicsailor/item.txt",
+          "2dw_classicsailorcuts",
+          "“经典”水手服水手服(无袖)(小码)",
+          "Classic Sailor Uniform Top (Sleeveless) (S)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/classicsailor/item.txt",
+          "2dw_classicsailorm",
+          "“经典”水手服水手服(中码)",
+          "Classic Sailor Uniform Top (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/classicsailor/item.txt",
+          "2dw_classicsailorcutm",
+          "“经典”水手服水手服(无袖)(中码)",
+          "Classic Sailor Uniform Top (Sleeveless) (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/classicsailor/item.txt",
+          "2dw_classicsailorl",
+          "“经典”水手服水手服(大码)",
+          "Classic Sailor Uniform Top (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/classicsailor/item.txt",
+          "2dw_classicsailorcutl",
+          "“经典”水手服水手服(无袖)(大码)",
+          "Classic Sailor Uniform Top (Sleeveless) (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/comfywears/item.txt",
+          "2dw_comfyboots",
+          "“康喜”休闲靴子",
+          "Kangxi Casual Boots",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes/comfywears/item.txt",
+          "2dw_comfyhoodies",
+          "“康喜”休闲连帽衫(小码)",
+          "Kangxi Casual Hoodie (S)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/comfywears/item.txt",
+          "2dw_comfyhoodiescut",
+          "“康喜”休闲连帽衫(小码)(去袖)",
+          "Kangxi Casual Hoodie (S) (Sleeveless)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/comfywears/item.txt",
+          "2dw_comfyhoodiem",
+          "“康喜”休闲连帽衫(中码)",
+          "Kangxi Casual Hoodie (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/comfywears/item.txt",
+          "2dw_comfyhoodiemcut",
+          "“康喜”休闲连帽衫(中码)(去袖)",
+          "Kangxi Casual Hoodie (M) (Sleeveless)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/comfywears/item.txt",
+          "2dw_comfyhoodiel",
+          "“康喜”休闲连帽衫(大码)",
+          "Kangxi Casual Hoodie (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/comfywears/item.txt",
+          "2dw_comfyhoodielcut",
+          "“康喜”休闲连帽衫(大码)(去袖)",
+          "Kangxi Casual Hoodie (L) (Sleeveless)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/comfywears/item.txt",
+          "2dw_comfyskirtl",
+          "“康喜”休闲裙(大码)",
+          "Kangxi Casual Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/coneclothing/item.txt",
+          "2dw_conejackets",
+          "“C1”街头外套(小码)",
+          "C1 Streetwear Jacket (S)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/coneclothing/item.txt",
+          "2dw_conejacketm",
+          "“C1”街头外套(中码)",
+          "C1 Streetwear Jacket (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/coneclothing/item.txt",
+          "2dw_conejacketl",
+          "“C1”街头外套(大码)",
+          "C1 Streetwear Jacket (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/coneclothing/item.txt",
+          "2dw_conepantsm",
+          "“C1”街头热裤(均码)",
+          "C1 Streetwear Hot Pants (Standard)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishDenim"
+          ]
+        ],
+        [
+          "2dwclothes/coneclothing/item.txt",
+          "2dw_conepantl",
+          "“C1”街头热裤(大码)",
+          "C1 Streetwear Hot Pants (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishDenim"
+          ]
+        ],
+        [
+          "2dwclothes/coneclothing/item.txt",
+          "2dw_coneshoes",
+          "“C1”街头鞋",
+          "C1 Streetwear Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes/coneclothing/item.txt",
+          "2dw_coneshortsm",
+          "“C1”街头短裤(均码)",
+          "C1 Streetwear Shorts (Standard)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/coneclothing/item.txt",
+          "2dw_coneshortl",
+          "“C1”街头短裤(大码)",
+          "C1 Streetwear Shorts (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/coneclothing/item.txt",
+          "2dw_conehoodies",
+          "“C1”街头连帽衫(小码)",
+          "C1 Streetwear Hoodie (S)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/coneclothing/item.txt",
+          "2dw_conehoodiescut",
+          "“C1”街头连帽衫(小码)(去袖)",
+          "C1 Streetwear Hoodie (S) (Sleeveless)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/coneclothing/item.txt",
+          "2dw_conehoodiem",
+          "“C1”街头连帽衫(中码)",
+          "C1 Streetwear Hoodie (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/coneclothing/item.txt",
+          "2dw_conehoodiemcut",
+          "“C1”街头连帽衫(中码)(去袖)",
+          "C1 Streetwear Hoodie (M) (Sleeveless)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/coneclothing/item.txt",
+          "2dw_conehoodiel",
+          "“C1”街头连帽衫(大码)",
+          "C1 Streetwear Hoodie (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/coneclothing/item.txt",
+          "2dw_conehoodielcut",
+          "“C1”街头连帽衫(大码)(去袖)",
+          "C1 Streetwear Hoodie (L) (Sleeveless)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/midnightuniform/item.txt",
+          "2dw_midnightshoes",
+          "“午夜”制服乐福鞋(全码)",
+          "Midnight Uniform Loafers (One Size)",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes/midnightuniform/item.txt",
+          "2dw_midnightskirtsm",
+          "“午夜”制服裙(均码)",
+          "Midnight Uniform Skirt (Standard)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/midnightuniform/item.txt",
+          "2dw_midnightskirtl",
+          "“午夜”制服裙(大码)",
+          "Midnight Uniform Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/midnightuniform/item.txt",
+          "2dw_midnightsailors",
+          "“午夜”制服水手服(小码)",
+          "Midnight Sailor Uniform Top (S)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/midnightuniform/item.txt",
+          "2dw_midnightsailorcuts",
+          "“午夜”制服水手服(小码)(短袖)",
+          "Midnight Sailor Uniform Top (S) (Short Sleeves)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/midnightuniform/item.txt",
+          "2dw_midnightsailorm",
+          "“午夜”制服水手服(中码)",
+          "Midnight Sailor Uniform Top (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/midnightuniform/item.txt",
+          "2dw_midnightsailorcutm",
+          "“午夜”制服水手服(中码)(短袖)",
+          "Midnight Sailor Uniform Top (M) (Short Sleeves)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/midnightuniform/item.txt",
+          "2dw_midnightsailorl",
+          "“午夜”制服水手服(大码)",
+          "Midnight Sailor Uniform Top (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/midnightuniform/item.txt",
+          "2dw_midnightsailorcutl",
+          "“午夜”制服水手服(大码)(短袖)",
+          "Midnight Sailor Uniform Top (L) (Short Sleeves)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/midnightuniform/item.txt",
+          "2dw_midnightjackets",
+          "“午夜”制服外套(小码)",
+          "Midnight Uniform Jacket (S)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/midnightuniform/item.txt",
+          "2dw_midnightjacketm",
+          "“午夜”制服外套(中码)",
+          "Midnight Uniform Jacket (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/midnightuniform/item.txt",
+          "2dw_midnightjacketl",
+          "“午夜”制服外套(大码)",
+          "Midnight Uniform Jacket (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/nighthawk/item.txt",
+          "2dw_nighthawkboot",
+          "“夜鹰”作战靴(全码)",
+          "Nighthawk Combat Boots (One Size)",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes/nighthawk/item.txt",
+          "2dw_nighthawkchest",
+          "“夜鹰”作战上衣(全码)",
+          "Nighthawk Combat Top (One Size)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/nighthawk/item.txt",
+          "2dw_nighthawkchestcut",
+          "“夜鹰”作战上衣(全码)(无袖)",
+          "Nighthawk Combat Top (One Size) (Sleeveless)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/nighthawk/item.txt",
+          "2dw_nighthawkjacket",
+          "“夜鹰”作战外套(全码)",
+          "Nighthawk Combat Jacket (One Size)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/reiju/item.txt",
+          "2dw_reijujackets",
+          "“雷兽”机能外套(全码)",
+          "Raiju Technical Jacket (One Size)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/reiju/item.txt",
+          "2dw_reijupantsm",
+          "“雷兽”机能热裤(均码)",
+          "Raiju Technical Hot Pants (Standard)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/reiju/item.txt",
+          "2dw_reijupantl",
+          "“雷兽”机能热裤(大码)",
+          "Raiju Technical Hot Pants (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/reiju/item.txt",
+          "2dw_reijushoes",
+          "“雷兽”机能篮球鞋(全码)",
+          "Raiju Technical Basketball Shoes (One Size)",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes/seasidebreeze/item.txt",
+          "2dw_seasidepantsm",
+          "“海风”海滩迷你裤(均码)",
+          "Sea Breeze Beach Mini Shorts (Standard)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishDenim"
+          ]
+        ],
+        [
+          "2dwclothes/seasidebreeze/item.txt",
+          "2dw_seasidepantl",
+          "“海风”海滩迷你裤(大码)",
+          "Sea Breeze Beach Mini Shorts (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishDenim"
+          ]
+        ],
+        [
+          "2dwclothes/seasidebreeze/item.txt",
+          "2dw_seasideshoes",
+          "“海风”海滩高跟鞋(全码)",
+          "Sea Breeze Beach High Heels (One Size)",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes/seasidebreeze/item.txt",
+          "2dw_seasidetops",
+          "“海风”海滩短衫(小码)",
+          "Sea Breeze Beach Crop Top (S)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/seasidebreeze/item.txt",
+          "2dw_seasidetopm",
+          "“海风”海滩短衫(中码)",
+          "Sea Breeze Beach Crop Top (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/seasidebreeze/item.txt",
+          "2dw_seasidetopl",
+          "“海风”海滩短衫(大码)",
+          "Sea Breeze Beach Crop Top (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/skull/item.txt",
+          "2dw_skullankle",
+          "“颅骨”街头护踝(全码)",
+          "Skull Streetwear Ankle Wraps (One Size)",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "2dwclothes/skull/item.txt",
+          "2dw_skulljackets",
+          "“颅骨”街头外套(小码)",
+          "Skull Streetwear Jacket (S)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/skull/item.txt",
+          "2dw_skulljacketm",
+          "“颅骨”街头外套(中码)",
+          "Skull Streetwear Jacket (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/skull/item.txt",
+          "2dw_skulljacketl",
+          "“颅骨”街头外套(大码)",
+          "Skull Streetwear Jacket (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/skull/item.txt",
+          "2dw_skullpantsm",
+          "“颅骨”街头牛仔裤(均码)",
+          "Skull Streetwear Jeans (Standard)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishDenim"
+          ]
+        ],
+        [
+          "2dwclothes/skull/item.txt",
+          "2dw_skullpantsl",
+          "“颅骨”街头牛仔裤(大码)",
+          "Skull Streetwear Jeans (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishDenim"
+          ]
+        ],
+        [
+          "2dwclothes/skull/item.txt",
+          "2dw_skullshirts",
+          "“颅骨”街头T恤(小码)",
+          "Skull Streetwear T-Shirt (S)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/skull/item.txt",
+          "2dw_skullshirtm",
+          "“颅骨”街头T恤(中码)",
+          "Skull Streetwear T-Shirt (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/skull/item.txt",
+          "2dw_skullshirtl",
+          "“颅骨”街头T恤(大码)",
+          "Skull Streetwear T-Shirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/skull/item.txt",
+          "2dw_skullshoes",
+          "“颅骨”街头篮球鞋(全码)",
+          "Skull Streetwear Basketball Shoes (One Size)",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes/strega/item.txt",
+          "2dw_stregashortsm",
+          "“女巫”拾荒短裤(均码)",
+          "Strega Scavenger Shorts (Standard)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/strega/item.txt",
+          "2dw_stregashortl",
+          "“女巫”拾荒短裤(大码)",
+          "Strega Scavenger Shorts (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/strega/item.txt",
+          "2dw_stregaprobes",
+          "“女巫”拾荒冲锋外套(小码)",
+          "Strega Scavenger Shell Jacket (S)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/strega/item.txt",
+          "2dw_stregaprobem",
+          "“女巫”拾荒冲锋外套(中码)",
+          "Strega Scavenger Shell Jacket (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/strega/item.txt",
+          "2dw_stregaprobel",
+          "“女巫”拾荒冲锋外套(大码)",
+          "Strega Scavenger Shell Jacket (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/strega/item.txt",
+          "2dw_stregashoes",
+          "“女巫”拾荒运动鞋(全码)",
+          "Strega Scavenger Sneakers (One Size)",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes/winteruniform/item.txt",
+          "2dw_wintercoats",
+          "“冬季”制服大衣(小码)",
+          "Winter Uniform Overcoat (S)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/winteruniform/item.txt",
+          "2dw_wintercoatm",
+          "“冬季”制服大衣(中码)",
+          "Winter Uniform Overcoat (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/winteruniform/item.txt",
+          "2dw_wintercoatl",
+          "“冬季”制服大衣(大码)",
+          "Winter Uniform Overcoat (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/winteruniform/item.txt",
+          "2dw_wintershirts",
+          "“冬季”制服衬衫(小码)",
+          "Winter Uniform Shirt (S)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/winteruniform/item.txt",
+          "2dw_wintershirtcuts",
+          "“冬季”制服衬衫(小码)(去袖)",
+          "Winter Uniform Shirt (S) (Sleeveless)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/winteruniform/item.txt",
+          "2dw_wintershirtm",
+          "“冬季”制服衬衫(中码)",
+          "Winter Uniform Shirt (M)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/winteruniform/item.txt",
+          "2dw_wintershirtcutm",
+          "“冬季”制服衬衫(中码)(去袖)",
+          "Winter Uniform Shirt (M) (Sleeveless)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/winteruniform/item.txt",
+          "2dw_wintershirtl",
+          "“冬季”制服衬衫(大码)",
+          "Winter Uniform Shirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/winteruniform/item.txt",
+          "2dw_wintershirtcutl",
+          "“冬季”制服衬衫(大码)(去袖)",
+          "Winter Uniform Shirt (L) (Sleeveless)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/winteruniform/item.txt",
+          "2dw_wintershoes",
+          "“冬季”制服鞋(全码)",
+          "Winter Uniform Shoes (One Size)",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes/winteruniform/item.txt",
+          "2dw_winterskirtsm",
+          "“冬季”制服裙(均码)",
+          "Winter Uniform Skirt (Standard)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/winteruniform/item.txt",
+          "2dw_winterskirtl",
+          "“冬季”制服裙(大码)",
+          "Winter Uniform Skirt (L)",
+          [
+            "Summer",
+            "Winter",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/winteruniform/item.txt",
+          "2dw_wintersocks",
+          "“冬季”制服短袜(全码)",
+          "Winter Uniform Ankle Socks (One Size)",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "2dwclothes/winteruniform/item.txt",
+          "2dw_wintersuits",
+          "“冬季”制服外套(小码)",
+          "Winter Uniform Jacket (S)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/winteruniform/item.txt",
+          "2dw_wintersuitm",
+          "“冬季”制服外套(中码)",
+          "Winter Uniform Jacket (M)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes/winteruniform/item.txt",
+          "2dw_wintersuitl",
+          "“冬季”制服外套(大码)",
+          "Winter Uniform Jacket (L)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof",
+            "RefurbishCotton"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_academicshirt",
+          "“阿卡迪米克”院校制服衬衫",
+          "Academic Uniform Shirt",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_academicshirtcut",
+          "“阿卡迪米克”院校制服衬衫(去袖)",
+          "Academic Uniform Shirt (Sleeveless)",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_academicsocksloose",
+          "“阿卡迪米克”院校制服泡泡袜",
+          "Academic Uniform Loose Socks",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_subculttureboots",
+          "“亚文化”朋克增高靴",
+          "Subculture Punk Platform Boots",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_subcultturehoodie",
+          "“亚文化”朋克连帽衫",
+          "Subculture Punk Hoodie",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_subcultturehoodiecut",
+          "“亚文化”朋克连帽衫(去袖)",
+          "Subculture Punk Hoodie (Sleeveless)",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_subcultturejacket",
+          "“亚文化”朋克皮夹克",
+          "Subculture Punk Leather Jacket",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_subculttureouter",
+          "“亚文化”朋克外套",
+          "Subculture Punk Jacket",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_subculttureshirt",
+          "“亚文化”朋克宽松衬衫",
+          "Subculture Punk Loose-Fit Shirt",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_subculttureshirtcut",
+          "“亚文化”朋克宽松衬衫(去袖)",
+          "Subculture Punk Loose-Fit Shirt (Sleeveless)",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_subculttureshoes",
+          "“亚文化”朋克短靴",
+          "Subculture Punk Ankle Boots",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_subculttureskirt",
+          "“亚文化”朋克短裙",
+          "Subculture Punk Short Skirt",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_cartonjacket",
+          "“纸板狼”运动外套",
+          "Cardboard Wolf Sports Jacket",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_cartonshoes",
+          "“纸板狼”运动高帮鞋",
+          "Cardboard Wolf High-Top Sneakers",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_cartonshort",
+          "“纸板狼”运动背带裤",
+          "Cardboard Wolf Sports Overalls",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_cartonupper",
+          "“纸板狼”运动拼接护胸",
+          "Cardboard Wolf Paneled Sports Chest Guard",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_lopearjacket",
+          "“垂耳兔”地雷系保暖大衣（戴帽）",
+          "Lop-Eared Bunny Jirai Kei Winter Coat (Hood Up)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_lopearjacketD",
+          "“垂耳兔”地雷系保暖大衣(摘帽)",
+          "Lop-Eared Bunny Jirai Kei Winter Coat (Hood Down)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_lopearjacketwm",
+          "“垂耳兔”地雷系保暖大衣（戴帽）(面貌兼容)",
+          "Lop-Eared Bunny Jirai Kei Winter Coat (Hood Up) (Face-Compatible)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_lopearjacketm",
+          "“垂耳兔”地雷系保暖大衣(摘帽)(面貌兼容)",
+          "Lop-Eared Bunny Jirai Kei Winter Coat (Hood Down) (Face-Compatible)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_lopearloose",
+          "“垂耳兔”地雷系泡泡袜",
+          "Lop-Eared Bunny Jirai Kei Loose Socks",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_lopearsailor",
+          "“垂耳兔”地雷系水手服",
+          "Lop-Eared Bunny Jirai Kei Sailor Top",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_lopearsailorcut",
+          "“垂耳兔”地雷系水手服(无袖)",
+          "Lop-Eared Bunny Jirai Kei Sailor Top (Sleeveless)",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_lopearshoes",
+          "“垂耳兔”地雷系厚底鞋",
+          "Lop-Eared Bunny Jirai Kei Platform Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_lopearskirt",
+          "“垂耳兔”地雷系裙",
+          "Lop-Eared Bunny Jirai Kei Skirt",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_lopearskirtj",
+          "“垂耳兔”地雷系裙（收束）",
+          "Lop-Eared Bunny Jirai Kei Skirt (Gathered)",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_psykhecoat",
+          "“生源”医用大衣",
+          "Psykhe Medical Coat",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_psykheheel",
+          "“生源”医用高跟鞋",
+          "Psykhe Medical High Heels",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_psykhelofter",
+          "“生源”医用皮鞋",
+          "Psykhe Medical Dress Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_psykhepant",
+          "“生源”医用长裤",
+          "Psykhe Medical Trousers",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_psykheshirt",
+          "“生源”医用衬衫",
+          "Psykhe Medical Shirt",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_psykheshirtcut",
+          "“生源”医用衬衫(去袖)",
+          "Psykhe Medical Shirt (Sleeveless)",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_psykheskirt",
+          "“生源”医用铅笔裙",
+          "Psykhe Medical Pencil Skirt",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_fr7dress",
+          "“FR7”赛博开衩长裙",
+          "FR7 Cyber Slit Long Skirt",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_fr7outer",
+          "“FR7”赛博外套",
+          "FR7 Cyber Jacket",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_fr7shoes",
+          "“FR7”赛博运动鞋",
+          "FR7 Cyber Sneakers",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_fr7upper",
+          "“FR7”赛博运动上衣",
+          "FR7 Cyber Sports Top",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_fr7uppercut",
+          "“FR7”赛博运动上衣(无袖)",
+          "FR7 Cyber Sports Top (Sleeveless)",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_reapenforceboots",
+          "“REAP”战术靴子",
+          "REAP Tactical Boots",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_reapenforcehoodieup",
+          "“REAP”战术外套（戴帽）",
+          "REAP Tactical Jacket (Hood Up)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_reapenforcehoodiedown",
+          "“REAP”战术外套（摘帽）",
+          "REAP Tactical Jacket (Hood Down)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_reapenforcehoodieupmask",
+          "“REAP”战术外套（戴帽）(面貌兼容)",
+          "REAP Tactical Jacket (Hood Up) (Face-Compatible)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_reapenforcehoodiedownmask",
+          "“REAP”战术外套（摘帽）(面貌兼容)",
+          "REAP Tactical Jacket (Hood Down) (Face-Compatible)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_reapenforcepant",
+          "“REAP”战术短裤",
+          "REAP Tactical Shorts",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_reapenforcesuit",
+          "“REAP”战术内衬",
+          "REAP Tactical Base Layer",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_2dw_reapenforcesuitcut",
+          "“REAP”战术内衬(无袖)",
+          "REAP Tactical Base Layer (Sleeveless)",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_nekrosshoodieu",
+          "“涅可萝丝”街头外套（戴帽）",
+          "Nekross Streetwear Jacket (Hood Up)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_nekrosshoodied",
+          "“涅可萝丝”街头外套（摘帽）",
+          "Nekross Streetwear Jacket (Hood Down)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_nekrosshoodiemu",
+          "“涅可萝丝”街头外套（戴帽）(面貌兼容)",
+          "Nekross Streetwear Jacket (Hood Up) (Face-Compatible)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_nekrosshoodiemd",
+          "“涅可萝丝”街头外套（摘帽）(面貌兼容)",
+          "Nekross Streetwear Jacket (Hood Down) (Face-Compatible)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_nekrossshirt",
+          "“涅可萝丝”休闲体恤",
+          "Nekross Casual T-Shirt",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_nekrossshirtcut",
+          "“涅可萝丝”休闲体恤(无袖)",
+          "Nekross Casual T-Shirt (Sleeveless)",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_nekrossshoes",
+          "“涅可萝丝”休闲高底鞋",
+          "Nekross Casual Platform Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_bravadoouter",
+          "“喧嚣”休闲外套",
+          "Bravado Casual Jacket",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_bravadopant",
+          "“喧嚣”休闲长裤",
+          "Bravado Casual Trousers",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_bravadoshirt",
+          "“喧嚣”休闲衬衫",
+          "Bravado Casual Shirt",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_bravadoshirtcut",
+          "“喧嚣”休闲衬衫(无袖)",
+          "Bravado Casual Shirt (Sleeveless)",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_bravadoshoes",
+          "“喧嚣”休闲便鞋",
+          "Bravado Casual Slip-On Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_bravadoshort",
+          "“喧嚣”休闲热裤",
+          "Bravado Casual Hot Pants",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_scriptumboots",
+          "“斯奎普特”商务长靴",
+          "Scriptum Business Tall Boots",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_scriptuminner",
+          "“斯奎普特”商务内衬",
+          "Scriptum Business Under-Dress",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_scriptumjacket",
+          "“斯奎普特”商务外套(短款)",
+          "Scriptum Business Jacket (Short Cut)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_scriptumjacketl",
+          "“斯奎普特”商务外套(长款)",
+          "Scriptum Business Jacket (Long Cut)",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_scriptumlofter",
+          "“斯奎普特”商务乐福鞋",
+          "Scriptum Business Loafers",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_scriptumouter",
+          "“斯奎普特”商务羽绒服",
+          "Scriptum Business Down Jacket",
+          [
+            "Summer",
+            "Winter",
+            "Waterproof"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_scriptumpant",
+          "“斯奎普特”商务长裤",
+          "Scriptum Business Trousers",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_scriptumsokcs",
+          "“斯奎普特”商务长袜",
+          "Scriptum Business Knee Socks",
+          [
+            "WinterSmall"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_scriptumtop",
+          "“斯奎普特”商务高领毛衣",
+          "Scriptum Business Turtleneck Sweater",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_scriptumtopcut",
+          "“斯奎普特”商务高领毛衣(去袖)",
+          "Scriptum Business Turtleneck Sweater (Sleeveless)",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_huyukanoshoes",
+          "“冬香”制服皮鞋",
+          "Huyukano Uniform Dress Shoes",
+          [
+            "ResoleShoes"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_huyukanoskirt",
+          "“冬香”制服短裙",
+          "Huyukano Uniform Short Skirt",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwclothes.txt",
+          "2dw_huyukanotop",
+          "“冬香”制服上衣",
+          "Huyukano Uniform Top",
+          [
+            "Summer",
+            "Winter"
+          ]
+        ],
+        [
+          "2dwelse.txt",
+          "2dw_buckethat",
+          "镭射渔夫帽",
+          "Iridescent Bucket Hat",
+          [
+            "WinterSmall"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "SuQingTailorPrimitive_4222",
+      "prefix": "SQTPR",
+      "source_id": "SuPrimitiveEquipment",
+      "source_folder": "3619229745/mods/SuPrimitiveEquipment/42",
+      "scripts_branch": "common",
+      "title": {
+        "CN": "蘇清的原始装备裁缝兼容",
+        "EN": "SuQing's Tailoring for Primitive Equipment"
+      },
+      "label": {
+        "CN": "原始装备",
+        "EN": "Primitive Equipment"
+      },
+      "items": [
+        [
+          "PE_Armor.txt",
+          "PE_LeatherGloves",
+          "原始手工皮手套",
+          "Primitive Handmade Leather Gloves",
+          [
+            "RefurbishLeather"
+          ]
+        ],
+        [
+          "PE_Armor.txt",
+          "PE_JacketLong_Leather",
+          "原始手工长皮衣",
+          "Primitive Handmade Long Leather Coat",
+          [
+            "RefurbishLeather"
+          ]
+        ],
+        [
+          "PE_Armor.txt",
+          "PE_Trousers_Leather",
+          "原始手工皮裤",
+          "Primitive Handmade Leather Trousers",
+          [
+            "RefurbishLeather"
+          ]
+        ],
+        [
+          "PE_Armor.txt",
+          "PE_LeatherBoots",
+          "原始手工皮靴",
+          "Primitive Handmade Leather Boots",
+          [
+            "ResoleShoes"
+          ]
+        ]
+      ]
+    }
+  ]
+}

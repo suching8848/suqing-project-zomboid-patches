@@ -1,0 +1,9 @@
+name=批量操作菜单汉化 / More Batch Operation Menus Translation
+id=SuQingOpenMoreOptionsCN_4222
+author=SuQing
+modversion=1.0.0
+versionMin=42.22
+versionMax=42.22
+require=OpenMoreOptions
+loadModAfter=OpenMoreOptions
+description=补齐 OpenMoreOptions 的打包、装箱、拆包、拆箱和数量选项。 <LINE> Restores packing, unpacking and quantity labels for OpenMoreOptions.

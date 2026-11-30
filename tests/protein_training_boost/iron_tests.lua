@@ -176,8 +176,8 @@ local function award(player, skill, amount, expected, nativeCalls, label)
     near(player.nativeCalls - callsBefore, nativeCalls, label .. " native XP calls")
 end
 
-local function exerciseSequence(ironFirst)
-    local X, I = setup(ironFirst, "0.6.0", true)
+local function exerciseSequence(ironFirst, version)
+    local X, I = setup(ironFirst, version, true)
     local S = SweatWorkzSupps
     check(I.Install(), "Iron bridge installs with supported upstream")
     check(I.Install(), "Iron bridge reinstalls safely")
@@ -260,8 +260,10 @@ local function exerciseSequence(ironFirst)
     check(not B.IsActive(whey), "Iron whey does not activate VFX protein")
 end
 
-exerciseSequence(true)
-exerciseSequence(false)
+for _, version in ipairs({ "0.6.0", "0.7.0" }) do
+    exerciseSequence(true, version)
+    exerciseSequence(false, version)
+end
 
 local function checkRejected(version, foreignOrigin)
     local X, I = setup(true, version, true, foreignOrigin)
@@ -280,8 +282,9 @@ local function checkRejected(version, foreignOrigin)
     check(not X.HasFault(player), "rejection happens before an uncertain award")
 end
 
-checkRejected("0.7.0", false)
+checkRejected("0.8.0", false)
 checkRejected("0.6.0", true)
+checkRejected("0.7.0", true)
 
 local function checkRuntimeReplacement()
     local X, I = setup(false, "0.6.0", true)

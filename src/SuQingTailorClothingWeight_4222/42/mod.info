@@ -1,0 +1,11 @@
+name=SuQing's Clothing Weight Reduction
+namezh=蘇清的衣物减重
+id=SuQingTailorClothingWeight_4222
+author=SuQing
+modversion=1.0.1
+versionMin=42.22.2
+versionMax=42.22.2
+require=TerziMasasi
+loadModAfter=TerziMasasi,TrueWeight
+description=Use the advanced Tailor's Bench to halve the current weight of individual garments weighing at least 0.8.
+descriptionzh=在进阶裁缝工作台，可将当前重量至少为 0.8 的单件衣物减重一半。

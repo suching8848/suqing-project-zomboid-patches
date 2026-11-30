@@ -1,0 +1,11 @@
+name=SuQing's Koroe Headlight Compatibility
+namezh=蘇清的双马尾头饰帽檐灯适配
+id=SuQingKoroeCapLight_4222
+author=SuQing
+modversion=0.1.0
+versionMin=42.22
+versionMax=42.22
+require=LCB42,FantasyWorkshopVS42_4.0
+loadModAfter=LCB42,FantasyWorkshopVS42_4.0
+description=Lets the Koroe Mask (Twin-Tails) provide the Legendary Cap headlight attachment slot.
+descriptionzh=让 koroe面具(双马尾) 可以挂载传奇帽檐灯。

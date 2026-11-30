@@ -59,7 +59,7 @@ function Bridge.install(isa, lw, gate, portalAdapter, portalVersion, wireVersion
         assert(ready, "Live Wire adapter refused initialization: " .. tostring(reason))
         ready, reason = ISA.install(enrolled, managedBackup, gate.fromMod)
         assert(ready, "ISA adapter refused initialization: " .. tostring(reason))
-        ready, reason = recipes.install(ISA.capacityKWh, gate.fromMod, worldReady)
+        ready, reason = recipes.install(ISA, gate.fromMod, worldReady)
         assert(ready, "ISA battery recipes refused initialization: " .. tostring(reason))
         if portalVersion then
             assert(portalAdapter.install(SuQingPortals.Power, LW, gridLink, managedBackup, portalVersion,

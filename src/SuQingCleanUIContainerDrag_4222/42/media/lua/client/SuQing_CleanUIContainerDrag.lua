@@ -15,7 +15,7 @@ local function install()
     local directory = info and info:getVersionDir()
     if type(directory) ~= "string" then return end
     local version = tostring(info:getModVersion())
-    if version ~= "2.10.6" and version ~= "2.10.7" then return end
+    if version ~= "2.10.6" and version ~= "2.10.7" and version ~= "2.10.8" then return end
     local expected = directory:gsub("\\", "/"):gsub("/$", ""):lower()
         .. "/media/lua/client/isui/isinventorypage_dragsort.lua"
     local source = getFilenameOfClosure(calculate)

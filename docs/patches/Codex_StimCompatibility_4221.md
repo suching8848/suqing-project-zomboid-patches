@@ -6,15 +6,15 @@
 | --- | --- |
 | Mod ID | `Codex_StimCompatibility_4221` |
 | 文件夹 / Folder | `Codex_StimCompatibility_4221` |
-| 版本 / Version | `1.0.1` |
-| 适用 / Target | Project Zomboid Build 42.21; single-player scope |
+| 版本 / Version | `1.0.4` |
+| 适用 / Target | Build 42.21–42.22 单人 / single-player. Tested offline on 42.22.2. |
 | 元数据硬依赖 / Declared prerequisites | `TarkovCombatStims`, `AdrenalineShot` |
 | 原样require / Literal require | `TarkovCombatStims,AdrenalineShot` |
 | 加载在其后 / Load after | `TarkovCombatStims`, `AdrenalineShot`, `Codex_SuQingWearableCompat_4221` |
 
 ## 中文说明
 
-13种成品CombatStims针剂及Adrenapen默认重量0.05、空针筒0.03，并增加针剂盒兼容、肾上腺素笔汉化及240游戏分钟药效。保留已有自定义重量和过量机制；这是含玩法调整的补丁。
+13种成品CombatStims针剂及Adrenapen默认重量0.01、空针筒0.01，并增加针剂盒兼容、肾上腺素笔汉化及240游戏分钟药效。保留已有自定义重量和过量机制；这是含玩法调整的补丁。
 
 只按需要安装本子补丁，不能把本仓库30项当作所有主模组的共同前置。`loadModAfter`是加载顺序声明，不等于要求安装列出的全部模组。`require`原字节保留，包括历史前缀语法；本仓库不擅自迁移Mod ID或改变依赖。
 
@@ -24,7 +24,7 @@
 
 ## English notes
 
-Sets default weight of 13 finished CombatStims injectors and Adrenapen to 0.05 and empty syringes to 0.03, adds case compatibility/localization and a 240-game-minute adrenaline duration. Existing custom weights and overdose rules stay. This includes gameplay changes.
+Sets default weight of 13 finished CombatStims injectors and Adrenapen to 0.01 and empty syringes to 0.01, adds case compatibility/localization and a 240-game-minute adrenaline duration. Existing custom weights and overdose rules stay. This includes gameplay changes.
 
 Install this optional subpatch only for the relevant use case. All 30 are not a universal prerequisite. `loadModAfter` declares ordering, not a requirement to install every named mod. Literal `require` bytes, including historical prefix syntax, remain unchanged. No IDs or dependencies are migrated.
 
@@ -33,6 +33,10 @@ There are 20 runtime files: 15 tracked bridge/translation/metadata files, 4 loca
 Run `tools/rebuild.py --mod-id "Codex_StimCompatibility_4221" --check` with the required source-root arguments, then use a new isolated `--output` directory. Missing or updated sources fail their pinned hashes; do not substitute a renamed newer file. The tool performs no download, subscription, deployment or enabled-list edits. Old personal README/backup/.bak artifacts are not shipped as runtime source; current guidance is collected here.
 
 ## 验证边界 / Validation boundary
+
+用当前两项原作和原厂 Kahlua 核对 15 个重量目标、针剂盒入口、肾上腺素笔的延迟及 240 游戏分钟药效、过量规则和源文件回退。
+
+Checked the 15 weight targets, injector-case paths, adrenaline delay and 240-game-minute effect, overdose behavior and source fallback against both installed upstream mods on stock Kahlua.
 
 重建SHA一致仅证明还原了审计时的运行文件，不等于游戏内、所有组合、多人或存档持久化验收。原有调试、测试版或单人限制仍以该补丁为准。先在隔离单人档按本功能操作检查，勿把正式档当作自动测试环境。
 

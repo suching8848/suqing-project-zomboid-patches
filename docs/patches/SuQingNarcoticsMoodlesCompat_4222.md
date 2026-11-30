@@ -1,5 +1,7 @@
 # 蘇清的 N&C 状态图标兼容修复 / SuQing's N&C Moodles in Lua Fix
 
+1.0.1 · 2026-11-30 · 本地运行包从已安装前置重建。 Build the runtime locally from the installed prerequisites.
+
 `SuQingNarcoticsMoodlesCompat_4222` · 1.0.0 · B42.22.2 单人 / single-player
 
 ## 中文

@@ -1,0 +1,11 @@
+--- a/42/media/scripts/vehicles/90pierceArrowQuint.txt
++++ b/42/media/scripts/vehicles/90pierceArrowQuint.txt
+@@ -487,7 +487,7 @@
+ 
+         part Radio
+         {
+-            itemType = Radio.HamRadio2,
++            itemType = Base.HamRadio2,
+             area = TireFrontLeft,
+         }
+ 

@@ -9,9 +9,14 @@ local function apply()
         local id=name=="AdrenalineShot.AdrenalineShot" and name or "CombatStims."..name
         local item=sm:getItem(id)
         local ok,old=pcall(function() return item and item:getActualWeight() end)
-        local original=name=="EmptyInjector" and 0.3 or (name=="AdrenalineShot.AdrenalineShot" and 0.03 or 0.5)
-        local desired=name=="EmptyInjector" and 0.03 or 0.05
-        if not item or not ok or type(old)~="number" or (math.abs(old-original)>0.0001 and math.abs(old-desired)>0.0001) then
+        local isEmpty = name == "EmptyInjector"
+        local original = isEmpty and 0.3 or (name == "AdrenalineShot.AdrenalineShot" and 0.03 or 0.5)
+        local previous = isEmpty and 0.03 or 0.05
+        local desired = 0.01
+        if not item or not ok or type(old) ~= "number"
+            or (math.abs(old - original) > 0.0001
+                and math.abs(old - previous) > 0.0001
+                and math.abs(old - desired) > 0.0001) then
             print("[CodexStimCompat] unexpected item/weight; no weight changes: "..id);return false
         end
         targets[#targets+1]={item=item,old=old,value=desired}
@@ -26,7 +31,7 @@ local function apply()
         for _,v in ipairs(targets) do pcall(function() v.item:setActualWeight(v.old) end) end
         print("[CodexStimCompat] weight initialization failed; rollback attempted: "..tostring(err));return false
     end
-    print("[CodexStimCompat] 14 filled stims=0.05; empty injector=0.03")
+    print("[CodexStimCompat] 14 filled stims=0.01; empty injector=0.01")
     return true
 end
 Events.OnGameBoot.Add(apply)

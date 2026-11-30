@@ -1,0 +1,15 @@
+name=SuQing's Firearm Upgrade Extension
+namezh=蘇清的枪械升级扩展
+id=SuQingMFSFirearmUpgradeWeight_4222
+author=SuQing
+modversion=0.1.0
+versionMin=42.22.2
+versionMax=42.22.2
+require=\ZombieBuddy,SuQingMFSFirearmUpgrade_4221
+loadModAfter=ZombieBuddy,SuQingMFSFirearmUpgrade_4221
+ZBVersionMin=2.3.4
+ZBVersionMax=2.3.4
+javaJarFile=media/java/client/SuQingMFSFirearmUpgradeWeight.jar
+javaPkgName=suqingfirearmupgradeweight
+description=Halves the weight of firearms and their attached parts at upgrade level +5. Requires SuQing's Modern Firearm Upgrade Patch and ZombieBuddy 2.3.4. Build 42.22.2 single-player.
+descriptionzh=枪械强化达到 +5 时，枪身和已装配件重量减半。需要蘇清的现代枪械强化补丁及 ZombieBuddy 2.3.4。适用 Build 42.22.2 单人模式。

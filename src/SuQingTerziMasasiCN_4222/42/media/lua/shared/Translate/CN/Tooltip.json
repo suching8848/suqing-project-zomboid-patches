@@ -1,0 +1,14 @@
+{
+    "Tooltip_craft_TM_TerziMasasiDesc": "带脚踏缝纫机的裁缝工作台。<br>无需供电即可制作裁缝配方，自带储物空间。",
+    "Tooltip_TM_SterileCompress": "紧密缝合并灭菌的敷料。比绷带愈合更快，并有助于预防感染。",
+    "Tooltip_TM_Jacket_Fireman_Light": "用轻薄布料替换厚衬，减轻重量，保留原有防护。",
+    "Tooltip_TM_SummerLining": "透气棉衬，防护不变。夏季更凉快，冬季更冷。",
+    "Tooltip_TM_WinterLining": "加厚冬衬，保暖防风，略重，夏季穿着较热。",
+    "Tooltip_TM_Reinforced": "用皮革加固薄弱部位，提高防护，略微增重。",
+    "Tooltip_TM_Trousers_Fireman_Light": "用轻薄布料替换厚衬，减轻重量，保留原有防护。",
+    "Tooltip_TM_Waterproof": "缝入塑料防水层，可以挡雨，略重且舒适度下降。",
+    "Tooltip_TM_Lightened": "用轻薄布料替换厚衬，减轻重量，保留原有防护。",
+    "Tooltip_TM_Collar": "加缝硬质皮革高领，保护颈部。",
+    "Tooltip_craft_TM_TerziMasasiGelismisDesc": "带电动缝纫机的裁缝工作台，自带储物空间。<br>部分配方必须通电，通电后所有配方耗时减半。",
+    "Tooltip_TM_NeedsPower": "仅限进阶裁缝工作台，需要发电机或电网供电。"
+}

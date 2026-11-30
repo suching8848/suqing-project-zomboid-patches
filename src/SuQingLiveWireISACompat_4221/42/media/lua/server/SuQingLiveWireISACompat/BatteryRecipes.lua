@@ -28,13 +28,15 @@ local function markedInput(data, models)
     end
 end
 
-function Recipes.install(isaCapacity, fromMod, ready)
+function Recipes.install(isa, fromMod, ready)
     if installed then return true end
     local isaRecipes = require "ImmersiveSolarArrays/RecipeCode"
     local create = type(isaRecipes) == "table" and isaRecipes.OnCreate
     local battery = LiveWire and LiveWire.Batteries
     local path = "media/lua/shared/ImmersiveSolarArrays/RecipeCode.lua"
-    if type(isaCapacity) ~= "function" or not create or not battery
+    if type(isa) ~= "table" or type(isa.capacityKWh) ~= "function"
+        or type(isa.energy) ~= "function" or type(isa.setEnergy) ~= "function"
+        or not create or not battery
         or type(battery.energy) ~= "function" or type(battery.setEnergy) ~= "function"
         or type(battery.capacity) ~= "function" or type(battery.condition) ~= "function"
         or type(create.wireCarBattery) ~= "function" or type(create.unwireCarBattery) ~= "function"
@@ -50,10 +52,10 @@ function Recipes.install(isaCapacity, fromMod, ready)
         return battery.capacity(item:getFullType(), battery.condition(item))
     end
 
-    local function transferCharge(output, amount, capacity)
+    local function transferCharge(setEnergy, output, amount, capacity)
         -- Native wear/capacity rolls can shrink the destination. A smaller
         -- battery keeps only the energy it can hold, without creating charge.
-        battery.setEnergy(output, math.min(amount, capacity), capacity)
+        setEnergy(output, math.min(amount, capacity), capacity)
         Recipes.mark(output)
     end
 
@@ -66,7 +68,7 @@ function Recipes.install(isaCapacity, fromMod, ready)
         if not input then return end
         local output = data:getFirstCreatedItem()
         if output and output:getFullType() == wired then
-            transferCharge(output, energy, isaCapacity(output))
+            transferCharge(isa.setEnergy, output, energy, isa.capacityKWh(output))
             output:syncItemFields()
         end
     end
@@ -79,14 +81,14 @@ function Recipes.install(isaCapacity, fromMod, ready)
         if not input then return unwire(data, character) end
         local model = input:getModData().unwiredType or "Base.CarBattery1"
         if not rawModels[model] then return unwire(data, character) end
-        local energy = battery.energy(input, isaCapacity(input))
+        local energy = isa.energy(input, isa.capacityKWh(input))
         -- The pinned native recipe creates and hands off its result inside
         -- OnCreate. Intercept only that delivery during this synchronous call.
         local actions = Actions
         local add = actions.addOrDropItem
         actions.addOrDropItem = function(recipient, item)
             if recipient == character and item and item:getFullType() == model then
-                transferCharge(item, energy, rawCapacity(item))
+                transferCharge(battery.setEnergy, item, energy, rawCapacity(item))
             end
             return add(recipient, item)
         end

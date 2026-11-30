@@ -198,19 +198,21 @@ function Adapter.install(bridge)
         or not LiveWire.Registry or not LiveWire.Marks or not LiveWire.Install or not LiveWire.Devices then
         return false
     end
-    if (bridge.sourceVersion == "2.1.4" or bridge.sourceVersion == "2.1.5" or bridge.sourceVersion == "2.1.6" or bridge.sourceVersion == "2.1.8" or bridge.sourceVersion == "2.2.0")
+    local usesNativeInverter = bridge.sourceVersion == "2.2.0" or bridge.sourceVersion == "2.2.1"
+        or bridge.sourceVersion == "2.3.0" or bridge.sourceVersion == "2.3.2"
+    if (bridge.sourceVersion == "2.1.4" or bridge.sourceVersion == "2.1.5" or bridge.sourceVersion == "2.1.6" or bridge.sourceVersion == "2.1.8" or usesNativeInverter)
         and (not LiveWire.Config or type(LiveWire.Config.pumpTankLitres) ~= "function") then return false end
     if installedStep then return pump.step == installedStep end
     local provider
     if bridge.sourceVersion == "2.0.0" or bridge.sourceVersion == "2.0.2"
         or bridge.sourceVersion == "2.0.3" or bridge.sourceVersion == "2.1.0"
         or bridge.sourceVersion == "2.1.1" or bridge.sourceVersion == "2.1.2"
-        or bridge.sourceVersion == "2.1.3" or bridge.sourceVersion == "2.1.4" or bridge.sourceVersion == "2.1.5" or bridge.sourceVersion == "2.1.6" or bridge.sourceVersion == "2.1.8" or bridge.sourceVersion == "2.2.0" then
+        or bridge.sourceVersion == "2.1.3" or bridge.sourceVersion == "2.1.4" or bridge.sourceVersion == "2.1.5" or bridge.sourceVersion == "2.1.6" or bridge.sourceVersion == "2.1.8" or usesNativeInverter then
         provider = LiveWire.CircuitProvider
         if not provider or type(provider.deviceBlocked) ~= "function" or type(provider.blocked) ~= "function"
             or type(pump.checkBarrels) ~= "function" then return false end
     end
-    if bridge.sourceVersion == "2.2.0" then
+    if usesNativeInverter then
         local inverters = LiveWire.Inverters
         if not inverters or type(inverters.supplies) ~= "function" then return false end
         supplies = inverters.supplies

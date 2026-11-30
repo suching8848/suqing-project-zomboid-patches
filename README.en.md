@@ -2,6 +2,43 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## 2026.11.30-66 · Build 42.22.2 single-player
+
+66 independently selectable patches. This update changes 11 existing entries and adds 14. Enable each upstream prerequisite listed in its guide.
+
+### Updated
+
+- [[B42.21] Inventory Transfer Performance (Local)](docs/patches/Codex_InventoryTransferPerformance_4221.md) 1.2.7 · Batch inventory transfer refreshes with CleanUI 2.10.8
+- [蘇清的提示框与融合物品栏修复 / SuQing's Tooltip and Proximity Selection Fixes](docs/patches/SuQingUIInteractionFixes.md) 1.0.6 · Inventory selection and Shift ranges with CleanUI 2.10.8
+- [蘇清的好彩香烟菜单修复 / SuQing's Lucky Strike Menu Fix](docs/patches/SuQingLuckyStrikeMenuFix_4221.md) 0.1.1-rc.5 · Mixed cigarette stacks in the CleanUI 2.10.8 context menu
+- [SuQing's CleanUI Container Drag Fix](docs/patches/SuQingCleanUIContainerDrag_4222.md) 1.0.2 · Container reordering after scrolling in CleanUI 2.10.8
+- [SuQing's Modern Firearm Upgrade Patch](docs/patches/SuQingMFSFirearmUpgrade_4221.md) 0.14.0 · GFL2 firearm upgrades and nearby crafting materials. Overload audio comes from the installed Nekomata Ridge mod
+- [SuQing's Live Wire × ISA Unified Grid](docs/patches/SuQingLiveWireISACompat_4221.md) 0.1.3-rc.21 · LiveWire 2.3.2 grid integration, ISA batteries and Monitor support
+- [SuQing's Live Wire and Waterpipes Bridge [SP]](docs/patches/SuQingLiveWireWaterBridge.md) 0.1.1-rc.16 · Waterpipes integration for LiveWire 2.3.2
+- [SuQing's LiveWire Long Cable [SP]](docs/patches/SuQingLiveWireLongCable.md) 0.1.0-rc.11 · Long cable connections in LiveWire 2.3.2
+- [SuQing's Project Iron Chinese Patch](docs/patches/SuQingProjectIronCN_4221.md) 1.0.2-rc.1 · Chinese strings for the white equipment in Project Iron 0.7.0
+- [SuQing's Protein Shake Training Boost [SP]](docs/patches/SuQingProteinTrainingBoost.md) 1.1.1-rc.2 · Restore training bonuses for Project Iron 0.7.0
+- [SuQing's Portable Virus Detector](docs/patches/SuQingPortableVirusDetector_4222.md) 0.2.0 · The legacy MFS detector saves its switch, window position and observations. Choose one radar when using the standalone wrist radar
+
+### Added
+
+- [SuQing's Drying Rack Save Guard](docs/patches/SuQingDryingRackSaveGuard_4222.md) 0.1.0-rc.2
+- [SuQing's GFL2 MFS Attachment Compatibility](docs/patches/SuQingGFL2MFSParts_4222.md) 0.1.0
+- [SuQing's Isometric Throw Preview](docs/patches/SuQingIsometricThrowPreview_4222.md) 0.1.1
+- [SuQing's Modern Firearms Ammo Box Counts](docs/patches/SuQingMFS762Box50_4222.md) 1.1.0
+- [SuQing's Single-Fire Trigger](docs/patches/SuQingMFSSingleTrigger_4222.md) 1.1.0
+- [SuQing's Firearm Upgrade Extension](docs/patches/SuQingMFSFirearmUpgradeWeight_4222.md) 0.1.0
+- [SuQing's Energy Magazine Quick Fill](docs/patches/SuQingMFSEnergyBatteryReload_4222.md) 0.1.0
+- [批量操作菜单汉化 / More Batch Operation Menus Translation](docs/patches/SuQingOpenMoreOptionsCN_4222.md) 1.0.0
+- [SuQing's REAP Vambrace and Digital Watch Compatibility](docs/patches/SuQingREAPWatchCompat_4222.md) 0.1.0
+- [SuQing's Clothing Weight Reduction](docs/patches/SuQingTailorClothingWeight_4222.md) 1.0.1
+- [SuQing's Tailor's Bench VGE Simplified Chinese Patch](docs/patches/SuQingTailorVGE_CN_4222.md) 1.0.0
+- [SuQing's Tailor's Bench Simplified Chinese Patch](docs/patches/SuQingTerziMasasiCN_4222.md) 1.0.0
+- [SuQing's Koroe Headlight Compatibility](docs/patches/SuQingKoroeCapLight_4222.md) 0.1.0
+- [蘇清的猫又岭挂画搬运修复 / Nekomata Ridge Poster Pickup Fix](docs/patches/SuQingNekomataPosterFix_4222.md) 0.1.0
+
+The [vehicle radio fix](docs/patches/SuQingVehicleRadioCompat_4222.md), [clothing generators](docs/patches/SuQingTailorClothingCompat_4222.md) and [Bocchi music builder](docs/patches/SuQingBocchiTrueMusic.md) use installed upstream files for local builds. The new release has offline verification. In-game acceptance is tracked per feature.
+
 ## 2026.11.23-52
 
 The [verified Workshop release](publishing/workshop.json) updates the existing item and includes 52 optional submods. Two of them changed in this release.

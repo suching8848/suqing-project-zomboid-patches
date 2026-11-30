@@ -9,7 +9,7 @@ CodexInventoryTransferPerformance = CodexInventoryTransferPerformance or {}
 local M = CodexInventoryTransferPerformance
 if M.loaded then return end
 M.loaded = true
-M.version = "1.2.6"
+M.version = "1.2.7"
 M.enabled = true
 M.refreshIntervalMs = 180
 M.stats = { pageRefreshes = 0, pageDeferred = 0, paneRefreshes = 0,
@@ -212,7 +212,7 @@ local function runForced(fn, ...)
     return a, b, c
 end
 
--- CleanUI 2.10.1 through 2.10.7 finish category/search/pin ordering in a private helper,
+-- CleanUI 2.10.1 through 2.10.8 finish category/search/pin ordering in a private helper,
 -- after external refresh wrappers have run. Its public searchContainer method
 -- reaches that helper without drawing. Reuse the already completed refresh
 -- exactly once, then let all of CleanUI's own reconciliation execute normally.
@@ -363,14 +363,14 @@ local function install()
     local branchName = type(branch) == "string" and branch:gsub("\\", "/"):match("/([^/]+)/?$")
     local reviewedBranch = branchName == "42.19" or branchName == "42.22"
     local reviewedRecent = reviewedBranch
-        and (cleanVersion == "2.10.5" or cleanVersion == "2.10.6" or cleanVersion == "2.10.7")
+        and (cleanVersion == "2.10.5" or cleanVersion == "2.10.6" or cleanVersion == "2.10.7" or cleanVersion == "2.10.8")
     local needsPriorityBarrier = cleanVersion == "2.10.1" or cleanVersion == "2.10.2"
         or cleanVersion == "2.10.3" or cleanVersion == "2.10.4" or reviewedRecent
     if cleanVersion ~= "2.9.9" and not needsPriorityBarrier then
         stopOptimizing("unreviewed CleanUI version or branch")
         return
     end
-    if cleanVersion == "2.10.7" and not knownClosure(rawget(ISInventoryPane, "_cleanUIOwnRenderdetails"),
+    if (cleanVersion == "2.10.7" or cleanVersion == "2.10.8") and not knownClosure(rawget(ISInventoryPane, "_cleanUIOwnRenderdetails"),
         "CleanUI", cleanVersion, "isui/isinventorypane.lua") then
         stopOptimizing("unreviewed CleanUI base renderer")
         return

@@ -1,5 +1,12 @@
 # 蘇清的 Live Wire × ISA 统一电网 / SuQing's Live Wire × ISA Unified Grid
 
+**0.1.3-rc.21 · 2026-11-30**
+
+兼容 LiveWire 2.3.2，修复并网、ISA 电池及 Monitor 适用范围与依赖按本版 mod.info。游戏内验收按各项记录。
+
+LiveWire 2.3.2 grid integration, ISA batteries and Monitor support See the current mod.info for prerequisites and supported builds. Gameplay checks are tracked per feature.
+
+
 ## 0.1.3-rc.15
 
 适配 LiveWire 2.2.0 与 ISA 1.2.16。统一电网沿用原生负载结算，保留电池直装和 Monitor，并校验长线 rc.8 和传送门 rc.14 的来源。
@@ -66,9 +73,9 @@ The new combination passed 148 assertions each in Lua 5.1 and native Kahlua. In-
 
 0.1.3-rc.6 适配 LiveWire 2.1.2 和传送门 0.1.6-rc.6，支持 ISA 1.2.15–1.2.16。B42.22.2 的 24 组组合均通过 Lua 5.1 和原版 Kahlua。最新组合在 B42.21.0 和 B42.22.2 的两个解释器各通过 143 条检查。2.1.2 管理面板在 Lua 5.1、原版 Kahlua 和作者版 PZO 独立 Kahlua 各通过 29 条。游戏内验收待完成。兼容矩阵 · 面板 PZO 结果
 
-0.1.3-rc.5 适配 LiveWire 2.1.1、ISA 1.2.16 和传送门 0.1.6-rc.5。更新已核对版本及源码指纹，维持统一电网结算和存档。B42.22.2 的 18 组组合均通过 Lua 5.1 和原版 Kahlua，最新版组合在 B42.21.0 和 B42.22.2 均通过 143 条检查。2.1.1 管理面板在 Lua 5.1、原版 Kahlua 和作者版 PZO 独立 Kahlua 各通过 29 条。游戏内验收待完成。[兼容矩阵](<D:/GameBackups/ProjectZomboid/LiveWire211Offline_20261114/work/isa/validation/matrix.json>) · [面板 PZO 结果](<D:/GameBackups/ProjectZomboid/LiveWire211Offline_20261114/work/isa/monitor-ui/pzo-author/result.json>)
+0.1.3-rc.5 适配 LiveWire 2.1.1、ISA 1.2.16 和传送门 0.1.6-rc.5。更新已核对版本及源码指纹，维持统一电网结算和存档。B42.22.2 的 18 组组合均通过 Lua 5.1 和原版 Kahlua，最新版组合在 B42.21.0 和 B42.22.2 均通过 143 条检查。2.1.1 管理面板在 Lua 5.1、原版 Kahlua 和作者版 PZO 独立 Kahlua 各通过 29 条。游戏内验收待完成。
 
-0.1.3-rc.4 适配 LiveWire 2.1.0，保持并网记录和结算规则。统一管理面板显示 ISA 和 LiveWire 的发电、储能和状态，并保留原生设备页。最新组合离线验证第三方登记电器经统一电网计费一次，遵循设备分路。38 组组合分别通过 Lua 5.1 与原版 Kahlua。游戏内验收待完成。[详细回执](<D:/GameBackups/ProjectZomboid/LiveWire210Offline_20261114_122943/离线验证.md>)
+0.1.3-rc.4 适配 LiveWire 2.1.0，保持并网记录和结算规则。统一管理面板显示 ISA 和 LiveWire 的发电、储能和状态，并保留原生设备页。最新组合离线验证第三方登记电器经统一电网计费一次，遵循设备分路。38 组组合分别通过 Lua 5.1 与原版 Kahlua。游戏内验收待完成。
 
 0.1.3-rc.1 保留 schema 1 并网记录。LiveWire 2.0.0 和 2.0.1 使用相同的上游 Lua，2.0.1 的安装版本对应 2.0.0 Lua 运行版本。B42.22.2 下以实际发布源码运行 Lua 5.1 与游戏目录 Kahlua，覆盖储能、备用机、传送门扣费及回滚、离块重进、配方能量继承和市电充电。三版 LiveWire 和传送门 0.1.5、0.1.6-rc.1 的离线回归分别检查。游戏内验收待完成。
 
@@ -105,9 +112,9 @@ The new combination passed 148 assertions each in Lua 5.1 and native Kahlua. In-
 
 0.1.3-rc.6 supports LiveWire 2.1.2 and Portals 0.1.6-rc.6 with ISA 1.2.15–1.2.16. All 24 B42.22.2 combinations passed Lua 5.1 and stock Kahlua. The latest combination passed 143 checks in each interpreter on both B42.21.0 and B42.22.2. The 2.1.2 management interface passed 29 standalone checks in each of Lua 5.1, stock Kahlua and the PZO author Kahlua fixture. In-game acceptance is pending. Compatibility matrix · PZO interface results
 
-0.1.3-rc.5 supports LiveWire 2.1.1, ISA 1.2.16 and Portals 0.1.6-rc.5. Reviewed versions and source fingerprints were updated. Unified grid settlement and saved links stay compatible. All 18 B42.22.2 combinations passed Lua 5.1 and stock Kahlua. The latest combination passed 143 checks on both B42.21.0 and B42.22.2. The 2.1.1 management interface passed 29 standalone checks in each of Lua 5.1, stock Kahlua and the PZO author Kahlua fixture. In-game acceptance is pending. [Compatibility matrix](<D:/GameBackups/ProjectZomboid/LiveWire211Offline_20261114/work/isa/validation/matrix.json>) · [PZO interface results](<D:/GameBackups/ProjectZomboid/LiveWire211Offline_20261114/work/isa/monitor-ui/pzo-author/result.json>)
+0.1.3-rc.5 supports LiveWire 2.1.1, ISA 1.2.16 and Portals 0.1.6-rc.5. Reviewed versions and source fingerprints were updated. Unified grid settlement and saved links stay compatible. All 18 B42.22.2 combinations passed Lua 5.1 and stock Kahlua. The latest combination passed 143 checks on both B42.21.0 and B42.22.2. The 2.1.1 management interface passed 29 standalone checks in each of Lua 5.1, stock Kahlua and the PZO author Kahlua fixture. In-game acceptance is pending.
 
-0.1.3-rc.4 supports LiveWire 2.1.0 and retains the saved grid links and billing rules. The management interface shows LiveWire and ISA generation, storage and status alongside the upstream equipment views. In the latest offline combination, a registered third-party consumer is billed once and follows the equipment circuit. All 38 combinations passed in Lua 5.1 and stock Kahlua. In-game acceptance is pending. [Detailed record](<D:/GameBackups/ProjectZomboid/LiveWire210Offline_20261114_122943/离线验证.md>)
+0.1.3-rc.4 supports LiveWire 2.1.0 and retains the saved grid links and billing rules. The management interface shows LiveWire and ISA generation, storage and status alongside the upstream equipment views. In the latest offline combination, a registered third-party consumer is billed once and follows the equipment circuit. All 38 combinations passed in Lua 5.1 and stock Kahlua. In-game acceptance is pending.
 
 0.1.3-rc.1 retains schema 1 links. LiveWire 2.0.0 and 2.0.1 ship the same upstream Lua, so the 2.0.1 package still reports 2.0.0 at runtime. The B42.22.2 suite uses the release sources on Lua 5.1 and the game directory's Kahlua. It covers mixed storage, backup operation, portal payment and rollback, returning from an unloaded chunk, battery conversion and utility charging. Offline regressions cover the three LiveWire releases and Portals 0.1.5 and 0.1.6-rc.1. In-game acceptance is pending.
 

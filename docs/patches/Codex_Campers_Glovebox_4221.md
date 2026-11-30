@@ -1,5 +1,7 @@
 # 蘇清的房车手套箱容器兼容补丁 / SuQing’s Campers Glovebox Compatibility Patch
 
+1.0.0 · 2026-11-30 · 本地运行包从已安装前置重建。 Build the runtime locally from the installed prerequisites.
+
 [返回总目录 / Back to index](../../README.md) · [English overview](../../README.en.md)
 
 | 项目 / Field | 当前值 / Current value |

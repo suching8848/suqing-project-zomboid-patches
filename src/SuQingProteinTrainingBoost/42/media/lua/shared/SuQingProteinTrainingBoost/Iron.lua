@@ -54,9 +54,9 @@ local function checkProjectIron()
         return nil, "mod metadata or Lua source API unavailable"
     end
     local info = getModInfoByID(id)
-    if not info or not info.getModVersion or not info.getVersionDir
-        or tostring(info:getModVersion()) ~= "0.6.0" then
-        return nil, "reviewed Project Iron 0.6.0 required"
+    local version = info and info.getModVersion and tostring(info:getModVersion())
+    if (version ~= "0.6.0" and version ~= "0.7.0") or not info.getVersionDir then
+        return nil, "reviewed Project Iron 0.6.0 or 0.7.0 required"
     end
     local dir = normalized(info:getVersionDir())
     local supplements = SweatWorkzSupps
@@ -92,8 +92,8 @@ function Iron.Install()
         return refuse(reason)
     end
 
-    -- In 0.6.0, the private XP callback reads this getter after recording
-    -- the workout. The only other caller is the stock status tooltip.
+    -- The upstream XP callback reads this getter after recording the workout.
+    -- The only other caller in the reviewed versions is the stock status tooltip.
     local rendering = false
     bridge.xpHook = function()
         if rendering or Iron.bridge ~= bridge then return bridge.xpBoost() end

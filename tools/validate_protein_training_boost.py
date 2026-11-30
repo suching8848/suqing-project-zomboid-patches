@@ -25,7 +25,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game-root", type=Path)
     parser.add_argument("--kahlua-runner-dir", type=Path)
-    parser.add_argument("--project-iron-dir", type=Path, help="Path to the installed SweatWorkz 0.6.0 42 branch")
+    parser.add_argument("--project-iron-dir", type=Path, help="Path to the installed SweatWorkz 42 branch")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
     os.chdir(ROOT)

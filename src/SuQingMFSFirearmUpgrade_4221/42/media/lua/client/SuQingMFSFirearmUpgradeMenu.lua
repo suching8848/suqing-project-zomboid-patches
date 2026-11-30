@@ -8,7 +8,14 @@ local Core = require "SuQingMFSFirearmUpgrade/Core"
 Core.installCriticalHook()
 local Action = ISBaseTimedAction:derive("SuQingMFSFirearmUpgradeAction")
 local prefix = "UI_SuQingMFSFirearmUpgrade_"
-local jobs = { upgrade = "Working", maomao = "MaoMaoWorking", reset = "Resetting", maintenance = "Wiping" }
+local jobs = {
+    upgrade = "Working", maomao = "MaoMaoWorking", gfl2 = "Gfl2Working",
+    reset = "Resetting", maintenance = "Wiping",
+}
+
+local function nearbyMaterials(character, mode)
+    if mode ~= "reset" then return ISInventoryPaneContextMenu.getContainers(character) end
+end
 
 local function sayError(character, reason)
     character:Say(getText(reason or prefix .. "Error_Failed"))
@@ -52,7 +59,8 @@ function Action:complete()
     if self.maintenance then
         ok, reason = Core.maintain(self.character, self.weapon, self.maintenance)
     else
-        ok, reason = Core.commit(self.character, self.weapon, self.mode, self.expectedLevel)
+        local nearby = nearbyMaterials(self.character, self.mode)
+        ok, reason = Core.commit(self.character, self.weapon, self.mode, self.expectedLevel, nearby)
     end
     if not ok then
         sayError(self.character, reason)
@@ -66,6 +74,8 @@ function Action:complete()
         self.character:Say(getText(prefix .. "Upgraded", tostring(self.expectedLevel + 1)))
     elseif self.mode == "maomao" then
         self.character:Say(getText(prefix .. "MaoMaoDone"))
+    elseif self.mode == "gfl2" then
+        self.character:Say(getText(prefix .. "Gfl2Done"))
     else
         self.character:Say(getText(prefix .. "ResetDone"))
     end
@@ -74,7 +84,7 @@ end
 
 function Action:getDuration()
     if self.character:isTimedActionInstant() then return 1 end
-    return (self.mode == "upgrade" or self.mode == "maomao") and 90 or 45
+    return (self.mode == "reset" or self.mode == "maintenance") and 45 or 90
 end
 
 function Action:new(character, weapon, mode, expectedLevel, maintenance)
@@ -92,6 +102,14 @@ local function queueAction(weapon, character, mode, expectedLevel)
     if not ok then
         sayError(character, reason)
         return
+    end
+    if mode ~= "reset" then
+        local quote
+        quote, reason = Core.getQuote(character, weapon, mode, nearbyMaterials(character, mode))
+        if not quote or reason then
+            sayError(character, reason)
+            return
+        end
     end
     ISTimedActionQueue.add(Action:new(character, weapon, mode, expectedLevel))
 end
@@ -185,7 +203,9 @@ local function setTooltip(option, weapon, quote, mode, reason)
             end
             table.insert(lines, getText(prefix .. "Tools"))
             addRequirement(lines, getItemNameFromFullType("Base.Screwdriver"), quote.tools.screwdriver and 1 or 0, 1)
-            addRequirement(lines, getItemNameFromFullType("Base.Hammer"), quote.tools.hammer and 1 or 0, 1)
+            if mode ~= "gfl2" then
+                addRequirement(lines, getItemNameFromFullType("Base.Hammer"), quote.tools.hammer and 1 or 0, 1)
+            end
         else
             table.insert(lines, getText(prefix .. "ResetDetails"))
         end
@@ -199,8 +219,8 @@ local function setTooltip(option, weapon, quote, mode, reason)
     option.toolTip = tooltip
 end
 
-local function addAction(subMenu, character, weapon, mode, level)
-    local quote, reason = Core.getQuote(character, weapon, mode)
+local function addAction(subMenu, character, weapon, mode, level, nearby)
+    local quote, reason = Core.getQuote(character, weapon, mode, nearby)
     local label = getText(prefix .. "Reset")
     if mode == "upgrade" then
         if level == Core.MAX_LEVEL then
@@ -210,6 +230,8 @@ local function addAction(subMenu, character, weapon, mode, level)
         end
     elseif mode == "maomao" then
         label = getText(prefix .. "MaoMao")
+    elseif mode == "gfl2" then
+        label = getText(prefix .. "Gfl2")
     end
     local option = subMenu:addOption(label, weapon, queueAction, character, mode, level)
     option.notAvailable = reason ~= nil or quote == nil
@@ -276,17 +298,21 @@ local function fillInventoryMenu(playerNum, context, items)
         return
     end
 
+    local gfl2Upgraded = Core.isGfl2Upgraded(weapon)
     local name = getText(prefix .. "MenuWithLevel", tostring(level), tostring(Core.MAX_LEVEL))
+    if gfl2Upgraded then name = name .. " · " .. getText(prefix .. "Gfl2") end
     local option = context:addOption(name, weapon, nil)
     local subMenu = context:getNew(context)
     context:addSubMenu(option, subMenu)
     if supported then
-        addAction(subMenu, character, weapon, "upgrade", level)
+        local nearby = nearbyMaterials(character, "upgrade")
+        addAction(subMenu, character, weapon, "upgrade", level, nearby)
         if level == Core.MAX_LEVEL and Core.isMaoMaoRifle(weapon) then
-            addAction(subMenu, character, weapon, "maomao", level)
+            addAction(subMenu, character, weapon, "maomao", level, nearby)
         end
+        if Core.isGfl2Firearm(weapon) then addAction(subMenu, character, weapon, "gfl2", level, nearby) end
     end
-    if level > 0 then addAction(subMenu, character, weapon, "reset", level) end
+    if level > 0 or gfl2Upgraded then addAction(subMenu, character, weapon, "reset", level) end
 end
 
 Events.OnFillInventoryObjectContextMenu.Add(fillInventoryMenu)

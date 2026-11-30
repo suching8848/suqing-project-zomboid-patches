@@ -93,5 +93,6 @@ local function fillMenu(playerNum, context, items)
 end
 
 Events.OnFillInventoryObjectContextMenu.Add(fillMenu)
-Events.OnGameStart.Add(Radar.close)
-Events.OnMainMenuEnter.Add(Radar.close)
+Events.OnGameStart.Add(Radar.onStart)
+Events.OnSave.Add(Radar.savePosition)
+Events.OnMainMenuEnter.Add(Radar.onLeave)

@@ -1,5 +1,7 @@
 # 蘇清的Chemical独立兼容构建补丁 / SuQing’s Chemical Independent Compatibility Build Patch
 
+1.0.1-local · 2026-11-30 · 本地运行包从已安装前置重建。 Build the runtime locally from the installed prerequisites.
+
 [返回总目录 / Back to index](../../README.md) · [English overview](../../README.en.md)
 
 | 项目 / Field | 当前值 / Current value |

@@ -10,6 +10,11 @@ local MAOMAO_DAMAGE_BONUS = 2.00
 local MAOMAO_CRITICAL_FACTOR = 2.00
 local MAOMAO_MAX_RANGE = 800
 local MAOMAO_BASE_HIT_CHANCE = 90
+local GFL2_DAMAGE_BONUS = 1.00
+local GFL2_RANGE_BONUS = 0.25
+local GFL2_HIT_BONUS = 50
+local GFL2_NOISE_FACTOR = 0.50
+local GUNPOWDER = "Base.GunPowder"
 local METAL_PARTS = "Base.part2_cat"
 local POLYMER_PARTS = "Base.part3_cat"
 local WIPE_MATERIALS = {
@@ -69,6 +74,10 @@ function Core.isSupported(weapon)
         and not specialAmmo[string.lower(itemKey)] and not specialWeapons[weapon:getFullType()]
 end
 
+function Core.isGfl2Firearm(weapon)
+    return Core.isSupported(weapon) and weapon:getFullType():sub(1, 5) == "GFL2."
+end
+
 local function validNumber(value)
     return type(value) == "number" and value >= 0 and value < math.huge
 end
@@ -92,8 +101,16 @@ local function readBaseRange(script)
     if validBaseRange(range) then return range end
 end
 
+-- The special bonus scales the tier-adjusted bare gun. Existing part deltas
+-- stay outside that calculation and are preserved by the normal upgrade path.
+local function tierBonus(tier, specialBonus)
+    local ordinaryBonus = tier and tier.multiplier or 0
+    return ordinaryBonus + (1 + ordinaryBonus) * specialBonus
+end
+
 local function rangeBonus(state, tier)
-    return state and state.baseMaxRange and state.baseMaxRange * tier.multiplier or 0
+    if not state or not state.baseMaxRange then return 0 end
+    return state.baseMaxRange * tierBonus(tier, state.gfl2 and GFL2_RANGE_BONUS or 0)
 end
 
 local function attachmentRange(weapon)
@@ -141,11 +158,15 @@ local function readState(weapon)
         return 0
     end
     local tier = type(state) == "table" and type(state.level) == "number" and tiers[state.level]
-    if not tier or state.version ~= STATE_VERSION or state.fullType ~= weapon:getFullType()
+    local gfl2 = type(state) == "table" and state.gfl2 == true
+    if (not tier and not (gfl2 and state.level == 0)) or state.version ~= STATE_VERSION
+        or state.fullType ~= weapon:getFullType()
         or not validDamage(state.baseMinDamage, state.baseMaxDamage)
         or (state.baseMaxRange ~= nil and not validBaseRange(state.baseMaxRange))
         or (state.maomao ~= nil and (state.maomao ~= true or state.level ~= Core.MAX_LEVEL
-            or not Core.isMaoMaoRifle(weapon))) then
+            or not Core.isMaoMaoRifle(weapon)))
+        or (state.gfl2 ~= nil and (not gfl2 or state.maomao or not Core.isGfl2Firearm(weapon)
+            or not validBaseRange(state.baseMaxRange))) then
         return nil, nil, ERROR_PREFIX .. "InvalidState"
     end
     if state.maomaoHitDelta ~= nil and (not state.maomao or not validHitChance(state.maomaoHitDelta)) then
@@ -156,7 +177,7 @@ local function readState(weapon)
         return nil, nil, ERROR_PREFIX .. "InvalidState"
     end
     -- Old MaoMao upgrades saved the +100% delta and did not override range.
-    local damageBonus = tier.multiplier
+    local damageBonus = tierBonus(tier, gfl2 and GFL2_DAMAGE_BONUS or 0)
     if state.maomao then
         damageBonus = originalRange and MAOMAO_DAMAGE_BONUS or 1.00
     end
@@ -170,6 +191,11 @@ end
 function Core.getState(weapon)
     local level, _, errorKey = readState(weapon)
     return level, errorKey
+end
+
+function Core.isGfl2Upgraded(weapon)
+    local _, state = readState(weapon)
+    return state ~= nil and state.gfl2 == true
 end
 
 -- Mirror the installed MFS noise sync: use the script's radius, then the first
@@ -188,14 +214,18 @@ local function baselineNoiseRadius(weapon)
     return radius
 end
 
-function Core.getNoiseRadius(weapon, level)
+local function noiseRadiusFor(weapon, level, gfl2)
     if not Core.isSupported(weapon) then return nil end
-    if level == nil then level = Core.getState(weapon) end
     if level == 0 or tiers[level] then
-        local percent = 100 - level * 10
+        local percent = (100 - level * 10) * (gfl2 and GFL2_NOISE_FACTOR or 1)
         local original = baselineNoiseRadius(weapon)
         if original then return math.floor(original * percent / 100 + 0.5), percent, original end
     end
+end
+
+function Core.getNoiseRadius(weapon, level)
+    local currentLevel, state = readState(weapon)
+    return noiseRadiusFor(weapon, level or currentLevel, state and state.gfl2)
 end
 
 -- Native B42 loads these three fields as absolute saved values. Replace our
@@ -203,20 +233,21 @@ end
 function Core.rebaseSavedDamageAndRange(weapon, previousRange)
     local level, state = readState(weapon)
     local tier = level and tiers[level]
-    if not tier or state.maomao then return false end
+    if not state or state.maomao then return false end
     local script = weapon:getScriptItem()
     if not script then return false end
     local minBase, maxBase = script:getMinDamage(), script:getMaxDamage()
     local rangeBase = readBaseRange(script)
     if not validDamage(minBase, maxBase) or not rangeBase then return false end
 
-    local minDelta = minBase * tier.multiplier
-    local maxDelta = maxBase * tier.multiplier
+    local damageBonus = tierBonus(tier, state.gfl2 and GFL2_DAMAGE_BONUS or 0)
+    local minDelta = minBase * damageBonus
+    local maxDelta = maxBase * damageBonus
     local min = weapon:getMinDamage() - state.baseMinDamage - state.minDelta + minBase + minDelta
     local max = weapon:getMaxDamage() - state.baseMaxDamage - state.maxDelta + maxBase + maxDelta
     local oldRangeBase = state.baseMaxRange or previousRange
     local range = weapon:getMaxRange() - oldRangeBase - rangeBonus(state, tier)
-        + rangeBase * (1 + tier.multiplier)
+        + rangeBase * (1 + tierBonus(tier, state.gfl2 and GFL2_RANGE_BONUS or 0))
     if not validDamage(min, max) or not validBaseRange(range) then return false end
 
     weapon:setMinDamage(min)
@@ -247,8 +278,12 @@ local function modeError(weapon, mode, level, state)
         if state.maomao then return ERROR_PREFIX .. "MaoMaoAlready" end
         return nil
     end
+    if mode == "gfl2" and Core.isGfl2Firearm(weapon) then
+        if state and state.gfl2 then return ERROR_PREFIX .. "Gfl2Already" end
+        return nil
+    end
     if mode == "reset" then
-        if level == 0 then
+        if not state then
             return ERROR_PREFIX .. "NoUpgrade"
         end
         return nil
@@ -424,11 +459,12 @@ function Core.installCriticalHook()
         if SQBalanceMigration then SQBalanceMigration.apply(weapon) end
         local level, state = readState(weapon)
         local tier = level and tiers[level]
-        if not tier or damageSandboxActive() then return end
+        if not state or damageSandboxActive() then return end
         -- The native Attack hook and MFS's inspection panel both read this
         -- runtime field. Always calculate from the unupgraded MFS baseline.
-        local radius = Core.getNoiseRadius(weapon, level)
+        local radius = noiseRadiusFor(weapon, level, state.gfl2)
         if radius and weapon:getSoundRadius() ~= radius then weapon:setSoundRadius(radius) end
+        if not tier then return end
         applyExistingRange(weapon, state, tier)
         if state.maomao then
             syncMaoMaoUpgrade(weapon, state, tier)
@@ -579,28 +615,48 @@ function Core.checkTarget(character, weapon, mode, expectedLevel)
     return errorKey == nil, errorKey
 end
 
-local function materialQuote(inventory, fullType, count)
-    local items = {}
-    if inventory then
-        local found = inventory:getAllTypeRecurse(fullType)
+local function materialQuote(inventory, nearby, fullType, count, predicate)
+    local items, sources = {}, {}
+    local function collect(found, directSource)
         for i = 0, found:size() - 1 do
+            if #items == count then return end
             local item = found:get(i)
-            if item:getFullType() == fullType then
+            local container = item:getContainer()
+            if container and (not directSource or container == directSource)
+                and not sources[item] and item:getFullType() == fullType
+                and (not predicate or predicate(item)) then
                 items[#items + 1] = item
-                if #items == count then
-                    break
+                sources[item] = container
+            end
+        end
+    end
+
+    if inventory and count > 0 then
+        collect(inventory:getAllTypeRecurse(fullType))
+        if nearby and #items < count then
+            local visited = { [inventory] = true }
+            for i = 0, nearby:size() - 1 do
+                local container = nearby:get(i)
+                if container and not visited[container] and container:getType() ~= "floor" then
+                    visited[container] = true
+                    collect(container:getItemsFromFullType(fullType), container)
+                    if #items == count then break end
                 end
             end
         end
     end
-    return { type = fullType, count = count, items = items }
+    return { type = fullType, count = count, items = items, sources = sources, drainable = predicate ~= nil }
 end
 
 local function notBroken(item)
     return not item:isBroken()
 end
 
-local function makeQuote(character, weapon, mode)
+local function usablePowder(item)
+    return instanceof(item, "DrainableComboItem") and item:getCurrentUses() > 0
+end
+
+local function makeQuote(character, weapon, mode, nearby)
     local level, state, errorKey = readState(weapon)
     if errorKey then
         return nil, errorKey
@@ -620,11 +676,14 @@ local function makeQuote(character, weapon, mode)
     local tier
     local hitChance, currentHitChance
 
+    local addingGfl2 = mode == "gfl2"
     if mode ~= "reset" then
         local maomao = mode == "maomao"
-        nextLevel = maomao and level or level + 1
+        local gfl2 = addingGfl2 or (state and state.gfl2)
+        nextLevel = mode == "upgrade" and level + 1 or level
         tier = tiers[nextLevel]
-        local damageBonus = maomao and MAOMAO_DAMAGE_BONUS or tier.multiplier
+        local damageBonus = maomao and MAOMAO_DAMAGE_BONUS
+            or tierBonus(tier, gfl2 and GFL2_DAMAGE_BONUS or 0)
         local script = weapon:getScriptItem()
         local baseMinDamage = state and state.baseMinDamage or script and script:getMinDamage()
         local baseMaxDamage = state and state.baseMaxDamage or script and script:getMaxDamage()
@@ -641,6 +700,9 @@ local function makeQuote(character, weapon, mode)
                 return nil, ERROR_PREFIX .. "InvalidState"
             end
             hitChance = currentHitChance + hitDelta
+        elseif addingGfl2 then
+            currentHitChance = weapon:getHitChance()
+            hitChance = currentHitChance + GFL2_HIT_BONUS
         end
         nextState = {
             version = STATE_VERSION,
@@ -652,12 +714,13 @@ local function makeQuote(character, weapon, mode)
             minDelta = baseMinDamage * damageBonus,
             maxDelta = baseMaxDamage * damageBonus,
             maomao = maomao or nil,
+            gfl2 = gfl2 or nil,
             maomaoOriginalRange = originalRange,
             maomaoHitDelta = hitDelta,
         }
-    elseif state and state.maomaoHitDelta ~= nil then
+    elseif state and (state.gfl2 or state.maomaoHitDelta ~= nil) then
         currentHitChance = weapon:getHitChance()
-        hitChance = currentHitChance - state.maomaoHitDelta
+        hitChance = currentHitChance - (state.gfl2 and GFL2_HIT_BONUS or state.maomaoHitDelta)
     end
     if hitChance ~= nil and not validHitChance(hitChance) then
         return nil, ERROR_PREFIX .. "InvalidState"
@@ -689,8 +752,8 @@ local function makeQuote(character, weapon, mode)
     if not criticalBase then return nil, errorKey or ERROR_PREFIX .. "InvalidState" end
     local currentCritChance, currentCritMultiplier = criticalStats(criticalBase, tiers[level], state)
     local critChance, critMultiplier = criticalStats(criticalBase, tier, nextState)
-    local currentNoiseRadius, currentNoiseRadiusPercent = Core.getNoiseRadius(weapon, level)
-    local noiseRadius, noiseRadiusPercent = Core.getNoiseRadius(weapon, nextLevel)
+    local currentNoiseRadius, currentNoiseRadiusPercent = noiseRadiusFor(weapon, level, state and state.gfl2)
+    local noiseRadius, noiseRadiusPercent = noiseRadiusFor(weapon, nextLevel, nextState and nextState.gfl2)
     if mode == "reset" and noiseRadius == nil then noiseRadius = baselineNoiseRadius(weapon) end
     local quote = {
         level = level,
@@ -724,10 +787,23 @@ local function makeQuote(character, weapon, mode)
         tools = {},
     }
 
-    if tier then
+    if addingGfl2 then
+        local powder = materialQuote(inventory, nearby, GUNPOWDER, 1, usablePowder)
+        if inventory then
+            quote.tools.screwdriver = inventory:getFirstTagEvalRecurse(ItemTag.SCREWDRIVER, notBroken)
+        end
+        quote.materials = { powder }
+        if not errorKey then
+            if not quote.tools.screwdriver then
+                errorKey = ERROR_PREFIX .. "Screwdriver"
+            elseif #powder.items == 0 then
+                errorKey = ERROR_PREFIX .. "GunPowder"
+            end
+        end
+    elseif tier then
         quote.materials = {
-            materialQuote(inventory, METAL_PARTS, tier.metal),
-            materialQuote(inventory, POLYMER_PARTS, tier.polymer),
+            materialQuote(inventory, nearby, METAL_PARTS, tier.metal),
+            materialQuote(inventory, nearby, POLYMER_PARTS, tier.polymer),
         }
         if inventory then
             quote.tools.screwdriver = inventory:getFirstTagEvalRecurse(ItemTag.SCREWDRIVER, notBroken)
@@ -747,30 +823,34 @@ local function makeQuote(character, weapon, mode)
     return quote, errorKey, state, nextState
 end
 
-function Core.getQuote(character, weapon, mode)
-    local quote, errorKey = makeQuote(character, weapon, mode)
+function Core.getQuote(character, weapon, mode, nearby)
+    local quote, errorKey = makeQuote(character, weapon, mode, nearby)
     return quote, errorKey
 end
 
-function Core.commit(character, weapon, mode, expectedLevel)
+function Core.commit(character, weapon, mode, expectedLevel, nearby)
     local ok, targetBlocker = Core.checkTarget(character, weapon, mode, expectedLevel)
     if not ok then
         return false, targetBlocker
     end
-    local quote, errorKey, state, nextState = makeQuote(character, weapon, mode)
+    local quote, errorKey, state, nextState = makeQuote(character, weapon, mode, nearby)
     if errorKey then
         return false, errorKey
     end
 
-    local inventory = character:getInventory()
     local debits = {}
     for _, group in ipairs(quote.materials) do
         for _, item in ipairs(group.items) do
-            local container = item:getContainer()
-            if not container or not container:contains(item) or not inventory:contains(item, true) then
+            local container = group.sources[item]
+            if not container or item:getContainer() ~= container or not container:contains(item) then
                 return false, ERROR_PREFIX .. "Materials"
             end
-            debits[#debits + 1] = { container = container, item = item }
+            debits[#debits + 1] = {
+                container = container,
+                item = item,
+                uses = group.drainable and item:getCurrentUses() or nil,
+                usesFloat = group.drainable and item:getCurrentUsesFloat() or nil,
+            }
         end
     end
 
@@ -781,13 +861,23 @@ function Core.commit(character, weapon, mode, expectedLevel)
     local attemptedStats = false
     local committed, reason = pcall(function()
         for index, debit in ipairs(debits) do
-            if not debit.container:contains(debit.item) then
+            if debit.item:getContainer() ~= debit.container or not debit.container:contains(debit.item) then
                 error("material moved before debit")
             end
+            if debit.uses and (debit.uses <= 0 or debit.item:getCurrentUses() ~= debit.uses) then
+                error("gunpowder uses changed before debit")
+            end
             attemptedDebits = index
-            debit.container:Remove(debit.item)
-            if debit.container:contains(debit.item) or debit.item:getContainer() ~= nil then
-                error("material was not removed")
+            if debit.uses then
+                debit.item:Use()
+                if debit.item:getCurrentUses() ~= debit.uses - 1 then
+                    error("gunpowder use was not deducted")
+                end
+            else
+                debit.container:Remove(debit.item)
+                if debit.container:contains(debit.item) or debit.item:getContainer() ~= nil then
+                    error("material was not removed")
+                end
             end
         end
 
@@ -850,6 +940,9 @@ function Core.commit(character, weapon, mode, expectedLevel)
     for i = attemptedDebits, 1, -1 do
         local debit = debits[i]
         restore(function()
+            if debit.usesFloat and debit.item:getCurrentUsesFloat() ~= debit.usesFloat then
+                debit.item:setCurrentUsesFloat(debit.usesFloat)
+            end
             if not debit.container:contains(debit.item) then
                 debit.container:AddItem(debit.item)
                 if not debit.container:contains(debit.item) then

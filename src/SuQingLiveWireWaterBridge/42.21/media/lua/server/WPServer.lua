@@ -56,6 +56,17 @@ local function verifiedLiveWireVersion()
         }
     elseif matches(core, 730712702, 3025217651) then
         version = "2.2.0"
+    elseif matches(core, 806472319, 1394558164) then
+        version = "2.2.1"
+    elseif matches(core, 806603391, 1058529556) then
+        version = "2.3.0"
+    elseif matches(core, 958122625, 2092177878) then
+        version = "2.3.2"
+    end
+    if version == "2.2.0" or version == "2.2.1" or version == "2.3.0" or version == "2.3.2" then
+        -- These releases share the pump runtime, inverter calls, and linked-consumer sources.
+        local configAdler, configRolling = 3886809174, 543404205
+        if version == "2.3.0" or version == "2.3.2" then configAdler, configRolling = 1983924675, 2534245963 end
         pins = {
             { "server/LiveWire/LW_Pump.lua", 3990370844, 2797203769 },
             { "server/LiveWire/LW_Circuits.lua", 1808216330, 2625074705 },
@@ -67,10 +78,10 @@ local function verifiedLiveWireVersion()
             { "server/LiveWire/LW_PumpTransfer.lua", 1772141096, 1206972376 },
             { "shared/LiveWire/LW_CircuitProvider.lua", 165980985, 3342867999 },
             { "shared/LiveWire/LW_Coverage.lua", 1084570187, 2158006856 },
-            { "shared/LiveWire/LW_Config.lua", 3886809174, 543404205 },
+            { "shared/LiveWire/LW_Config.lua", configAdler, configRolling },
             { "shared/LiveWire/LW_ApplianceFamilies.lua", 854645148, 1351327607 },
         }
-    else
+    elseif not version then
         -- Workshop 2.0.0 and 2.0.1 share a core. Live Wire 2.1.4 adds configurable native relay tanks.
         local circuitAdler, circuitRolling = 1986253812, 2313228458
         if matches(core, 578931324, 2663626545) then

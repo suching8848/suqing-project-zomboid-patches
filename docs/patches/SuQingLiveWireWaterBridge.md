@@ -1,5 +1,30 @@
 # 蘇清的 Live Wire × Waterpipes 水路桥接 / SuQing's Live Wire × Waterpipes Bridge
 
+**0.1.1-rc.16 · 2026-11-30**
+
+LiveWire 2.3.2 与 Waterpipes 水路兼容 适用范围与依赖按本版 mod.info。游戏内验收按各项记录。
+
+Waterpipes integration for LiveWire 2.3.2 See the current mod.info for prerequisites and supported builds. Gameplay checks are tracked per feature.
+
+
+## 0.1.1-rc.16 · LiveWire 2.3.2
+
+恢复 Waterpipes 水泵专线和设备分路供电。 适用 B42.22.2 单人档，游戏内待验收。
+
+Restores the dedicated Waterpipes pump line and equipment-circuit power. Targets B42.22.2 single-player. In-game acceptance is pending.
+
+## 0.1.1-rc.15
+
+适配 LiveWire 2.3.0。核对新版核心和配置来源，沿用现有泵、逆变器和分路逻辑。单人档离线验证，游戏内待验收。
+
+LiveWire 2.3.0 compatibility. Verifies the new core and config sources for the existing pump, inverter and circuit logic. Offline single-player checks completed. In-game acceptance is pending.
+
+## 0.1.1-rc.14
+
+适配 LiveWire 2.2.1 和现装 Waterpipes，保留逆变器设备分路、原有水路与独立泵送。继续校验两边源码，遇到未验证的版本或来源时回退原生 Waterpipes。
+
+Supports LiveWire 2.2.1 and the installed Waterpipes, retaining native inverter circuit checks, existing water routes and standalone pumping. The bridge verifies both sources and uses the native Waterpipes callback for unreviewed versions or sources.
+
 ## 0.1.1-rc.13
 
 适配 LiveWire 2.2.0 与现装 Waterpipes。水泵接入统一的逆变器分路供电判断。

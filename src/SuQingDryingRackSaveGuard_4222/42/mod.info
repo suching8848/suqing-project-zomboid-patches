@@ -1,0 +1,14 @@
+name=SuQing's Drying Rack Save Guard
+namezh=蘇清的晾晒架存档保护
+id=SuQingDryingRackSaveGuard_4222
+author=SuQing
+modversion=0.1.0-rc.2
+require=\ZombieBuddy
+versionMin=42.22.2
+versionMax=42.22.2
+javaJarFile=media/java/client/SuQingDryingRackSaveGuard.jar
+javaPkgName=suqingdryingrack
+ZBVersionMin=2.3.4
+ZBVersionMax=2.3.4
+description=Keeps a recovery journal for the three vanilla leather drying racks. Single-player B42.22.2 with PZ Optimization fad57862.
+descriptionzh=为原版小、中、大皮革晾晒架保留恢复记录。适用单人 B42.22.2 与 PZ Optimization fad57862。

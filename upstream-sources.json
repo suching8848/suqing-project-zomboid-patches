@@ -3,92 +3,36 @@
   "note": "No upstream originals included; hashes pin the locally audited input versions.",
   "files": [
     {
-      "mod_id": "Codex_Campers_Glovebox_4221",
-      "target": "42.21/media/scripts/vehicles/Trailer54FlyingCloud22.txt",
+      "mod_id": "CodexPZOptimization_CN_4221",
+      "target": "42/media/lua/client/pzopt/zz_CodexPZOptCN_Menu.lua",
+      "mode": "patch",
+      "root": "game",
+      "path": "media/lua/client/pzopt/pzopt_mainscreen_menu.lua",
+      "sha256": "e508723e6e1462b5eb0af2463f91c070bc452d130ec8825fbe666f534bca1225"
+    },
+    {
+      "mod_id": "Codex_WeldingMaskTextureFix_4222",
+      "target": "42/media/clothing/clothingItems/Hat_WeldersMask.xml",
       "mode": "patch",
       "root": "workshop",
-      "path": "3670064951/mods/KI5campers/42.20/media/scripts/vehicles/Trailer54FlyingCloud22.txt",
-      "sha256": "677713560947f7db0c892f29f43d94ec2e3855ef5a9fe0cd97939d845918c3ba"
+      "path": "3717576490/mods/oldcat/42/media/clothing/clothingItems/Hat_WeldersMask.xml",
+      "sha256": "b2ddab03ea08aa2681ec7104bd5b39fcc02833b63f7f0a44700e886dce9ae215"
     },
     {
-      "mod_id": "Codex_Campers_Glovebox_4221",
-      "target": "42.21/media/scripts/vehicles/Trailer61Airflyte.txt",
+      "mod_id": "SuQingMFSAutoReload25_4222",
+      "target": "42/media/lua/shared/TimedActions/AutoReloadMagazineAction.lua",
       "mode": "patch",
       "root": "workshop",
-      "path": "3670064951/mods/KI5campers/42.20/media/scripts/vehicles/Trailer61Airflyte.txt",
-      "sha256": "525f123a23126fa0ad6dc5b24c787e2281bdb565851b214778f041e77101a74d"
+      "path": "3633421539/mods/Escape from Kentucky4215/42/media/lua/shared/TimedActions/AutoReloadMagazineAction.lua",
+      "sha256": "ef0df7fb6d21f49ea12e5e3fb4d5299c59022561676ae3660d7818348bff117d"
     },
     {
-      "mod_id": "Codex_Campers_Glovebox_4221",
-      "target": "42.21/media/scripts/vehicles/Trailer61Astrodome.txt",
+      "mod_id": "SuQingMoreItemInfoText_4222",
+      "target": "42/media/lua/client/ItemInfo.lua",
       "mode": "patch",
       "root": "workshop",
-      "path": "3670064951/mods/KI5campers/42.20/media/scripts/vehicles/Trailer61Astrodome.txt",
-      "sha256": "85a1b7b297eea7aa07f658e300741ebfc92c9b7f0b916326807a2f88cd903bf0"
-    },
-    {
-      "mod_id": "Codex_Campers_Glovebox_4221",
-      "target": "42.21/media/scripts/vehicles/Trailer61Bambi16.txt",
-      "mode": "patch",
-      "root": "workshop",
-      "path": "3670064951/mods/KI5campers/42.20/media/scripts/vehicles/Trailer61Bambi16.txt",
-      "sha256": "5f2af4b4a709a648961516a1ffc124db5992202549fab282e7ab2eb5a6e941cf"
-    },
-    {
-      "mod_id": "Codex_Campers_Glovebox_4221",
-      "target": "42.21/media/scripts/vehicles/Trailer87Scamp13.txt",
-      "mode": "patch",
-      "root": "workshop",
-      "path": "3670064951/mods/KI5campers/42.20/media/scripts/vehicles/Trailer87Scamp13.txt",
-      "sha256": "59bb0809ff757532c4a0ba187abba6217400f0e99e36ab2af36df7470cf51c0a"
-    },
-    {
-      "mod_id": "Codex_Campers_Glovebox_4221",
-      "target": "42.21/media/scripts/vehicles/Trailer87Scamp16.txt",
-      "mode": "patch",
-      "root": "workshop",
-      "path": "3670064951/mods/KI5campers/42.20/media/scripts/vehicles/Trailer87Scamp16.txt",
-      "sha256": "733566b75b4e611fd28a5e5e6335cd8591398c5156da291306af3d1e1a9ec924"
-    },
-    {
-      "mod_id": "Codex_StimCompatibility_4221",
-      "target": "42/reference/AdrenalineEffect.txt",
-      "mode": "copy",
-      "root": "workshop",
-      "path": "3791221767/mods/AdrenalineShot/42/media/lua/shared/AdrenalineEffect.lua",
-      "sha256": "3ef72ee54aa581225fe1e5a7ea46fe512bce05ac051354c0b53707840ad05353"
-    },
-    {
-      "mod_id": "Codex_StimCompatibility_4221",
-      "target": "42/reference/AdrenalineInject.txt",
-      "mode": "copy",
-      "root": "workshop",
-      "path": "3791221767/mods/AdrenalineShot/42/media/lua/client/AdrenalineInject.lua",
-      "sha256": "d22b4c5ebbe465eea1386e87cd5d269d12a92c27416f6a000bb1aa7b2b7f5ffe"
-    },
-    {
-      "mod_id": "Codex_StimCompatibility_4221",
-      "target": "42/reference/AdrenalineMoodleUI.txt",
-      "mode": "copy",
-      "root": "workshop",
-      "path": "3791221767/mods/AdrenalineShot/42/media/lua/client/AdrenalineMoodleUI.lua",
-      "sha256": "cee66478f5bd5097891539f530a20c9bfb24782d1af607282d05d21ad691fa0b"
-    },
-    {
-      "mod_id": "Codex_StimCompatibility_4221",
-      "target": "42/reference/Stims_Containers.txt",
-      "mode": "copy",
-      "root": "workshop",
-      "path": "3815980431/mods/TarkovCombatStims/42/media/lua/shared/Stims/Stims_Containers.lua",
-      "sha256": "8977d4102817000bef04c9c34cb5bccb0ec94274d727a151daafb3332db213da"
-    },
-    {
-      "mod_id": "Codex_StimCompatibility_4221",
-      "target": "42/reference/Stims_QuickInject.txt",
-      "mode": "patch",
-      "root": "workshop",
-      "path": "3815980431/mods/TarkovCombatStims/42/media/lua/client/Stims/Stims_QuickInject.lua",
-      "sha256": "e3f4d9acc237d71dea19daaa0a1c1ba6971c4ef265ac79d5f161c0a1ccb15c7f"
+      "path": "3494474677/mods/MoreItemInformation/42.13.0/media/lua/client/ItemInfo.lua",
+      "sha256": "4f23f4fbc23adcd6499343da937c74a5e2546b90010fa9e34847f89cdb425555"
     },
     {
       "mod_id": "CodexCBRTIndependent_4221",
@@ -363,12 +307,52 @@
       "sha256": "c185602ca32b7ecbc14e8962b7b67847662fa3fcb8812d393ad0cb28e842b3a6"
     },
     {
-      "mod_id": "CodexPZOptimization_CN_4221",
-      "target": "42/media/lua/client/pzopt/zz_CodexPZOptCN_Menu.lua",
+      "mod_id": "Codex_Campers_Glovebox_4221",
+      "target": "42.21/media/scripts/vehicles/Trailer54FlyingCloud22.txt",
       "mode": "patch",
-      "root": "game",
-      "path": "media/lua/client/pzopt/pzopt_mainscreen_menu.lua",
-      "sha256": "e508723e6e1462b5eb0af2463f91c070bc452d130ec8825fbe666f534bca1225"
+      "root": "workshop",
+      "path": "3670064951/mods/KI5campers/42.20/media/scripts/vehicles/Trailer54FlyingCloud22.txt",
+      "sha256": "677713560947f7db0c892f29f43d94ec2e3855ef5a9fe0cd97939d845918c3ba"
+    },
+    {
+      "mod_id": "Codex_Campers_Glovebox_4221",
+      "target": "42.21/media/scripts/vehicles/Trailer61Airflyte.txt",
+      "mode": "patch",
+      "root": "workshop",
+      "path": "3670064951/mods/KI5campers/42.20/media/scripts/vehicles/Trailer61Airflyte.txt",
+      "sha256": "525f123a23126fa0ad6dc5b24c787e2281bdb565851b214778f041e77101a74d"
+    },
+    {
+      "mod_id": "Codex_Campers_Glovebox_4221",
+      "target": "42.21/media/scripts/vehicles/Trailer61Astrodome.txt",
+      "mode": "patch",
+      "root": "workshop",
+      "path": "3670064951/mods/KI5campers/42.20/media/scripts/vehicles/Trailer61Astrodome.txt",
+      "sha256": "85a1b7b297eea7aa07f658e300741ebfc92c9b7f0b916326807a2f88cd903bf0"
+    },
+    {
+      "mod_id": "Codex_Campers_Glovebox_4221",
+      "target": "42.21/media/scripts/vehicles/Trailer61Bambi16.txt",
+      "mode": "patch",
+      "root": "workshop",
+      "path": "3670064951/mods/KI5campers/42.20/media/scripts/vehicles/Trailer61Bambi16.txt",
+      "sha256": "5f2af4b4a709a648961516a1ffc124db5992202549fab282e7ab2eb5a6e941cf"
+    },
+    {
+      "mod_id": "Codex_Campers_Glovebox_4221",
+      "target": "42.21/media/scripts/vehicles/Trailer87Scamp13.txt",
+      "mode": "patch",
+      "root": "workshop",
+      "path": "3670064951/mods/KI5campers/42.20/media/scripts/vehicles/Trailer87Scamp13.txt",
+      "sha256": "59bb0809ff757532c4a0ba187abba6217400f0e99e36ab2af36df7470cf51c0a"
+    },
+    {
+      "mod_id": "Codex_Campers_Glovebox_4221",
+      "target": "42.21/media/scripts/vehicles/Trailer87Scamp16.txt",
+      "mode": "patch",
+      "root": "workshop",
+      "path": "3670064951/mods/KI5campers/42.20/media/scripts/vehicles/Trailer87Scamp16.txt",
+      "sha256": "733566b75b4e611fd28a5e5e6335cd8591398c5156da291306af3d1e1a9ec924"
     },
     {
       "mod_id": "Codex_PrimitiveTooltip_4221",
@@ -379,36 +363,92 @@
       "sha256": "39bab6064f82909d98fd5065fd6d52ea9f792eeef2504aee89fd1537f7d38b55"
     },
     {
-      "mod_id": "Codex_WeldingMaskTextureFix_4222",
-      "target": "42/media/clothing/clothingItems/Hat_WeldersMask.xml",
-      "mode": "patch",
+      "mod_id": "Codex_StimCompatibility_4221",
+      "target": "42/reference/AdrenalineEffect.txt",
+      "mode": "copy",
       "root": "workshop",
-      "path": "3717576490/mods/oldcat/42/media/clothing/clothingItems/Hat_WeldersMask.xml",
-      "sha256": "b2ddab03ea08aa2681ec7104bd5b39fcc02833b63f7f0a44700e886dce9ae215"
+      "path": "3791221767/mods/AdrenalineShot/42/media/lua/shared/AdrenalineEffect.lua",
+      "sha256": "3ef72ee54aa581225fe1e5a7ea46fe512bce05ac051354c0b53707840ad05353"
     },
     {
-      "mod_id": "SuQingMFSAutoReload25_4222",
-      "target": "42/media/lua/shared/TimedActions/AutoReloadMagazineAction.lua",
-      "mode": "patch",
+      "mod_id": "Codex_StimCompatibility_4221",
+      "target": "42/reference/AdrenalineInject.txt",
+      "mode": "copy",
       "root": "workshop",
-      "path": "3633421539/mods/Escape from Kentucky4215/42/media/lua/shared/TimedActions/AutoReloadMagazineAction.lua",
-      "sha256": "ef0df7fb6d21f49ea12e5e3fb4d5299c59022561676ae3660d7818348bff117d"
+      "path": "3791221767/mods/AdrenalineShot/42/media/lua/client/AdrenalineInject.lua",
+      "sha256": "d22b4c5ebbe465eea1386e87cd5d269d12a92c27416f6a000bb1aa7b2b7f5ffe"
     },
     {
-      "mod_id": "SuQingMoreItemInfoText_4222",
-      "target": "42/media/lua/client/ItemInfo.lua",
-      "mode": "patch",
+      "mod_id": "Codex_StimCompatibility_4221",
+      "target": "42/reference/AdrenalineMoodleUI.txt",
+      "mode": "copy",
       "root": "workshop",
-      "path": "3494474677/mods/MoreItemInformation/42.13.0/media/lua/client/ItemInfo.lua",
-      "sha256": "4f23f4fbc23adcd6499343da937c74a5e2546b90010fa9e34847f89cdb425555"
+      "path": "3791221767/mods/AdrenalineShot/42/media/lua/client/AdrenalineMoodleUI.lua",
+      "sha256": "cee66478f5bd5097891539f530a20c9bfb24782d1af607282d05d21ad691fa0b"
     },
     {
-      "mod_id": "SuQingNarcoticsMoodlesCompat_4222",
-      "target": "42/media/lua/client/MoodlesIn.lua",
+      "mod_id": "Codex_StimCompatibility_4221",
+      "target": "42/reference/Stims_Containers.txt",
+      "mode": "copy",
+      "root": "workshop",
+      "path": "3815980431/mods/TarkovCombatStims/42/media/lua/shared/Stims/Stims_Containers.lua",
+      "sha256": "8977d4102817000bef04c9c34cb5bccb0ec94274d727a151daafb3332db213da"
+    },
+    {
+      "mod_id": "Codex_StimCompatibility_4221",
+      "target": "42/reference/Stims_QuickInject.txt",
       "mode": "patch",
       "root": "workshop",
-      "path": "3395171770/mods/MoodlesInLua/42.20/media/lua/client/MoodlesIn.lua",
-      "sha256": "42992ec814e3bba0f519882f13f3bfeba5c46f9803be1a4ceb13749ae6f1d62f"
+      "path": "3815980431/mods/TarkovCombatStims/42/media/lua/client/Stims/Stims_QuickInject.lua",
+      "sha256": "e3f4d9acc237d71dea19daaa0a1c1ba6971c4ef265ac79d5f161c0a1ccb15c7f"
+    },
+    {
+      "mod_id": "SuQingVehicleRadioCompat_4222",
+      "target": "42/media/scripts/vehicles/93mustangGT.txt",
+      "mode": "patch",
+      "root": "workshop",
+      "path": "3001592312/mods/93mustangSSP/42.13/media/scripts/vehicles/93mustangGT.txt",
+      "sha256": "30a7f783fc7171bc709db64cd312c643d497e9184fb4ce4f173f050f5739b1fc"
+    },
+    {
+      "mod_id": "SuQingVehicleRadioCompat_4222",
+      "target": "42/media/scripts/vehicles/93mustangSSPksp2.txt",
+      "mode": "patch",
+      "root": "workshop",
+      "path": "3001592312/mods/93mustangSSP/42.13/media/scripts/vehicles/93mustangSSPksp2.txt",
+      "sha256": "cedf32f765b477b6622ebd61ca1b39c3f2ea6b2e64ddceb1dfc353775f3316eb"
+    },
+    {
+      "mod_id": "SuQingVehicleRadioCompat_4222",
+      "target": "42/media/scripts/vehicles/93mustangSSPpd2.txt",
+      "mode": "patch",
+      "root": "workshop",
+      "path": "3001592312/mods/93mustangSSP/42.13/media/scripts/vehicles/93mustangSSPpd2.txt",
+      "sha256": "cf6a867f47c930d1887812e4ac10edf0138c4a88c007dad7e4c5b3bfd280ff73"
+    },
+    {
+      "mod_id": "SuQingVehicleRadioCompat_4222",
+      "target": "42/media/scripts/vehicles/93mustangSVTcobraR.txt",
+      "mode": "patch",
+      "root": "workshop",
+      "path": "3001592312/mods/93mustangSSP/42.13/media/scripts/vehicles/93mustangSVTcobraR.txt",
+      "sha256": "368dfe802a9f7f35f84a5eeeb8d8d6d1988fa775cbc61e97ad312e70fcf2afa8"
+    },
+    {
+      "mod_id": "SuQingVehicleRadioCompat_4222",
+      "target": "42/media/scripts/vehicles/90pierceArrowQuint.txt",
+      "mode": "patch",
+      "root": "workshop",
+      "path": "2942793445/mods/90pierceArrow/42.13/media/scripts/vehicles/90pierceArrowQuint.txt",
+      "sha256": "b30cc4b7c832f50c91c59c178e1bbb5d175419c4153885499a29e2b9b8993eee"
+    },
+    {
+      "mod_id": "SuQingVehicleRadioCompat_4222",
+      "target": "42/media/scripts/vehicles/template_SQ_SSP93_gunrack.txt",
+      "mode": "patch",
+      "root": "workshop",
+      "path": "3171167894/mods/damnlib/42.20/media/scripts/commonItems/template_DAMN_gunrack.txt",
+      "sha256": "407a95b9a8f226ca054074c88c74ffe39d531ac9285eec160b1bc04cccc02728"
     }
   ]
 }

@@ -24,7 +24,7 @@ local function install()
     B.UI.Install()
     B.Log("v" .. B.VERSION .. " installed: 0.5 L = 3 game hours; final Strength/Fitness XP x10.")
     if ironStatus == "installed" then
-        B.Log("Project Iron 0.6.0 XP compatibility active; supplement multipliers stack once.")
+        B.Log("Project Iron XP compatibility active; supplement multipliers stack once.")
     end
 end
 

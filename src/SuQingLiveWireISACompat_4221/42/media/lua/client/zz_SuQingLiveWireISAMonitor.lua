@@ -16,6 +16,10 @@ local pins = {
     ["2.1.6"] = { hash = 713272323, length = 29028 },
     ["2.1.8"] = { hash = 713272323, length = 29028 },
     ["2.2.0"] = { hash = 713272323, length = 29028 },
+    ["2.2.1"] = { hash = 713272323, length = 29028 },
+    ["2.3.0"] = { hash = 713272323, length = 29028 },
+    ["2.3.1"] = { hash = 713272323, length = 29028, runtime = "2.3.0" },
+    ["2.3.2"] = { hash = 713272323, length = 29028 },
 }
 local states = { paired = true, unloaded = true, unpaired = true }
 local prefix = "IGUI_SQLWISA_Monitor_"
@@ -325,11 +329,11 @@ end
 local function hook()
     local lw = LiveWire
     local app = lw and lw.SoftwareApp
-    local pin = lw and pins[lw.VERSION]
-    if not app or app == installedApp or not pin then return end
+    if not app or app == installedApp then return end
     local info = getModInfoByID(modId) or getModInfoByID("\\" .. modId)
     local version = info and info.getModVersion and tostring(info:getModVersion())
-    if version ~= lw.VERSION or not getFilenameOfClosure or not info.getVersionDir then return end
+    local pin = pins[version]
+    if not pin or lw.VERSION ~= (pin.runtime or version) or not getFilenameOfClosure or not info.getVersionDir then return end
     local file = normalize(info:getVersionDir() .. "/" .. sourcePath)
     local methods = { app.drawOverview, app.drawSources, app.drawBatteries, app.details, app.act, app.button }
     for i = 1, 6 do

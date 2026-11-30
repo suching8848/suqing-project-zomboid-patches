@@ -152,6 +152,35 @@ for _, pin in ipairs(liveWire218Pins) do
     liveWire220Pins[#liveWire220Pins + 1] = changes and {pin[1], pin[2], changes[1], changes[2]} or pin
 end
 
+-- 2.2.1 changes the core version and upstream pump placement. The settlement sources are unchanged.
+local liveWire221Pins = {}
+for i, pin in ipairs(liveWire220Pins) do
+    liveWire221Pins[i] = pin[2] == sharedPath .. "LiveWire/LW_Core.lua"
+        and {liveWire, pin[2], 292247824, 1405} or pin
+end
+
+-- 2.3.0 changes the core version and adds loot options in Config.
+local liveWire230Changes = {
+    [sharedPath .. "LiveWire/LW_Core.lua"] = {481433742, 1405},
+    [sharedPath .. "LiveWire/LW_Config.lua"] = {38131049, 3365},
+}
+local liveWire230Pins = {}
+for i, pin in ipairs(liveWire221Pins) do
+    local changes = liveWire230Changes[pin[2]]
+    liveWire230Pins[i] = changes and {pin[1], pin[2], changes[1], changes[2]} or pin
+end
+
+-- 2.3.2 corrects the public-grid shutoff hour for worlds that start months after the outbreak.
+local liveWire232Changes = {
+    [sharedPath .. "LiveWire/LW_Core.lua"] = {869101482, 1405},
+    [serverPath .. "LiveWire/LW_Simulation.lua"] = {540401574, 38634},
+}
+local liveWire232Pins = {}
+for i, pin in ipairs(liveWire230Pins) do
+    local changes = liveWire232Changes[pin[2]]
+    liveWire232Pins[i] = changes and {pin[1], pin[2], changes[1], changes[2]} or pin
+end
+
 local liveWirePins = {
     ["1.7.2"] = liveWire172Pins,
     ["2.0.0"] = liveWire201Pins,
@@ -167,6 +196,11 @@ local liveWirePins = {
     ["2.1.6"] = liveWire216Pins,
     ["2.1.8"] = liveWire218Pins,
     ["2.2.0"] = liveWire220Pins,
+    ["2.2.1"] = liveWire221Pins,
+    ["2.3.0"] = liveWire230Pins,
+    -- The 2.3.1 package changes line endings in the verified main-mod sources.
+    ["2.3.1"] = liveWire230Pins,
+    ["2.3.2"] = liveWire232Pins,
 }
 
 -- ISA 1.2.16 updates client actions only. Both releases share these server and shared sources.
@@ -290,6 +324,41 @@ local portalPins = {
         {portals, serverPath .. "SuQingPortals/World.lua", 882525639, 35943},
         {portals, sharedPath .. "SuQingPortals/Core.lua", 672402179, 7400},
     },
+    ["0.1.6-rc.15"] = {
+        {portals, serverPath .. "SuQingPortals/Power.lua", 921580269, 11060},
+        {portals, serverPath .. "SuQingPortals/LiveWirePower.lua", 154035407, 9195},
+        {portals, serverPath .. "SuQingPortals/ISAPower.lua", 218973082, 10110},
+        {portals, serverPath .. "SuQingPortals/World.lua", 882525639, 35943},
+        {portals, sharedPath .. "SuQingPortals/Core.lua", 564573391, 7400},
+    },
+    ["0.1.6-rc.16"] = {
+        {portals, serverPath .. "SuQingPortals/Power.lua", 921580269, 11060},
+        {portals, serverPath .. "SuQingPortals/LiveWirePower.lua", 45575831, 9216},
+        {portals, serverPath .. "SuQingPortals/ISAPower.lua", 218973082, 10110},
+        {portals, serverPath .. "SuQingPortals/World.lua", 882525639, 35943},
+        {portals, sharedPath .. "SuQingPortals/Core.lua", 456744603, 7400},
+    },
+    ["0.1.6-rc.17"] = {
+        {portals, serverPath .. "SuQingPortals/Power.lua", 921580269, 11060},
+        {portals, serverPath .. "SuQingPortals/LiveWirePower.lua", 45575831, 9216},
+        {portals, serverPath .. "SuQingPortals/ISAPower.lua", 218973082, 10110},
+        {portals, serverPath .. "SuQingPortals/World.lua", 880707337, 39749},
+        {portals, sharedPath .. "SuQingPortals/Core.lua", 456744603, 7400},
+    },
+    ["0.1.6-rc.18"] = {
+        {portals, serverPath .. "SuQingPortals/Power.lua", 921580269, 11060},
+        {portals, serverPath .. "SuQingPortals/LiveWirePower.lua", 189322024, 9263},
+        {portals, serverPath .. "SuQingPortals/ISAPower.lua", 218973082, 10110},
+        {portals, serverPath .. "SuQingPortals/World.lua", 880707337, 39749},
+        {portals, sharedPath .. "SuQingPortals/Core.lua", 241087027, 7400},
+    },
+    ["0.1.6-rc.19"] = {
+        {portals, serverPath .. "SuQingPortals/Power.lua", 921580269, 11060},
+        {portals, serverPath .. "SuQingPortals/LiveWirePower.lua", 48558315, 9284},
+        {portals, serverPath .. "SuQingPortals/ISAPower.lua", 218973082, 10110},
+        {portals, serverPath .. "SuQingPortals/World.lua", 880707337, 39749},
+        {portals, sharedPath .. "SuQingPortals/Core.lua", 133258239, 7400},
+    },
 }
 
 local function modInfo(id)
@@ -377,7 +446,7 @@ function Gate.check()
     local pins = liveWirePins[wireVersion]
     local isaVersion = version(isa)
     if not pins or (isaVersion ~= "1.2.15" and isaVersion ~= "1.2.16") then
-        return false, "requires LiveWire 1.7.2, 2.0.0–2.0.3 or 2.1.0–2.1.6, 2.1.8 or 2.2.0 and ISA 1.2.15–1.2.16"
+        return false, "requires LiveWire 1.7.2, 2.0.0–2.0.3 or 2.1.0–2.1.6, 2.1.8 or 2.2.0–2.2.1 or 2.3.0–2.3.2 and ISA 1.2.15–1.2.16"
     end
     local ok, reason = verify(pins)
     if not ok then return false, reason end
@@ -437,18 +506,42 @@ local longCableRc8Pins = {
     {longCable, "media/lua/shared/SuQingLiveWireLongCable/Source.lua", 555553058, 2558},
     {longCable, "media/lua/shared/SuQingLiveWireLongCable/Core.lua", 398245470, 5147},
 }
+local longCableRc9Pins = {
+    {longCable, devicesPath, 578184432, 1385},
+    {longCable, "media/lua/shared/SuQingLiveWireLongCable/Source.lua", 138698020, 2578},
+    {longCable, "media/lua/shared/SuQingLiveWireLongCable/Core.lua", 995536936, 5184},
+}
+local longCableRc10Pins = {
+    {longCable, devicesPath, 578184432, 1385},
+    {longCable, "media/lua/shared/SuQingLiveWireLongCable/Source.lua", 937782918, 2598},
+    {longCable, "media/lua/shared/SuQingLiveWireLongCable/Core.lua", 951505028, 5209},
+}
+local longCableRc11Pins = {
+    {longCable, devicesPath, 578184432, 1385},
+    {longCable, "media/lua/shared/SuQingLiveWireLongCable/Source.lua", 799456208, 2618},
+    {longCable, "media/lua/shared/SuQingLiveWireLongCable/Core.lua", 39929094, 5234},
+}
 local longCableVersions = {
     ["2.1.2"] = { ["0.1.0-rc.2"] = longCableRc2Pins, ["0.1.0-rc.3"] = longCableRc3Pins,
-        ["0.1.0-rc.4"] = longCableRc4Pins, ["0.1.0-rc.5"] = longCableRc5Pins, ["0.1.0-rc.6"] = longCableRc6Pins, ["0.1.0-rc.7"] = longCableRc7Pins, ["0.1.0-rc.8"] = longCableRc8Pins },
+        ["0.1.0-rc.4"] = longCableRc4Pins, ["0.1.0-rc.5"] = longCableRc5Pins, ["0.1.0-rc.6"] = longCableRc6Pins, ["0.1.0-rc.7"] = longCableRc7Pins, ["0.1.0-rc.8"] = longCableRc8Pins, ["0.1.0-rc.9"] = longCableRc9Pins },
     ["2.1.3"] = { ["0.1.0-rc.3"] = longCableRc3Pins, ["0.1.0-rc.4"] = longCableRc4Pins,
-        ["0.1.0-rc.5"] = longCableRc5Pins, ["0.1.0-rc.6"] = longCableRc6Pins, ["0.1.0-rc.7"] = longCableRc7Pins, ["0.1.0-rc.8"] = longCableRc8Pins },
+        ["0.1.0-rc.5"] = longCableRc5Pins, ["0.1.0-rc.6"] = longCableRc6Pins, ["0.1.0-rc.7"] = longCableRc7Pins, ["0.1.0-rc.8"] = longCableRc8Pins, ["0.1.0-rc.9"] = longCableRc9Pins },
     ["2.1.4"] = { ["0.1.0-rc.4"] = longCableRc4Pins, ["0.1.0-rc.5"] = longCableRc5Pins,
-        ["0.1.0-rc.6"] = longCableRc6Pins, ["0.1.0-rc.7"] = longCableRc7Pins, ["0.1.0-rc.8"] = longCableRc8Pins },
-    ["2.1.5"] = { ["0.1.0-rc.5"] = longCableRc5Pins, ["0.1.0-rc.6"] = longCableRc6Pins, ["0.1.0-rc.7"] = longCableRc7Pins, ["0.1.0-rc.8"] = longCableRc8Pins },
-    ["2.1.6"] = { ["0.1.0-rc.6"] = longCableRc6Pins, ["0.1.0-rc.7"] = longCableRc7Pins, ["0.1.0-rc.8"] = longCableRc8Pins },
-    ["2.1.8"] = { ["0.1.0-rc.7"] = longCableRc7Pins, ["0.1.0-rc.8"] = longCableRc8Pins },
-    ["2.2.0"] = { ["0.1.0-rc.8"] = longCableRc8Pins },
+        ["0.1.0-rc.6"] = longCableRc6Pins, ["0.1.0-rc.7"] = longCableRc7Pins, ["0.1.0-rc.8"] = longCableRc8Pins, ["0.1.0-rc.9"] = longCableRc9Pins },
+    ["2.1.5"] = { ["0.1.0-rc.5"] = longCableRc5Pins, ["0.1.0-rc.6"] = longCableRc6Pins, ["0.1.0-rc.7"] = longCableRc7Pins, ["0.1.0-rc.8"] = longCableRc8Pins, ["0.1.0-rc.9"] = longCableRc9Pins },
+    ["2.1.6"] = { ["0.1.0-rc.6"] = longCableRc6Pins, ["0.1.0-rc.7"] = longCableRc7Pins, ["0.1.0-rc.8"] = longCableRc8Pins, ["0.1.0-rc.9"] = longCableRc9Pins },
+    ["2.1.8"] = { ["0.1.0-rc.7"] = longCableRc7Pins, ["0.1.0-rc.8"] = longCableRc8Pins, ["0.1.0-rc.9"] = longCableRc9Pins },
+    ["2.2.0"] = { ["0.1.0-rc.8"] = longCableRc8Pins, ["0.1.0-rc.9"] = longCableRc9Pins },
+    ["2.2.1"] = { ["0.1.0-rc.9"] = longCableRc9Pins },
+    ["2.3.0"] = { ["0.1.0-rc.10"] = longCableRc10Pins },
+    ["2.3.2"] = { ["0.1.0-rc.11"] = longCableRc11Pins },
 }
+
+-- rc.10 keeps the verified recovery code for the same earlier releases as rc.9.
+for _, versions in pairs(longCableVersions) do
+    if versions["0.1.0-rc.9"] then versions["0.1.0-rc.10"] = longCableRc10Pins end
+    if versions["0.1.0-rc.10"] then versions["0.1.0-rc.11"] = longCableRc11Pins end
+end
 
 function Gate.fromLiveWireDevices(fn)
     if Gate.fromMod(fn, liveWire, devicesPath) then return true end

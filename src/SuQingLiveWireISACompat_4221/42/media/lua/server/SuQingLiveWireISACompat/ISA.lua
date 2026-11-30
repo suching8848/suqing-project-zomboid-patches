@@ -3,10 +3,13 @@ local ISA = {}
 local namespace
 local installed = false
 local enrolled
-local batteries
+local energyKey
 local nominalVolts = 12
 local kWhPerAh = nominalVolts / 1000
 local epsilon = 1e-9
+-- Java stores each fraction as binary32. Adjacent fractions may be up to
+-- one binary32 unit wider than the nominal step in the range [0, 1].
+local fractionStepSlack = 2 ^ -24
 
 local function finite(value)
     return type(value) == "number" and value == value and math.abs(value) < math.huge
@@ -28,6 +31,30 @@ local function capacityKWh(item)
 end
 ISA.capacityKWh = capacityKWh
 
+function ISA.energy(item, capacity)
+    local fraction = item:getCurrentUsesFloat()
+    local nativeEnergy = fraction * capacity
+    local remainder = item:getModData()[energyKey]
+    if type(remainder) == "table" and remainder.fraction == fraction and remainder.capacity == capacity
+        and finite(remainder.kWh) and remainder.kWh >= 0
+        and remainder.kWh <= capacity * (item:getUseDelta() + fractionStepSlack) + epsilon then
+        return math.min(capacity, nativeEnergy + remainder.kWh)
+    end
+    return nativeEnergy
+end
+
+function ISA.setEnergy(item, energy, capacity)
+    energy = math.max(0, math.min(energy, capacity))
+    item:setCurrentUsesFloat(capacity > 0 and energy / capacity or 0)
+    local fraction = item:getCurrentUsesFloat()
+    if fraction * capacity > energy then
+        item:setCurrentUses(math.max(0, item:getCurrentUses() - 1))
+        fraction = item:getCurrentUsesFloat()
+    end
+    item:getModData()[energyKey] = { fraction = fraction, capacity = capacity,
+        kWh = math.max(0, energy - fraction * capacity) }
+end
+
 local function readBatteries(container)
     local result = {}
     local items = container:getItems()
@@ -35,7 +62,7 @@ local function readBatteries(container)
         local item = items:get(i)
         local capacity = capacityKWh(item)
         if capacity > 0 then
-            local charge = batteries.energy(item, capacity)
+            local charge = ISA.energy(item, capacity)
             if not finite(charge) or charge < 0 or charge > capacity + epsilon then return nil end
             result[#result + 1] = {
                 item = item,
@@ -164,7 +191,7 @@ function ISA.commit(snapshot)
             changes[#changes + 1] = {
                 row = row,
                 uses = row.item:getCurrentUses(),
-                remainder = row.item:getModData()[batteries.ENERGY_KEY],
+                remainder = row.item:getModData()[energyKey],
             }
         end
     end
@@ -174,8 +201,9 @@ function ISA.commit(snapshot)
         for i, change in ipairs(changes) do
             applied = i
             local row = change.row
-            batteries.setEnergy(row.item, row.chargeKWh, row.capacityKWh)
-            if math.abs(batteries.energy(row.item, row.capacityKWh) - row.chargeKWh) > epsilon then
+            ISA.setEnergy(row.item, row.chargeKWh, row.capacityKWh)
+            local actual = ISA.energy(row.item, row.capacityKWh)
+            if not finite(actual) or math.abs(actual - row.chargeKWh) > epsilon then
                 error("battery energy readback differs")
             end
         end
@@ -186,7 +214,7 @@ function ISA.commit(snapshot)
             local change = changes[i]
             local restored = pcall(function()
                 change.row.item:setCurrentUses(change.uses)
-                change.row.item:getModData()[batteries.ENERGY_KEY] = change.remainder
+                change.row.item:getModData()[energyKey] = change.remainder
                 if change.row.item:getCurrentUses() ~= change.uses then
                     error("battery uses rollback readback differs")
                 end
@@ -242,7 +270,7 @@ function ISA.install(isEnrolled, isManagedBackup, fromMod)
             return false, "isa_object_source_changed_" .. method
         end
     end
-    namespace, enrolled, batteries = upstream, isEnrolled, energy
+    namespace, enrolled, energyKey = upstream, isEnrolled, energy.ENERGY_KEY
 
     local function linked(bank)
         local iso = bank:getIsoObject()

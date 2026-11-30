@@ -1,0 +1,22 @@
+module Base
+{
+    craftRecipe SQ_ClothingWeightReduction
+    {
+        Icon = Item_Needle,
+        timedAction = SewingCloth,
+        time = 180,
+        Tags = TerziMasasiGelismis,
+        category = TM_GarmentUpgrades,
+        Tooltip = Tooltip_SQ_ClothingWeightReduction,
+        AllowBatchCraft = False,
+        OnTest = SuQingClothingWeight.CanLighten,
+        OnCreate = SuQingClothingWeight.OnCreate,
+        inputs
+        {
+            item 1 [Base.Jacket_Padded] mode:keep flags[IsNotWorn;AllowFavorite;AllowDestroyedItem;ItemCount],
+        }
+        outputs
+        {
+        }
+    }
+}
