@@ -1,0 +1,9 @@
+{
+  "IGUI_SQStim_Inject": "Inject Adrenaline",
+  "IGUI_SQStim_Busy": "An effect or a request is already pending.",
+  "IGUI_SQStim_Risk": "Another dose could be fatal.",
+  "IGUI_SQStim_Carry": "Move the pen to your inventory first.",
+  "IGUI_SQStim_Rejected": "Pen use declined. Check your inventory and active effects.",
+  "IGUI_SQStim_Timeout": "Confirmation timed out. Check your inventory.",
+  "IGUI_SQStim_Case": "This case accepts Combat Stims items and Adrenapen only."
+}

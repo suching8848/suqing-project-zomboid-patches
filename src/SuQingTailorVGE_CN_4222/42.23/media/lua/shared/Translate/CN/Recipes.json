@@ -1,0 +1,12 @@
+{
+    "TMC_VGE_SummerLining": "缝上夏衬（VGE）",
+    "TMC_VGE_WinterLining": "缝上冬衬（VGE）",
+    "TMC_VGE_WinterLiningSmall": "给配饰缝上冬衬（VGE）",
+    "TMC_VGE_RemoveSummerLining": "拆除夏衬（VGE）",
+    "TMC_VGE_RemoveWinterLining": "拆除冬衬（VGE）",
+    "TMC_VGE_Waterproof": "给衣物加防水层（VGE）",
+    "TMC_VGE_RemoveWaterproof": "拆除防水层（VGE）",
+    "TMC_VGE_ReinforceFabric": "加固布制衣物（VGE）",
+    "TMC_VGE_RefurbishCotton": "翻新棉质衣物（VGE）",
+    "TMC_VGE_RefurbishLeather": "翻新皮革衣物（VGE）"
+}

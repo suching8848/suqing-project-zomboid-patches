@@ -1,0 +1,9 @@
+{
+  "Sandbox_SQTailorCorpse": "裁缝台尸体穿戴测试",
+  "Sandbox_SQTailorCorpse_Mode": "死亡换装模式",
+  "Sandbox_SQTailorCorpse_Mode_tooltip": "自动对照会让命中穿戴变体的僵尸轮流使用原换装和跳过换装。在服务器日志查找 SQTailorCorpse。",
+  "Sandbox_SQTailorCorpse_Mode_option1": "自动对照（原换装／跳过）",
+  "Sandbox_SQTailorCorpse_Mode_option2": "原换装",
+  "Sandbox_SQTailorCorpse_Mode_option3": "跳过换装",
+  "Sandbox_SQTailorCorpse_Mode_option4": "试用穿戴槽修复"
+}

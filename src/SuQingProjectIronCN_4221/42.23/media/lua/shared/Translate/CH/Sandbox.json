@@ -1,0 +1,10 @@
+{
+    "Sandbox_SweatWorkz_ShakerLoot": "搖搖杯生成倍率",
+    "Sandbox_SweatWorkz_ShakerLoot_tooltip": "搖搖杯出現在健身房置物櫃、教練室、體育用品店和運動器材箱的頻率，家中廚房也有較小機率出現。1 為正常，2 為兩倍，0 為不生成。僅影響尚未搜過的容器。",
+    "Sandbox_SweatWorkz_ProteinLoot": "乳清蛋白粉生成倍率",
+    "Sandbox_SweatWorkz_ProteinLoot_tooltip": "兩種口味的乳清蛋白粉出現在健身房置物櫃、教練室、體育用品店和運動器材箱的頻率，家中廚房也有較小機率出現。1 為正常，2 為兩倍，0 為不生成。僅影響尚未搜過的容器。",
+    "Sandbox_SweatWorkz_PreWorkoutLoot": "訓練前補劑生成倍率",
+    "Sandbox_SweatWorkz_PreWorkoutLoot_tooltip": "兩種口味的訓練前補劑出現在健身房置物櫃、教練室、體育用品店和運動器材箱的頻率，家中廚房也有較小機率出現。1 為正常，2 為兩倍，0 為不生成。僅影響尚未搜過的容器。",
+    "Sandbox_SweatWorkz_HomemadeStrength": "自製補劑效力（百分比）",
+    "Sandbox_SweatWorkz_HomemadeStrength_tooltip": "與市售補劑相比，自製配方緩解痠痛、補充精力、恢復和增加經驗的效果。100 表示與市售相同，0 表示只有食物本身的效果。訓練前補劑的藥效消退反應相同。"
+}

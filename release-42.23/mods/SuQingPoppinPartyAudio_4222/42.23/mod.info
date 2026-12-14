@@ -1,0 +1,11 @@
+name=SuQing's Poppin'Party Track 75 Audio Fix
+namezh=蘇清的 Poppin’Party《新しい季節に》音频修复
+id=SuQingPoppinPartyAudio_4222
+author=SuQing
+modversion=0.1.1
+versionMin=42.23.0
+versionMax=42.23.0
+require=Poppin'Party music b42
+loadModAfter=Poppin'Party music b42
+description=Points the cassette and vinyl for Atarashii Kisetsu ni to the original track 75 audio. Existing items work with New Music.
+descriptionzh=让《新しい季節に》的磁带和黑胶播放曲包自带的第 75 首音频。适用于 New Music 和已有物品。

@@ -1,0 +1,8 @@
+name=True 3D Items - Tooltip Percent Fix (42.21)
+id=CodexTranslatorPercentFix_4221
+description=Fixes only True 3D Items zoom/zoomPlus tooltip double translation in the vanilla Mod Options menu. Preserves rendering and saved option values.
+require=\ProjectFullHD
+modversion=1.0.0
+author=Local compatibility patch
+versionMin=42.23.0
+versionMax=42.23.0

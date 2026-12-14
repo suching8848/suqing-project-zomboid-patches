@@ -1,0 +1,9 @@
+{
+  "IGUI_SQStim_Inject": "注射肾上腺素",
+  "IGUI_SQStim_Busy": "已有药效或正在等待确认。",
+  "IGUI_SQStim_Risk": "再次使用有致命风险。",
+  "IGUI_SQStim_Carry": "请先把肾上腺素笔放进随身物品。",
+  "IGUI_SQStim_Rejected": "服务器未批准使用，检查背包和药效。",
+  "IGUI_SQStim_Timeout": "服务器确认超时，先核对背包。",
+  "IGUI_SQStim_Case": "针剂盒仅收纳塔科夫针剂模组物品和独立笔。"
+}

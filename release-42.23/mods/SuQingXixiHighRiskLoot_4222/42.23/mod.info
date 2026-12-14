@@ -1,0 +1,9 @@
+name=蘇清的 Xixi 高危区掉落 / SuQing's Xixi High-Risk Loot
+id=SuQingXixiHighRiskLoot_4222
+author=SuQing
+modversion=1.1.1
+versionMin=42.23.0
+versionMax=42.23.0
+require=Xixi's Weapon Pack,XixiBalanceOptions,RaccoonCityB42
+loadModAfter=Xixi's Weapon Pack,XixiBalanceOptions,RaccoonCityB42,HavenFall
+description=联机服专用。浣熊市、路易斯维尔各 4 处，启用归来之地再加 2 处。全服每处仅一次，随机 2～4 件。模式 5，掉落倍率 0。 <LINE> MP only. Four sites each in Raccoon City and Louisville, plus two with HavenFall. Each grants 2–4 items once per world. Use mode 5 and loot multiplier 0.

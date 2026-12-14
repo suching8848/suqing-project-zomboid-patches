@@ -1,0 +1,11 @@
+name=SuQing's GFL2 MFS Attachment Compatibility
+namezh=蘇清的少前枪械 MFS 配件适配
+id=SuQingGFL2MFSParts_4222
+author=SuQing
+modversion=0.1.0
+require=ModernFirearmsSystem,GFL2Exilium
+loadModAfter=ModernFirearmsSystem,GFL2Exilium
+description=Lets selected MFS weapon parts apply their normal stats to GFL2 firearms while retaining the original gun appearance. Build B42.23.0 single-player.
+descriptionzh=给少前枪械装配适用的 MFS 配件，使用原配件数值并保留枪械外观。适用 Build B42.23.0 单人模式。
+versionMin=42.23.0
+versionMax=42.23.0

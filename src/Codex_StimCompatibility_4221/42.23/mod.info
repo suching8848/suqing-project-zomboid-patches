@@ -1,0 +1,9 @@
+name=蘇清的针剂减重与肾上腺素笔兼容 / SuQing's Stim Weight and Adrenapen Compatibility
+id=Codex_StimCompatibility_4221
+author=SuQing
+modversion=1.1.1
+versionMin=42.23.0
+versionMax=42.23.0
+require=TarkovCombatStims,AdrenalineShot
+loadModAfter=TarkovCombatStims,AdrenalineShot,Codex_SuQingWearableCompat_4221
+description=B42.23.0 联机适配。需启用 TarkovCombatStims 和 AdrenalineShot。针剂、空针管和独立笔单重 0.01。独立笔持续 240 游戏分钟。 <LINE> B42.23.0 co-op. Requires TarkovCombatStims and AdrenalineShot. Stims, empty injectors and pens weigh 0.01 each. The separate pen lasts 240 game minutes.

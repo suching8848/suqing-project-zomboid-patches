@@ -1,0 +1,15 @@
+name=SuQing's Drying Rack Save Guard
+namezh=蘇清的晾晒架存档保护
+id=SuQingDryingRackSaveGuard_4222
+author=SuQing
+modversion=0.1.0-rc.2
+require=\ZombieBuddy
+javaJarFile=media/java/client/SuQingDryingRackSaveGuard.jar
+javaPkgName=suqingdryingrack
+ZBVersionMin=2.3.4
+ZBVersionMax=2.3.4
+versionMin=42.23.0
+versionMax=42.23.0
+
+description=Single-player B42.23.0. Requires ZombieBuddy 2.3.4 and the compatible PZO build 25212dd7. Other profiles are not supported.
+descriptionzh=单人 B42.23.0，需 ZombieBuddy 2.3.4 与 PZO 25212dd7 配套。其他组合暂不支持。

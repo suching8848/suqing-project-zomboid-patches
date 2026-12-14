@@ -1,0 +1,7 @@
+name=蘇清的 PZ Optimization 设置汉化
+id=CodexPZOptimization_CN_4221
+author=SuQing
+description=简体中文设置和菜单。需要外部 PZ Optimization fad57862 或 f0bca707 与游戏 B42.23.0。| Simplified Chinese settings and menus. Requires external PZ Optimization fad57862 or f0bca707 on B42.23.0.
+modversion=1.3.0
+versionMin=42.23.0
+versionMax=42.23.0

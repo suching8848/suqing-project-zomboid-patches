@@ -1,0 +1,9 @@
+name=N&C 药物状态面板 [B42.23.0]
+id=Codex_NarcoticsStatus_4221
+author=Local compatibility
+modversion=1.1.1
+require=\N&CsNarcotics
+loadModAfter=N&CsNarcotics,CodexNarcotics_CN_4221
+description=右键 N&C 药物查看过量、成瘾、药效、戒断与混用状态。
+versionMin=42.23.0
+versionMax=42.23.0

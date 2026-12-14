@@ -1,0 +1,9 @@
+name=[B42.23.0 CN] XFACTION Dynamic Traits Chinese
+id=CodexXFACTION_CN_4221
+author=Local Chinese translation
+description=Simplified Chinese presentation for XFACTION Dynamic Traits 0.1.5. No progression, stat or trait identifier changes. Requires a restart.
+require=XFACTION_DynamicTraits
+loadModAfter=XFACTION_DynamicTraits,B42ModTrans_CN
+modversion=1.0.2
+versionMin=42.23.0
+versionMax=42.23.0

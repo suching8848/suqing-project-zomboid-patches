@@ -1,0 +1,10 @@
+name=SuQing's Isometric Throw Preview
+namezh=蘇清的等距投掷预览
+id=SuQingIsometricThrowPreview_4222
+author=蘇清
+modversion=0.1.1
+require=ModernFirearmsSystem
+description=Shows predicted landing tiles and blast, fire or smoke coverage when aiming hand-thrown items in isometric view. Build B42.23.0 single-player.
+descriptionzh=在等距视角瞄准手投物时，标出预计落点和爆炸、火焰或烟雾覆盖。适用 B42.23.0 单人。
+versionMin=42.23.0
+versionMax=42.23.0

@@ -1,0 +1,11 @@
+name=SuQing's Tailor's Bench Simplified Chinese Patch
+namezh=蘇清的裁缝工作台简中补丁
+id=SuQingTerziMasasiCN_4222
+author=SuQing
+modversion=1.0.1
+versionMin=42.23.0
+versionMax=42.23.0
+require=TerziMasasi
+loadModAfter=TerziMasasi,B42Trans_CN,B42ModTrans_CN,GardeniaTranslate_CN
+description=Simplified Chinese names, recipes and tooltips for Fingolfin's Tailor's Bench.
+descriptionzh=为 Fingolfin 的裁缝工作台补充简中物品名、配方、界面和提示。

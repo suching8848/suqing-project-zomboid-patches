@@ -1,0 +1,14 @@
+name=SuQing's Melee Upgrade
+namezh=蘇清的近战强化
+id=SuQingMeleeUpgrade_4222
+author=SuQing
+modversion=0.3.0
+require=\ZombieBuddy
+ZBVersionMin=2.3.4
+ZBVersionMax=2.3.4
+javaJarFile=media/java/client/SuQingMeleeUpgrade.jar
+javaPkgName=suqingmeleeupgrade
+description=Upgrade melee damage, durability and critical chance. Levels 1, 2 and 3 add 15, 30 and 50 percentage points of critical chance in total. The third upgrade halves weapon weight. Requires a hammer and ZombieBuddy 2.3.4. Build B42.23.0 single-player.
+descriptionzh=强化近战武器的伤害、耐久和暴击率。三级强化分别累计增加 15、30、50 个暴击百分点，第三级使重量减半。需要锤子和 ZombieBuddy 2.3.4。适用 B42.23.0 单人模式。
+versionMin=42.23.0
+versionMax=42.23.0

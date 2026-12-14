@@ -1,0 +1,9 @@
+{
+  "Sandbox_SQTailorCorpse": "Tailor's Bench corpse clothing test",
+  "Sandbox_SQTailorCorpse_Mode": "Death conversion mode",
+  "Sandbox_SQTailorCorpse_Mode_tooltip": "Alternates the original conversion and bypass for zombies wearing mapped variants. Look for SQTailorCorpse in the server log.",
+  "Sandbox_SQTailorCorpse_Mode_option1": "Alternate original / bypass",
+  "Sandbox_SQTailorCorpse_Mode_option2": "Original conversion",
+  "Sandbox_SQTailorCorpse_Mode_option3": "Bypass conversion",
+  "Sandbox_SQTailorCorpse_Mode_option4": "Try worn-slot repair"
+}

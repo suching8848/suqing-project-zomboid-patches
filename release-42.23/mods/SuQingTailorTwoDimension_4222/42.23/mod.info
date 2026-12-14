@@ -1,0 +1,11 @@
+name=SuQing's Tailoring for 2 Dimension Wardrobe
+namezh=蘇清的二维衣橱裁缝兼容
+id=SuQingTailorTwoDimension_4222
+author=蘇清
+modversion=0.3.1
+versionMin=42.23.0
+versionMax=42.23.0
+require=TerziMasasi,4123567854998
+loadModAfter=TerziMasasi,4123567854998,SuQingClothingSlotCompat_4222
+description=Tailor 189 selected Wardrobe garments on Tailor's Bench. Includes lining, waterproofing, refurbishment and resoling. Supports co-op.
+descriptionzh=在裁缝工作台为二维衣橱的 189 件衣物加衬、防水、翻新或换底，支持联机。各款可用工序不同。

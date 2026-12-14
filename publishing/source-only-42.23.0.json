@@ -1,0 +1,75 @@
+{
+  "CodexCBRTIndependent_4221": {
+    "available_sources": [
+      "mod.info",
+      "media/registries.lua",
+      "media/lua/shared/Translate/CN/ItemName.json",
+      "media/lua/shared/Translate/CN/Recipes.json",
+      "media/lua/shared/Translate/EN/ItemName.json",
+      "media/lua/shared/Translate/EN/Recipes.json",
+      "media/lua/server/Items/CodexCBRT_Distributions.lua"
+    ],
+    "workshop": false,
+    "version": "1.0.1-local"
+  },
+  "CodexPZOptimization_CN_4221": {
+    "available_sources": [
+      "mod.info",
+      "media/lua/client/pzopt/CodexPZOptCN.lua"
+    ],
+    "workshop": false,
+    "version": "1.3.0"
+  },
+  "Codex_PrimitiveTooltip_4221": {
+    "available_sources": [
+      "mod.info"
+    ],
+    "workshop": false,
+    "version": "1.0.1"
+  },
+  "Codex_WeldingMaskTextureFix_4222": {
+    "available_sources": [
+      "mod.info"
+    ],
+    "workshop": false,
+    "version": "1.0.0"
+  },
+  "SuQingBocchiTrueMusic": {
+    "available_sources": [
+      "mod.info",
+      "media/lua/shared/SQMusicBocchi/Register.lua",
+      "media/lua/server/SQMusicBocchi/SingleLoot.lua"
+    ],
+    "workshop": false,
+    "version": "1.0.0-rc.1"
+  },
+  "SuQingMFSAutoReload25_4222": {
+    "available_sources": [
+      "mod.info"
+    ],
+    "workshop": false,
+    "version": "1.0.0"
+  },
+  "SuQingMoreItemInfoText_4222": {
+    "available_sources": [
+      "mod.info"
+    ],
+    "workshop": false,
+    "version": "1.0.0"
+  },
+  "SuQingNarcoticsMoodlesCompat_4222": {
+    "available_sources": [
+      "mod.info",
+      "media/lua/client/SuQing_TheyKnewMoodleLayout.lua"
+    ],
+    "workshop": false,
+    "version": "1.0.1"
+  },
+  "SuQingVehicleRadioCompat_4222": {
+    "available_sources": [
+      "mod.info"
+    ],
+    "workshop": false,
+    "version": "0.1.1"
+  }
+}

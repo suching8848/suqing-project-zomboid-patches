@@ -1,0 +1,9 @@
+name=蘇清的同名物品混组菜单修复 / SuQing's Mixed Stack Menu Fix
+id=SuQingLuckyStrikeMenuFix_4221
+author=SuQing
+modversion=0.2.1
+versionMin=42.23.0
+versionMax=42.23.0
+require=CleanUI
+loadModAfter=CleanUI,MREfood4213,GardeniaTranslate_CN,SuQingUIInteractionFixes,Codex_InventoryTransferPerformance_4221
+description=修复 CleanUI 把同名食物和非食物合组后右键报错的问题。保留好彩香烟单根和盒装的中文区分。需要 CleanUI，军粮模组可选。 <LINE> Fixes CleanUI context menus for same-name stacks containing food and other items. Keeps distinct Chinese names for Lucky Strike singles and packs. Requires CleanUI. More MRE is optional.

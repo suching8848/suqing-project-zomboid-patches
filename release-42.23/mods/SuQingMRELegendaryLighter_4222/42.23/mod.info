@@ -1,0 +1,9 @@
+name=蘇清的军粮香烟与传奇打火机兼容 / SuQing's MRE Legendary Lighter Compatibility
+id=SuQingMRELegendaryLighter_4222
+author=SuQing
+modversion=0.1.1
+versionMin=42.23.0
+versionMax=42.23.0
+require=MREfood4213,LULB42
+loadModAfter=MREfood4213,LULB42
+description=军粮模组的单支和盒装香烟可使用有燃料的传奇打火机。需要 More MRE and World Cuisine 与 Legendary Utility Loot。 <LINE> Allows More MRE cigarettes and packs to use a fueled Legendary Lighter. Requires More MRE and World Cuisine and Legendary Utility Loot.

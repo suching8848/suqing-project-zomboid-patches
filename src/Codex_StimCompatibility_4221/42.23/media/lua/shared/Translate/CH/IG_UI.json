@@ -1,0 +1,9 @@
+{
+  "IGUI_SQStim_Inject": "注射腎上腺素",
+  "IGUI_SQStim_Busy": "已有藥效或正在等待確認。",
+  "IGUI_SQStim_Risk": "再次使用有致命風險。",
+  "IGUI_SQStim_Carry": "請先將腎上腺素筆放進隨身物品。",
+  "IGUI_SQStim_Rejected": "伺服器未批准使用，檢查背包和藥效。",
+  "IGUI_SQStim_Timeout": "伺服器確認逾時，請先核對背包。",
+  "IGUI_SQStim_Case": "針劑盒僅收納塔科夫針劑模組物品和獨立筆。"
+}

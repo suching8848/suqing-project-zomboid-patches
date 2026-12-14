@@ -1,0 +1,10 @@
+name=SuQing's Modern Firearms Ammo Box Counts
+namezh=蘇清的现代枪械弹药盒统一补丁
+id=SuQingMFS762Box50_4222
+author=蘇清
+modversion=1.2.1
+versionMin=42.23.0
+versionMax=42.23.0
+require=ModernFirearmsSystem,[B42][MP]MoreMenuOptions
+description=Uses the active MFS crafting quantities for 5.56, 7.62, .44 and .30-30 ammo boxes. Build 42.23.0 single-player and multiplayer.
+descriptionzh=按现装 MFS 制作配方统一 5.56、7.62、.44 和 .30-30 弹药盒数量。适用 B42.23.0 单人和联机。

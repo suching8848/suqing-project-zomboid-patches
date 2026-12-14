@@ -1,0 +1,9 @@
+name=蘇清的车辆军用电台兼容
+id=SuQingVehicleRadioCompat_4222
+author=SuQing
+modversion=0.1.1
+require=93mustangSSP,90pierceArrow
+loadModAfter=93mustangSSP,90pierceArrow
+description=修复四款 1993 福特野马和 Pierce Arrow Quint 的军用电台，并补齐两款野马的枪架模板。
+versionMin=42.23.0
+versionMax=42.23.0

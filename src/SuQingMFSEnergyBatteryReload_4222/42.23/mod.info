@@ -1,0 +1,11 @@
+name=SuQing's Energy Magazine Quick Fill
+namezh=蘇清的能量弹匣电池快装
+id=SuQingMFSEnergyBatteryReload_4222
+author=SuQing
+modversion=0.1.0
+require=ModernFirearmsSystem,Nekomata Ridge
+loadModAfter=ModernFirearmsSystem,Nekomata Ridge,SuQingMFSAutoReload25_4222
+description=Use a battery in the MFS auto-loader to fill a DianLanZhuZui energy magazine to 100 in one action. Supports the firearm radial menu. B42.23.0 single-player.
+descriptionzh=消耗自动装弹机构里一节有电的电池，一次将靛蓝逐罪能量弹匣补到 100 发。支持枪械轮盘。适用 B42.23.0 单人模式。
+versionMin=42.23.0
+versionMax=42.23.0

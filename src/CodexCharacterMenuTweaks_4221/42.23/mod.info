@@ -1,0 +1,9 @@
+name=[B42.23.0] Character Menu Tweaks
+id=CodexCharacterMenuTweaks_4221
+author=Local UI compatibility
+modversion=1.0.1
+require=XFACTION_DynamicTraits,CodexXFACTION_CN_4221
+loadModAfter=XFACTION_DynamicTraits,CodexXFACTION_CN_4221,Fashionoid42,RaccoonCityB42,BuildingCraftRaccoonCity
+description=Moves the existing XFACTION progress entry into character information. Presentation-only, no progression or item changes.
+versionMin=42.23.0
+versionMax=42.23.0

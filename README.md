@@ -2,6 +2,18 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## B42.23.0 · 2026-12-15
+
+[3832223928 · 2026.12.15-77](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928) · [SHA-256](publishing/42.23.0-3832223928.json)
+
+新增 42.23.0 分支，保留旧版分支与 Mod ID。保留此前的联机修复。Viewpoint 扩展仍限旧版。Java 组件需匹配的加载器并重新批准，晾晒保护另需 PZO 25212dd7。依赖未适配的组件请等待上游更新。已离线检查版本选择、Lua 编译和配置，实机待验收。
+
+[分支文件清单](publishing/branches-42.23.0.json)列出工坊文件及校验值。完整安装包请使用上面的原工坊条目。部分资源和编译产物仅随工坊包分发。
+
+[仅在源码库维护的兼容分支](publishing/source-only-42.23.0.json)沿用现有公开文件范围，未加入工坊包。
+
+---
+
 ## 2026.11.30-66 · B42.22.2 单人
 
 已发布 2026.11.30-66。从 Steam 下载的 408 个文件均与发布包一致。[创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928) · [核验记录](publishing/verification-20261130.json)

@@ -1,0 +1,12 @@
+{
+    "ContextMenu_More_PackItem": "打包",
+    "ContextMenu_More_packing": "装箱",
+    "ContextMenu_More_Unpack": "拆包",
+    "ContextMenu_More_Unpacking": "拆箱",
+    "ContextMenu_More_UnCigarette": "拆条",
+    "ContextMenu_More_Bundle": "打捆",
+    "ContextMenu_More_TakeApart": "拆捆",
+    "ContextMenu_More_One": "（一次）",
+    "ContextMenu_More_All": "（全部）",
+    "ContextMenu_More_Customize": "（自选数量）"
+}

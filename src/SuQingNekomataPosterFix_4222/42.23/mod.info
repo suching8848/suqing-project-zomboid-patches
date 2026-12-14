@@ -1,0 +1,9 @@
+name=蘇清的猫又岭挂画搬运修复 / Nekomata Ridge Poster Pickup Fix
+id=SuQingNekomataPosterFix_4222
+author=SuQing
+modversion=0.1.0
+require=Nekomata Ridge
+tiledef=suqing_nekomata_posters.patch 8167
+description=修复猫又岭指定挂画的拼接、墙面朝向与转角柱搬运。适用 B42.23.0 单人。 <LINE> Repairs poster grids, wall orientations and the exhibition poster's pillar attachment in Nekomata Ridge. Single-player Build B42.23.0.
+versionMin=42.23.0
+versionMax=42.23.0

@@ -1,0 +1,11 @@
+name=SuQing's Tailor's Bench Corpse Clothing Test
+namezh=蘇清的裁缝工作台尸体穿戴联机对照
+id=SuQingTailorCorpseCoop_4222
+author=SuQing
+modversion=0.1.2
+versionMin=42.23.0
+versionMax=42.23.0
+require=TerziMasasi
+loadModAfter=TerziMasasi
+description=Compares Tailor's Bench death conversions on a multiplayer test server. Includes an optional repair for worn item references.
+descriptionzh=在隔离联机服对照裁缝台的死亡换装，可选择试用穿戴槽修复。

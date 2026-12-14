@@ -1,0 +1,12 @@
+{
+    "ContextMenu_More_PackItem": "Pack",
+    "ContextMenu_More_packing": "Pack into a carton",
+    "ContextMenu_More_Unpack": "Unpack",
+    "ContextMenu_More_Unpacking": "Open carton",
+    "ContextMenu_More_UnCigarette": "Open cigarette carton",
+    "ContextMenu_More_Bundle": "Bundle",
+    "ContextMenu_More_TakeApart": "Unbundle",
+    "ContextMenu_More_One": " (Once)",
+    "ContextMenu_More_All": " (All)",
+    "ContextMenu_More_Customize": " (Custom quantity)"
+}
