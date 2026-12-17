@@ -1,4 +1,4 @@
--- Local compatibility layer for yxjs_PinYinSearch 1.3, CleanUI 2.10.x and PZ 42.21.
+-- Local compatibility layer for yxjs_PinYinSearch 1.3, CleanUI 2.10.x and PZ 42.23.
 -- Handles recipe sources, inventory name+category filtering and inventory pinyin highlights.
 -- Load after CleanUI, Neat Crafting, Neat Building and yxjs_PinYinSearch.
 -- Capture originals before the workshop mod patches them at OnGameStart.
@@ -179,6 +179,16 @@ local function installInventoryHighlight()
         end
     end
 end
+-- Both vanilla and Neat send "!Module.Type" when jumping to an item.
+-- Match the full ID literally, without converting display names to pinyin.
+local function recipeItemMatches(item, query)
+    if not item then return false end
+    if query:sub(1, 1) == "!" then
+        return #query > 1 and lower(item:getFullName()) == query:sub(2):lower()
+    end
+    return matches(item:getDisplayName(), query) or contains(item:getFullName(), query)
+end
+
 local function recipeMatches(recipe, query, mode)
     if query == "" then return true end
     if mode == "name" or mode == "RecipeName" or mode == nil then
@@ -191,7 +201,7 @@ local function recipeMatches(recipe, query, mode)
             if possible then
                 for j = 0, possible:size() - 1 do
                     local item = possible:get(j)
-                    if item and (matches(item:getDisplayName(), query) or contains(item:getFullName(), query:gsub("^!", ""))) then return true end
+                    if recipeItemMatches(item, query) then return true end
                 end
             end
         end
@@ -204,7 +214,7 @@ local function recipeMatches(recipe, query, mode)
             if possible then
                 for j = 0, possible:size() - 1 do
                     local item = possible:get(j)
-                    if item and (matches(item:getDisplayName(), query) or contains(item:getFullName(), query)) then return true end
+                    if recipeItemMatches(item, query) then return true end
                 end
             end
         end
@@ -284,7 +294,7 @@ local function install()
     installInventoryHighlight()
     ISHandCraftPanel.onUpdateRecipeList = vanillaCraftUpdate
     for _, entry in ipairs(originalFilters) do installRecipeFilter(entry) end
-    print("[PinyinSafeCompat] v1.1.1 loaded; original recipe sources, category filters and pinyin inventory highlights retained")
+    print("[PinyinSafeCompat] v1.1.2 loaded; exact item navigation, original recipe sources, category filters and pinyin inventory highlights retained")
 end
 Events.OnGameStart.Add(install)
 PinyinSafeCompat = {matches = matches, recipeMatches = recipeMatches, inventoryCategoryMatches = inventoryCategoryMatches, applyInventoryPinyinMatches = applyInventoryPinyinMatches, install = install}

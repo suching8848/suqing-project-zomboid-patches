@@ -2,6 +2,12 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## B42.23.0 · 2026-12-17
+
+Workshop 2026.12.17-83 · [Verified manifest](publishing/42.23.0-3832223928.json)
+
+[SuQing’s Pinyin Search UI Compatibility Patch](docs/patches/PinyinSearch_SafeSources_4221_LocalFix.md) 1.1.2 fixes empty crafting results when clicking an ingredient generates a query such as `!Base.WoodenBarCastMold`. Ingredient and output searches match the full ID exactly after `!`. Plain text, pinyin, partial IDs, workbench limits, categories and inventory highlights still work. For the Simplified and Traditional Chinese UI on B42.23.0. Requires `yxjs_PinYinSearch`. Supports vanilla crafting and Neat Crafting 1.7.10. Keep the existing mod ID and order, then restart the game. Offline tests passed. In-game verification is pending.
+
 ## B42.23.0 · 2026-12-15
 
 [3832223928 · 2026.12.15-77](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928) · [SHA-256](publishing/42.23.0-3832223928.json)

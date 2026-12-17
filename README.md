@@ -2,6 +2,12 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## B42.23.0 · 2026-12-17
+
+工坊 2026.12.17-83 · [公开包核验](publishing/42.23.0-3832223928.json)
+
+[蘇清的拼音搜索与界面兼容补丁](docs/patches/PinyinSearch_SafeSources_4221_LocalFix.md) 1.1.2 修复点击材料后搜索框出现 `!Base.WoodenBarCastMold` 等完整物品 ID 却没有结果的问题。材料和产物搜索都按完整 ID 精确匹配。保留普通名称、拼音、物品 ID 片段搜索、工作台配方范围、分类及背包高亮。 适用于 B42.23.0 简繁中文界面，需拼音搜索 `yxjs_PinYinSearch`。兼容原版制作和 Neat Crafting 1.7.10。保留原 Mod ID 与加载顺序，更新后完全重启游戏。离线验证通过，游戏内待验。
+
 ## B42.23.0 · 2026-12-15
 
 [3832223928 · 2026.12.15-77](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928) · [SHA-256](publishing/42.23.0-3832223928.json)

@@ -427,12 +427,12 @@
     "folder": "src/Pinyin_UI_4221_LocalCompat/42.23",
     "files": {
       "mod.info": {
-        "sha256": "7e67ba63d93a2d8876a68d34b9519ac911f32f7d2f4b3f8da1ca47326ed8efd0",
-        "bytes": 391
+        "sha256": "d08ae0b438155af297d4c98a0b865336bd455fa71ea9270deee5659a4f14a2a9",
+        "bytes": 593
       },
       "media/lua/client/PinyinSafeCompat.lua": {
-        "sha256": "28a13adab575a25ecdd9b40e98d957b9f8bc570ae7935171d0962263ff189aa6",
-        "bytes": 13753
+        "sha256": "14aa4194ed31e5e5066247610f9a6dfdb35633435c8cc926e03cbe7d0528446d",
+        "bytes": 14093
       }
     }
   },
