@@ -9,11 +9,12 @@ CodexInventoryTransferPerformance = CodexInventoryTransferPerformance or {}
 local M = CodexInventoryTransferPerformance
 if M.loaded then return end
 M.loaded = true
-M.version = "1.2.8"
+M.version = "1.3.0"
 M.enabled = true
 M.refreshIntervalMs = 180
 M.stats = { pageRefreshes = 0, pageDeferred = 0, paneRefreshes = 0,
-    paneDeferred = 0, forcedFlushes = 0, priorityBarriers = 0, failOpen = 0 }
+    paneDeferred = 0, forcedFlushes = 0, priorityBarriers = 0, failOpen = 0,
+    verifiedMoves = 0, batchPages = 0, nativeCounts = 0, batchReports = 0 }
 
 local panes = setmetatable({}, { __mode = "k" })
 local pages = setmetatable({}, { __mode = "k" })
@@ -111,12 +112,12 @@ local function rememberPane(pane, time)
     s.containerColumns = pane.parent and pane.parent._cleanUIContainerColumns
     s.last = time or 0
     s.generation = (s.generation or 0) + 1
-    s.pending = false
+    s.pending, s.missed = false, nil
     panes[pane] = s
     return s
 end
 
-local function canDefer(pane, time)
+local function canDefer(pane, time, pageOnly)
     if not pane or not pane.inventory or type(pane.itemslist) ~= "table" then return false end
     if pane.mode ~= "details" or pane.doController or pane.dragging ~= nil or pane.dragStarted
         or pane.draggingMarquis or pane.resizingColumn or pane.resizingRarityColumn
@@ -124,7 +125,7 @@ local function canDefer(pane, time)
         or pane._cleanUIDividerPendingResize or pane._cleanUIResizeState then return false end
     if (type(isCtrlKeyDown) == "function" and isCtrlKeyDown())
         or (type(isShiftKeyDown) == "function" and isShiftKeyDown()) then return false end
-    if pane.isMouseOver and pane:isMouseOver() then return false end
+    if not pageOnly and pane.isMouseOver and pane:isMouseOver() then return false end
     if ISMouseDrag and type(ISMouseDrag.dragging) == "table" and #ISMouseDrag.dragging > 0 then return false end
     local page = pane.parent
     if not page or page.isCollapsed or (page.isVisible and not page:isVisible()) then return false end
@@ -342,6 +343,123 @@ end
 local preserveReadOverlay
 local knownClosure
 
+
+-- Keep the traditional 180 ms pane behavior. Only the expensive container
+-- strip (and the events it emits) can have a longer deadline. Decisions are
+-- per player, per action and shared between the two pages of ONE dirtyUI pass.
+local bridge, passNumber = nil, 0
+local function resetCheck(s, number)
+    if s and s.observedAction then
+        s.observedAction, s.from, s.to, s.checkedPass, s.exact = nil, nil, nil, nil, false
+        if bridge then pcall(bridge.reset, number) end
+    end
+end
+
+local function endSession()
+    if bridge then pcall(bridge.leave) end
+    bridge = nil
+    M.javaActive = false
+    for number, state in pairs(players) do resetCheck(state, number) end
+end
+
+local function startBridge()
+    endSession()
+    if not M.installed or not M.enabled or M.cleanUIVersion ~= "2.10.10"
+        or not SuQingTransferBridge or isClient() or isServer() then return end
+    local ok, ready = pcall(SuQingTransferBridge.enter)
+    if ok and ready == true then
+        bridge = SuQingTransferBridge
+        M.javaActive = true
+    else
+        print("[Codex InventoryTransferPerformance] Java checks unavailable, retaining Lua behavior")
+    end
+end
+
+local function primed(s, number)
+    local action = s and s.action
+    if not bridge or not action or not action.srcContainer or not action.destContainer then
+        resetCheck(s, number)
+        return false
+    end
+    if s.observedAction == action and s.from == action.srcContainer and s.to == action.destContainer then
+        return true
+    end
+    resetCheck(s, number)
+    s.observedAction, s.from, s.to = action, action.srcContainer, action.destContainer
+    -- No deferral for a pair of containers we have never seen.
+    local ok = pcall(bridge.observe, number, s.from, s.to)
+    if not ok then endSession() end
+    s.checkedPass, s.exact = passNumber, false
+    return false
+end
+
+local function verifiedBatch(pane, time)
+    if not bridge or automaticDepth ~= 1 or not pane or not bulkContext(pane.player, time) then return false end
+    local s = players[pane.player]
+    if not primed(s, pane.player) then return false end
+    if s.checkedPass ~= passNumber then
+        local ok, moved = pcall(bridge.observe, pane.player, s.from, s.to)
+        if not ok then endSession() return false end
+        s.checkedPass, s.exact = passNumber, moved == true
+        if s.exact then M.stats.verifiedMoves = M.stats.verifiedMoves + 1 end
+    end
+    return s.exact
+end
+
+local function pageDue(page, ps, time)
+    if not time or time < ps.last then return true end
+    if ps.batch then
+        local pane = page.inventoryPane
+        if not bridge or not pane or page.forceSelectedContainer or ps.inventory ~= pane.inventory
+            or not samePaneView(panes[pane], pane) or not canDefer(pane, time, true) then return true end
+        local owner = players[pane.player]
+        if not owner or owner.action ~= ps.batch or owner.from ~= ps.from or owner.to ~= ps.to then return true end
+        return time - ps.last >= 640
+    end
+    return time - ps.last >= interval() or not canDefer(page.inventoryPane, time)
+end
+
+local function syncCounters(page, pane)
+    if ISHandCraftPanel then ISHandCraftPanel.drawDirty = true end
+    if ISBuildPanel then ISBuildPanel.drawDirty = true end
+    -- Do not clear drawDirty here. Changed rows are still processed by
+    -- CleanUI, immediately for hover, or by the ordinary pane timer.
+    local s = players[pane.player]
+    if pane.inventory == s.from or pane.inventory == s.to then
+        if page.updateItemCount then page:updateItemCount() end
+        if page.refreshWeight then page:refreshWeight() end
+    end
+end
+
+local function installCount()
+    local native = ISInventoryPage.updateItemCount
+    if type(native) ~= "function" or not luautils or not luautils.findRootInventory
+        or not luautils.countItemsRecursive or type(getFilenameOfClosure) ~= "function" then return end
+    local findRoot, count = luautils.findRootInventory, luautils.countItemsRecursive
+    local function vanilla(fn)
+        local ok, name = pcall(getFilenameOfClosure, fn)
+        if not ok or type(name) ~= "string" then return false end
+        name = name:gsub("^@", ""):gsub("\\", "/"):lower()
+        return name == "media/lua/shared/luautils.lua" or
+            (not name:find("/mods/", 1, true) and name:sub(-30) == "/media/lua/shared/luautils.lua")
+    end
+    if not vanilla(count) or not vanilla(findRoot) then return end
+    ISInventoryPage.updateItemCount = function(self, ...)
+        local pane = self.inventoryPane
+        local s = pane and players[pane.player]
+        if bridge and s and s.observedAction and M.enabled and pane.inventory
+            and luautils.countItemsRecursive == count and luautils.findRootInventory == findRoot then
+            local ok, total = pcall(function() return bridge.count(findRoot(pane.inventory)) end)
+            if ok and type(total) == "number" and total >= 0 then
+                self.totalItems = total
+                M.stats.nativeCounts = M.stats.nativeCounts + 1
+                return
+            end
+        end
+        return native(self, ...)
+    end
+end
+
 local function install()
     if M.installed then return end
     -- Unknown layouts retain the unmodified native code path.
@@ -413,12 +531,25 @@ local function install()
         M.stats.paneRefreshes = M.stats.paneRefreshes + 1
         return a, b, c
     end
+
     originals.refreshBackpacks = ISInventoryPage.refreshBackpacks
     ISInventoryPage.refreshBackpacks = function(self, ...)
         local time = nowMs()
         local s = pages[self]
         local pane = self.inventoryPane
-        if automaticDepth > 0 and s and s.inventory == (pane and pane.inventory)
+        local exact = verifiedBatch(pane, time)
+        local extended = exact and s and samePaneView(panes[pane], pane) and time >= s.last
+            and time - s.last < 520 and s.inventory == pane.inventory and not self.forceSelectedContainer
+            and canDefer(pane, time, true)
+        if extended then
+            local player = players[pane.player]
+            s.pending, s.batch, s.from, s.to = true, player.action, player.from, player.to
+            M.stats.pageDeferred = M.stats.pageDeferred + 1
+            M.stats.batchPages = M.stats.batchPages + 1
+            syncCounters(self, pane)
+            return
+        end
+        if automaticDepth > 0 and s and not s.batch and s.inventory == (pane and pane.inventory)
             and time and time >= s.last and time - s.last < interval()
             and samePaneView(panes[pane], pane) and canDefer(pane, time)
             and not self.forceSelectedContainer then
@@ -433,6 +564,7 @@ local function install()
     end
     originals.dirtyUI = ISInventoryPage.dirtyUI
     ISInventoryPage.dirtyUI = function(...)
+        if automaticDepth == 0 then passNumber = passNumber + 1 end
         automaticDepth = automaticDepth + 1
         local ok, a, b, c = pcall(originals.dirtyUI, ...)
         automaticDepth = automaticDepth - 1
@@ -443,10 +575,7 @@ local function install()
     if type(originals.prerender) == "function" then
         ISInventoryPage.prerender = function(self, ...)
             local s = pages[self]
-            local time = nowMs()
-            -- UI keeps rendering when a paused game stops OnPlayerUpdate.
-            if s and s.pending and (not time or time < s.last or time - s.last >= interval()
-                or not canDefer(self.inventoryPane, time)) then flushPage(self) end
+            if s and s.pending and pageDue(self, s, nowMs()) then flushPage(self) end
             return originals.prerender(self, ...)
         end
     end
@@ -456,13 +585,21 @@ local function install()
         local time = nowMs()
         local s = panes[self]
         local inventory = self.inventory
+
+        local pageState = self.parent and pages[self.parent]
+        local batch = pageState and pageState.pending and pageState.batch and bridge
+        -- A pending pane's 180 ms bound starts on its first missed update.
+        -- On the ordinary path keep the original last-redraw policy.
+        local ageStart = s and s.last
+        if batch and s then ageStart = s.missed or time end
         local mask = doDragged == false and samePaneView(s, self) and time
-            and time >= s.last and time - s.last < interval() and canDefer(self, time)
-            and inventory:isDrawDirty()
+            and time >= s.last and ageStart and time >= ageStart and time - ageStart < interval()
+            and canDefer(self, time) and inventory:isDrawDirty()
         local generation = s and s.generation
         if mask then
             -- Keep original draw, tooltip and progress code running every frame.
             inventory:setDrawDirty(false)
+            if batch and not s.pending then s.missed = time end
             s.pending = true
             M.stats.paneDeferred = M.stats.paneDeferred + 1
         end
@@ -510,8 +647,12 @@ local function install()
             return originals.update(self, ...)
         end
     end
+    if cleanVersion == "2.10.10" and branchName == "42.23" then
+        if knownClosure(ISInventoryPage.updateItemCount, "CleanUI", cleanVersion, "isui/isinventorypage.lua") then installCount() end
+        startBridge()
+    end
     print("[Codex InventoryTransferPerformance] " .. M.version .. " ready; CleanUI=" .. cleanVersion
-        .. "; SP bulk refresh interval=" .. tostring(interval()) .. "ms")
+        .. "; SP bulk refresh interval=" .. tostring(interval()) .. "ms; Java=" .. tostring(M.javaActive == true))
 end
 knownClosure = function(fn, id, version, relativePath)
     if type(fn) ~= "function" or type(getFilenameOfClosure) ~= "function" then return false end
@@ -565,24 +706,45 @@ end
 M.install = install
 Events.OnGameStart.Add(install)
 
+
 local function updatePlayer(player)
     if not M.installed or not player then return end
     local number = player:getPlayerNum()
     local time = nowMs()
     local bulk = bulkContext(number, time)
+    local state = players[number]
+    if bulk and bridge then
+        primed(state, number)
+    elseif state and state.observedAction then
+        resetCheck(state, number)
+    end
     local pagesToCheck = { getPlayerInventory(number), getPlayerLoot(number) }
     for _, page in ipairs(pagesToCheck) do
         local ps = pages[page]
         local pane = page and page.inventoryPane
         local ns = pane and panes[pane]
-        if (ps and ps.pending and (not bulk or not time or time < ps.last or time - ps.last >= interval()))
-            or (ns and ns.pending and (not bulk or not time or time < ns.last or time - ns.last >= interval())) then
+        if ps and ps.pending and (not bulk or pageDue(page, ps, time)) then
             flushPage(page)
+        elseif ns and ns.pending and (not bulk or not time or time < ns.last or time - (ns.missed or ns.last) >= interval()) then
+            if ps and ps.batch then flushPane(pane) else flushPage(page) end
         end
+    end
+    if state and state.lastBatch and not bulk then
+        local diff = M.stats.batchPages - state.lastBatch
+        if diff > 0 and M.stats.batchReports < 6 then
+            M.stats.batchReports = M.stats.batchReports + 1
+            print("[Codex InventoryTransferPerformance] batch pages coalesced=" .. tostring(diff)
+                .. " verified passes=" .. tostring(M.stats.verifiedMoves - state.lastVerified)
+                .. " native counts=" .. tostring(M.stats.nativeCounts - state.lastCount))
+        end
+        state.lastBatch = nil
+    elseif bulk and bridge and state and not state.lastBatch then
+        state.lastBatch, state.lastVerified, state.lastCount = M.stats.batchPages, M.stats.verifiedMoves, M.stats.nativeCounts
     end
 end
 Events.OnPlayerUpdate.Add(updatePlayer)
-
+if Events.OnMainMenuEnter then Events.OnMainMenuEnter.Add(endSession) end
+if Events.OnDisconnect then Events.OnDisconnect.Add(endSession) end
 local function equipmentChanged(player)
     if not player or not player.getPlayerNum then return end
     local number = player:getPlayerNum()

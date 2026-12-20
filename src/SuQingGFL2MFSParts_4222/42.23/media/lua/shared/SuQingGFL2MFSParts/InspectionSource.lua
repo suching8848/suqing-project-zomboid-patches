@@ -17,7 +17,13 @@ local function readSource(path)
     return table.concat(lines, "\n")
 end
 
-local function matches(text, expectedHash, expectedLength)
+-- Accept only the two reviewed UI scripts. Keep the prior hash/length
+-- pairs local to their paths and the exact one-occurrence checks below.
+local reviewed = {
+    ["media/lua/client/UI/risky_inspect_button.lua"] = {629670324, 26005},
+    ["media/lua/client/UI/risky_inspect_core.lua"] = {226564398, 43804},
+}
+local function matches(text, expectedHash, expectedLength, path)
     local hash, size = 0, 0
     for i = 1, #text do
         local byte = text:byte(i)
@@ -26,7 +32,9 @@ local function matches(text, expectedHash, expectedLength)
             size = size + 1
         end
     end
-    return hash == expectedHash and size == expectedLength
+    if hash == expectedHash and size == expectedLength then return true end
+    local other = reviewed[path]
+    return other ~= nil and hash == other[1] and size == other[2]
 end
 
 return function(section, path, expectedHash, expectedLength, edits)
@@ -35,7 +43,7 @@ return function(section, path, expectedHash, expectedLength, edits)
         print("[SuQingGFL2MFSParts] cannot read MFS inspection source " .. path)
         return
     end
-    local adapted = not isClient() and not isServer() and matches(source, expectedHash, expectedLength)
+    local adapted = not isClient() and not isServer() and matches(source, expectedHash, expectedLength, path)
     local text = source
     if adapted then
         for _, edit in ipairs(edits) do

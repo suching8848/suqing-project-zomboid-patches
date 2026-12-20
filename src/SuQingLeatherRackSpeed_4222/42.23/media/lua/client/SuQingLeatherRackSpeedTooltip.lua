@@ -21,7 +21,7 @@ function widget:createDynamicChildren()
 
         local font = UIFont.Small
         local textManager = getTextManager()
-        local rate = string.format("%.1f", speed.getDryingRate(entity))
+        local rate = string.format("%.1f", speed.getDryingRate(entity, data:getRecipe()))
         local line = getText("IGUI_SuQingLeatherRackSpeed_EffectiveRate", rate)
         local padding = 5
         local y = tooltip:getHeight()

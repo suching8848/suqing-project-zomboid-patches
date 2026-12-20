@@ -1,6 +1,4 @@
-2026.11.30-66 · 2026-11-30
-更新 11 项可选补丁，新增 14 项。支持 CleanUI 2.10.8、LiveWire 2.3.2、Project Iron 0.7.0，并同步裁缝、搬运、库存及枪械相关修复。
-已完成离线核验，游戏内验收按各功能记录。
-
-Updates 11 optional modules and adds 14. Includes CleanUI 2.10.8, LiveWire 2.3.2 and Project Iron 0.7.0 support, with tailoring, poster pickup, inventory and firearm integrations.
-Checked offline. See the module guides for gameplay verification.
+2026.12.20-84 · B42.23.0
+更新 14 个已有子模组。适配 MFS 枪灯、瞄具和弹匣显示，保留少前强化和配件。更新吉利服及护具叠穿、裁缝减重、物品转移、晾晒架保护与分项速度、Project Iron 0.9.0 汉化和训练强化。Viewpoint 瞄准及模拟支持 0.1.7.2。使用 Java 组件前请核对版本并重新批准对应 JAR。
+Updated 14 existing modules. Updated MFS lights, sights, magazine visuals, firearm upgrades and GFL2 attachments. Revised ghillie suits, armor layers, tailoring, inventory transfers, drying rack recovery and speed settings. Added Project Iron 0.9.0 support for Chinese text and training boosts. Viewpoint aim and simulation now support 0.1.7.2. Check dependencies and reapprove changed JARs before using Java modules.
+离线检查通过，实机待验。 / Offline checks passed. In-game testing pending.

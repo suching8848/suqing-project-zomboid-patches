@@ -40,5 +40,21 @@
   "UI_ClothingType_suqingwear:choker": "装饰项圈",
   "UI_ClothingType_suqingwear:wardrobe_coat": "衣橱长外套",
   "UI_ClothingType_suqingwear:wardrobe_jacket": "衣橱厚外套",
-  "UI_ClothingType_suqingwear:wardrobe_hood": "衣橱戴帽厚外套"
+  "UI_ClothingType_suqingwear:wardrobe_hood": "衣橱戴帽厚外套",
+  "UI_ClothingType_suqingwear:reap_cuirass": "REAP 战术护胸",
+  "UI_ClothingType_suqingwear:white_heart": "小恶魔外套（白心）",
+  "UI_ClothingType_suqingwear:plate": "外层胸甲",
+  "UI_ClothingType_suqingwear:pad_left": "左护肩",
+  "UI_ClothingType_suqingwear:bracer_left": "左前臂外甲",
+  "UI_ClothingType_suqingwear:thigh_plate_left": "左大腿护甲",
+  "UI_ClothingType_suqingwear:greave_left": "左护胫",
+  "UI_ClothingType_suqingwear:pad_right": "右护肩",
+  "UI_ClothingType_suqingwear:bracer_right": "右前臂外甲",
+  "UI_ClothingType_suqingwear:thigh_plate_right": "右大腿护甲",
+  "UI_ClothingType_suqingwear:greave_right": "右护胫",
+  "UI_ClothingType_suqingwear:sports_under": "内穿运动护肩",
+  "UI_ClothingType_suqingwear:sports_over": "外穿运动护肩",
+  "UI_ClothingType_suqingwear:gauntlets": "外层护手",
+  "UI_ClothingType_suqingwear:ghillie_top": "吉利服上衣",
+  "UI_ClothingType_suqingwear:ghillie_trousers": "吉利服裤子"
 }

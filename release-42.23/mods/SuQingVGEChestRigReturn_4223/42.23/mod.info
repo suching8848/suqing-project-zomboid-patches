@@ -1,0 +1,11 @@
+name=SuQing's VGE Chest Rig Return
+namezh=蘇清的 VGE 战术胸挂归位
+id=SuQingVGEChestRigReturn_4223
+author=SuQing
+modversion=1.0.0
+versionMin=42.23.0
+versionMax=42.23.0
+require=SimplyPutMagsBack,VanillaGearExpanded
+loadModAfter=SimplyPutMagsBack,VanillaGearExpanded,SuQingClothingSlotCompat_4222
+description=If the saved container is missing, Simply Put Mags Back can use your worn VGE tactical chest rig. Original capacity limits apply.
+descriptionzh=原容器丢失时，自动归位可改用已穿戴的 VGE 战术胸挂。保留原容量和单件限制。

@@ -1,10 +1,10 @@
 name=SuQing's Project Iron Chinese Patch
 id=SuQingProjectIronCN_4221
 author=SuQing
-modversion=1.0.2-rc.4
+modversion=1.0.2-rc.5
 versionMin=42.23.0
 versionMax=42.23.0
 require=SweatWorkz
 loadModAfter=SweatWorkz,B42ModTrans_CN,GardeniaTranslate_CN
-description=Simplified Chinese menus, equipment, supplements, status text and sandbox options for Project Iron 0.8.0 on Builds 42.21–42.22. The equipment recipes, two magazines and new homemade supplement and loot settings also have Traditional Chinese translations.
-descriptionzh=为 B42.21–42.23.0 的 Project Iron 0.8.0 提供简体中文菜单、器械、补剂、状态和沙盒选项。器械配方、两本杂志及新增的自制补剂、配方和沙盒选项均有简繁译文。
+description=Simplified Chinese menus, equipment, supplements, status text and sandbox options for Project Iron 0.9.0 on Builds 42.23.0. The equipment recipes, two magazines and new homemade supplement and loot settings also have Traditional Chinese translations.
+descriptionzh=为 B42.23.0 的 Project Iron 0.9.0 提供简体中文菜单、器械、补剂、状态和沙盒选项。器械配方、两本杂志及新增的自制补剂、配方和沙盒选项均有简繁译文。

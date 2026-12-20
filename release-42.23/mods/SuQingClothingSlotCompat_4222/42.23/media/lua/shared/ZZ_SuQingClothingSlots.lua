@@ -48,6 +48,32 @@ local function installLayers(group)
     if face and group:getLocation(face) then group:setExclusive(registered.costume_face, face) end
 end
 
+-- Wardrobe defines the defenses on these eight pieces but omits the protected part.
+-- Keep all existing coverage, including corrections supplied by other mods.
+local neckModels = {
+    ["Base.2dw_subcultturechain"] = "Xsubcultturechain",
+    ["Base.2dw_fr7lace"] = "Xfr7lace",
+    ["Base.2dw_bravadolace"] = "Xbravadolace",
+    ["Base.2dw_skullchains"] = "XskullchainS",
+    ["Base.2dw_skullchainm"] = "XskullchainM",
+    ["Base.2dw_skullchainl"] = "XskullchainL",
+    ["Base.2dw_lopearchoker"] = "Xlopearchoker",
+    ["Base.2dw_nekrosschoker"] = "Xnekrosschoker",
+}
+
+local function ensureNeck(script, id)
+    local model = neckModels[id]
+    if not model or script:getClothingItem() ~= model or tostring(script:getItemType()) ~= "base:clothing" then
+        return false
+    end
+    local parts = script:getBloodClothingType()
+    if not parts or parts:size() == 0 then
+        script:DoParam("BloodLocation = Neck")
+        parts = script:getBloodClothingType()
+    end
+    return parts and parts:size() == 1 and tostring(parts:get(0)) == "Neck"
+end
+
 local function correctForearm(script, side)
     local coverage = side == "Left" and "ForeArm_L" or "ForeArm_R"
     local swapTo = side == "Left" and "RightForearm" or "LeftForearm"
@@ -65,14 +91,19 @@ end
 -- New layers mirror the original layer in both directions, including model rules.
 -- Only the listed exceptions are opened. Never remove an exclusion from vanilla.
 local function installOutfitLayers(group)
-    local mirror, exceptions = {}, {}
+    local mirror, exceptions, peers = {}, {}, {}
     for _, rule in ipairs(rules.outfits) do
         local source = lookup(rule.base)
         if source and group:getLocation(source) then
             local id = registered[rule.target]
             mirror[id] = source
             exceptions[id] = rule.allow
+            peers[id] = rule.peers
         end
+    end
+    -- Peer exceptions apply to the exact other slot, never its original or siblings.
+    local function paired(a, b)
+        return peers[a] and peers[a][tostring(b)]
     end
     local function permit(id, source)
         local list = exceptions[id]
@@ -87,6 +118,8 @@ local function installOutfitLayers(group)
                 local origin = mirror[other] or other
                 if id ~= other then
                     if (source == origin or group:isExclusive(source, origin))
+                        and not (rule.pair and registered[rule.pair] == other)
+                        and not paired(id, other) and not paired(other, id)
                         and not permit(id, origin) and not permit(other, source)
                         and not group:isExclusive(id, other) then
                         group:setExclusive(id, other)
@@ -148,6 +181,7 @@ end
 -- Guard the exact variants supported by this release. Two satchels originally
 -- provide only CanBeEquipped. A missing BodyLocation is expected for those two.
 local function matchesSource(script, row, id, old, target)
+    if row.owner and script:getModID() ~= row.owner then return false end
     if not row.models then return true end
     if script:getClothingItem() ~= row.models[id] then return false end
     if row.equip then
@@ -196,8 +230,11 @@ function M.install()
                     and matchesSource(script, row, id, old, slotName) then
                     if row.forearmSide then correctForearm(script, row.forearmSide) end
                     script:setBodyLocation(slot)
+                    if row.pad and script:getTooltip() == "Tooltip_item_NoBackpack" then
+                        script:DoParam("Tooltip = Tooltip_SQWearPad")
+                    end
                     if row.equip then script:DoParam("CanBeEquipped = " .. slotName) end
-                    nextItems[id] = {slot = slot, row = row}
+                    nextItems[id] = {slot = slot, row = row, neck = ensureNeck(script, id)}
                     if row.tailored then registerTailored(scripts, nextItems, id, row, slot, slotName) end
                 end
             end
@@ -227,6 +264,12 @@ local function migrateWorn(player)
         local rule = byItem[item:getFullType()]
         if rule and item:getScriptItem():getBodyLocation() == rule.slot then
             local old = tostring(entry:getLocation())
+            if rule.neck then
+                local parts = item:getBloodClothingType()
+                if not parts or parts:size() == 0 then
+                    item:setBloodClothingType(item:getScriptItem():getBloodClothingType())
+                end
+            end
             if rule.row.forearmSide and item:getBloodClothingType() ~= item:getScriptItem():getBloodClothingType() then
                 item:setBloodClothingType(item:getScriptItem():getBloodClothingType())
             end

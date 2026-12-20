@@ -2,6 +2,37 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## B42.23.0 · 2026-12-20
+
+[2026.12.20-84](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928) · [发布核验](publishing/42.23.0-3832223928.json)
+
+更新 14 个已有子模组。适配 MFS 枪灯、瞄具和弹匣显示，保留少前强化和配件。更新吉利服及护具叠穿、裁缝减重、物品转移、晾晒架保护与分项速度、Project Iron 0.9.0 汉化和训练强化。Viewpoint 瞄准及模拟支持 0.1.7.2。使用 Java 组件前请核对版本并重新批准对应 JAR。
+
+原工坊条目包含 75 个可选子模组。其中 74 个提供 42.23 分支，旧版手柄提示修复保留原分支。按需启用并核对前置。
+
+| Mod ID | 版本 | 前置 |
+| --- | --- | --- |
+| `Codex_MFSOpticsFix_4221` | 1.0.3 | ModernFirearmsSystem |
+| `Codex_InventoryTransferPerformance_4221` | 1.3.0 | CleanUI |
+| `Codex_MFS_AmmoVisual_Compat_4221` | 1.0.3 | ModernFirearmsSystem |
+| `Codex_MFS_AttachedLight_Hotkey_4221` | 1.0.3 | ModernFirearmsSystem |
+| `SuQingClothingSlotCompat_4222` | 1.5.0 | — |
+| `SuQingDryingRackSaveGuard_4222` | 0.2.2 | ZombieBuddy, PZO b14d4982 |
+| `SuQingGFL2MFSParts_4222` | 0.1.1 | ModernFirearmsSystem, GFL2Exilium |
+| `SuQingLeatherRackSpeed_4222` | 1.1.0 | — |
+| `SuQingMFSFirearmUpgrade_4221` | 0.14.1 | ModernFirearmsSystem, Nekomata Ridge |
+| `SuQingProjectIronCN_4221` | 1.0.2-rc.5 | SweatWorkz |
+| `SuQingProteinTrainingBoost` | 1.1.1-rc.5 | VanillaFoodsExpanded |
+| `SuQingTailorClothingWeight_4222` | 1.2.1 | TerziMasasi |
+| `SuQingViewpointAimEnhancement_4222` | 0.1.2 | Viewpoint, ZombieBuddy |
+| `SuQingViewpointSimulation_4222` | 0.1.2 | Viewpoint, ZombieBuddy |
+
+晾晒架可设 1–10 倍速，默认皮革 2 倍、植物 1 倍。Java 组件需 ZombieBuddy 2.3.4。审批后重启，旧版 PZO 用户请先确认兼容版本。单人组件不代表可联机。
+
+Steam 匿名下载已逐文件核对。离线检查通过，实机待验。完整游戏文件从工坊获取。[分支清单](publishing/branches-42.23.0.json)
+
+## 历史版本及使用说明
+
 ## B42.23.0 · 2026-12-17
 
 工坊 2026.12.17-83 · [公开包核验](publishing/42.23.0-3832223928.json)

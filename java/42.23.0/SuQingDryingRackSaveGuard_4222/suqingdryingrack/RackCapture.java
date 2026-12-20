@@ -17,11 +17,8 @@ import zombie.iso.IsoGridSquare;
 import zombie.iso.IsoObject;
 
 public final class RackCapture {
-    private static final Set<String> SCRIPTS = Set.of("Base.DryingRackSmall", "Base.DryingRackMedium", "Base.DryingRackLarge");
-    private static final Set<String> RACK_SPRITES = Set.of(
-        "crafted_05_74", "crafted_05_75", "crafted_05_80", "crafted_05_81", "crafted_05_82", "crafted_05_83",
-        "crafted_05_84", "crafted_05_85", "crafted_05_86", "crafted_05_87",
-        "crafted_05_108", "crafted_05_109", "crafted_05_110", "crafted_05_111");
+    private static final Set<String> SCRIPTS = Set.of("Base.DryingRackSmall", "Base.DryingRackMedium",
+        "Base.DryingRackLarge", "Base.Drying_Rack", "Base.Herb_Drying_Rack");
     private static final int MAX_RACKS_PER_CHUNK = 64;
     private static final ThreadLocal<ChunkCapture> CHUNK = new ThreadLocal<>();
     private static final Set<String> REPORTED = new HashSet<>();
@@ -112,10 +109,16 @@ public final class RackCapture {
     }
 
     public static void beforeRegister(GameEntity entity) {
-        if (!(entity instanceof IsoObject object) || !RACK_SPRITES.contains(sprite(object))
-            || REGISTERING.get() != null || !Compatibility.enabled()) return;
+        if (!(entity instanceof IsoObject object) || REGISTERING.get() != null) return;
+        String sprite = sprite(object);
+        String name = RackRepair.scriptFor(sprite);
+        if (name == null || !Compatibility.enabled()) return;
         MetaTagComponent tag = object.getComponent(ComponentType.MetaTag);
-        if (tag != null) REGISTERING.set(new Registration(object, tag.getStoredID()));
+        // Keep watching native registration even when it starts without a tag.
+        if (tag != null || !object.hasComponents()) {
+            REGISTERING.set(new Registration(object, tag == null ? -1L : tag.getStoredID()));
+            RackRepair.prepare(object, sprite, name);
+        }
     }
 
     public static void afterRegister(GameEntity entity, Throwable thrown) {
@@ -124,7 +127,8 @@ public final class RackCapture {
         REGISTERING.remove();
         IsoObject object = attempt.object();
         IsoGridSquare square = object.getSquare();
-        if (thrown == null && square != null && !object.hasComponent(ComponentType.DryingCraftLogic)) {
+        if (thrown == null && square != null && !object.hasComponent(ComponentType.DryingCraftLogic)
+                && (object.getSpriteConfig() == null || object.getSpriteConfig().isMultiSquareMaster())) {
             reportOnce("rack binding still unresolved after native registration",
                 square.getX() + "," + square.getY() + "," + square.getZ() + " / " + sprite(object)
                     + " / entity " + attempt.binding());
@@ -164,7 +168,7 @@ public final class RackCapture {
         reportOnce("capture failed", failure.toString());
     }
 
-    private static synchronized void reportOnce(String reason, String detail) {
+    static synchronized void reportOnce(String reason, String detail) {
         if (REPORTED.size() < 128 && REPORTED.add(reason + detail)) {
             System.err.println("[SuQingRackSaveGuard] " + reason + ": " + detail);
         }

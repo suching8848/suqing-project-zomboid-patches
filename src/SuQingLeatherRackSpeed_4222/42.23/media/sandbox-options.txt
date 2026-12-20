@@ -1,0 +1,21 @@
+VERSION = 1,
+
+option SuQingRackSpeed.LeatherMultiplier
+{
+    type = integer,
+    min = 1,
+    max = 10,
+    default = 2,
+    page = SuQingRackSpeed,
+    translation = SQRS_Leather,
+}
+
+option SuQingRackSpeed.PlantMultiplier
+{
+    type = integer,
+    min = 1,
+    max = 10,
+    default = 1,
+    page = SuQingRackSpeed,
+    translation = SQRS_Plant,
+}

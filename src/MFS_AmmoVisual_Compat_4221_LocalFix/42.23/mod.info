@@ -1,9 +1,10 @@
-name=[B42.23.0] MFS Ammo Box and Magazine Visual Compatibility (Local)
-namezh=[B42.23.0] MFS弹盒与弹匣外观兼容补丁（本地）
+name=[B42.23.0] MFS Ammo Box and Magazine Compatibility Fix (Local)
+namezh=[B42.23.0] 蘇清的 MFS 弹药盒与弹匣显示兼容补丁
 id=Codex_MFS_AmmoVisual_Compat_4221
-description=Corrects the M110 ammo-box reference and makes SuPrimitiveEquipment magazine visual helpers validate item definitions and preserve other mods' Clip attachments. Does not replace firearms or change real ammunition loading.
+description=Keeps the M110 ammo box fix and magazine visuals. Removes the obsolete ordinary zombie ammo callback. MFS handles quartermaster weapons and ammo.
+descriptionzh=保留 M110 弹药盒和弹匣显示修复。移除旧版普通僵尸弹药掉落回调，军需僵尸的背枪与弹药由新版 MFS 处理。
 require=ModernFirearmsSystem
 loadModAfter=ModernFirearmsSystem,SuPrimitiveEquipment
-modversion=1.0.1-rc.1
+modversion=1.0.3
 versionMin=42.23.0
 versionMax=42.23.0

@@ -1,1 +1,3 @@
-{"Tooltip_SQ_ClothingWeightReduction":"Remove the garment before tailoring. Halves a current weight of at least 0.8, once per garment."}
+{
+  "Tooltip_SQ_ClothingWeightReduction": "Unequip first. Halve weight once per item. Minimum 0.4 except listed armor, set pieces and REAP. REAP pouches lose only shell weight."
+}

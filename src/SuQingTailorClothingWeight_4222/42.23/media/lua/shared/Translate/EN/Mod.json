@@ -1,1 +1,4 @@
-{"name":"SuQing's Clothing Weight Reduction","description":"Use the advanced Tailor's Bench to halve the current weight of individual garments weighing at least 0.8."}
+{
+  "name": "SuQing's Clothing Weight Reduction",
+  "description": "Halve garment weight once at the advanced tailor’s bench. The 0.4 minimum is waived for listed armor, set pieces and REAP gear. Unequip first."
+}

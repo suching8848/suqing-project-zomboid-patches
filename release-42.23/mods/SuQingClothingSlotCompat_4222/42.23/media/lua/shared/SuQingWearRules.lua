@@ -1,6 +1,10 @@
 -- Explicit item IDs keep these decisions identical in every client language.
-return {
+local rules = {
     anchors = {
+        { "ghillie_top", "base:fulltop", "base:fulltop" },
+        { "ghillie_trousers", "base:pants", "base:pants" },
+        { "reap_cuirass", "base:cuirass", "base:cuirass" },
+        { "white_heart", "base:torsoextra", "base:torsoextra" },
         { "chest_rig", "base:webbing", "base:webbing" },
         { "neck_tie", "tdw:styleacca", "base:neck" },
         { "combat_hat", "tdw:styleacca", "base:hat" },
@@ -43,8 +47,24 @@ return {
         { "wardrobe_coat", "base:jacketsuit", "base:jacketsuit" },
         { "wardrobe_jacket", "base:jacket_bulky", "base:jacket_bulky" },
         { "wardrobe_hood", "base:jackethat_bulky", "base:jackethat_bulky" },
+        { "plate", "base:cuirass", "base:cuirass" },
+        { "pad_left", "base:shoulderpadleft", "base:shoulderpadleft" },
+        { "bracer_left", "base:forearm_left", "base:forearm_left" },
+        { "thigh_plate_left", "base:thigh_left", "base:thigh_left" },
+        { "greave_left", "base:calf_left", "base:calf_left" },
+        { "pad_right", "base:shoulderpadright", "base:shoulderpadright" },
+        { "bracer_right", "base:forearm_right", "base:forearm_right" },
+        { "thigh_plate_right", "base:thigh_right", "base:thigh_right" },
+        { "greave_right", "base:calf_right", "base:calf_right" },
+        { "sports_under", "base:sportshoulderpad", "base:sportshoulderpad" },
+        { "sports_over", "base:sportshoulderpadontop", "base:sportshoulderpadontop" },
+        { "gauntlets", "base:hands", "base:hands" },
     },
     outfits = {
+        -- White Heart and the REAP chest piece retain their exact exception. Both still
+        -- inherit the original exclusions (including other armor and coats).
+        { target = "reap_cuirass", base = "base:cuirass", allow = {}, pair = "white_heart" },
+        { target = "white_heart", base = "base:torsoextra", allow = {}, pair = "reap_cuirass" },
         -- Preserve each original layer, including hood, armor and webbing restrictions.
         { target = "wardrobe_coat", base = "base:jacketsuit", allow = {
             ["suqingwear:chest_rig"] = true,
@@ -79,8 +99,35 @@ return {
         { target = "choker", base = "base:gorget", allow = {
             ["base:gorget"] = true,
         } },
+        { target = "plate", base = "base:cuirass", allow = {}, peers = {["suqingwear:white_heart"] = true, ["suqingwear:reap_cuirass"] = true} },
+        { target = "pad_left", base = "base:shoulderpadleft", allow = {["base:back"] = true, ["suqingwear:chest_rig"] = true} },
+        { target = "bracer_left", base = "base:forearm_left", allow = {["base:leftwrist"] = true}, peers = {["suqingwear:reap_forearm_left"] = true} },
+        { target = "thigh_plate_left", base = "base:thigh_left", allow = {}, peers = {["suqingwear:reap_knee_left"] = true} },
+        { target = "greave_left", base = "base:calf_left", allow = {["base:knee_left"] = true}, peers = {["suqingwear:reap_knee_left"] = true} },
+        { target = "pad_right", base = "base:shoulderpadright", allow = {["base:back"] = true, ["suqingwear:chest_rig"] = true} },
+        { target = "bracer_right", base = "base:forearm_right", allow = {["base:rightwrist"] = true}, peers = {["suqingwear:reap_forearm_right"] = true} },
+        { target = "thigh_plate_right", base = "base:thigh_right", allow = {}, peers = {["suqingwear:reap_knee_right"] = true} },
+        { target = "greave_right", base = "base:calf_right", allow = {["base:knee_right"] = true}, peers = {["suqingwear:reap_knee_right"] = true} },
+        { target = "sports_under", base = "base:sportshoulderpad", allow = {["base:back"] = true, ["suqingwear:chest_rig"] = true} },
+        { target = "sports_over", base = "base:sportshoulderpadontop", allow = {["base:back"] = true, ["suqingwear:chest_rig"] = true} },
+        { target = "gauntlets", base = "base:hands", allow = {["base:hands"] = true} },
     },
     items = {
+        -- Two independent overlays. A different finish replaces only the same piece.
+        { target = "ghillie_top", body = "base:fulltop", owner = "pz-vanilla", models = {
+            ["Base.Ghillie_Top"] = "Ghillie_Top",
+        }, ids = {"Base.Ghillie_Top"} },
+        { target = "ghillie_top", body = "base:fulltop", owner = "TerziMasasi", models = {
+            ["Base.TM_Ghillie_Top_Light"] = "Ghillie_Top",
+        }, ids = {"Base.TM_Ghillie_Top_Light"} },
+        { target = "ghillie_trousers", body = "base:pants", owner = "pz-vanilla", models = {
+            ["Base.Ghillie_Trousers"] = "Ghillie_Trousers",
+        }, ids = {"Base.Ghillie_Trousers"} },
+        { target = "ghillie_trousers", body = "base:pants", owner = "TerziMasasi", models = {
+            ["Base.TM_Ghillie_Trousers_Summer"] = "Ghillie_Trousers",
+            ["Base.TM_Ghillie_Trousers_Winter"] = "Ghillie_Trousers",
+            ["Base.TM_Ghillie_Trousers_Waterproof"] = "Ghillie_Trousers",
+        }, ids = {"Base.TM_Ghillie_Trousers_Summer", "Base.TM_Ghillie_Trousers_Winter", "Base.TM_Ghillie_Trousers_Waterproof"} },
         { target = "wardrobe_coat", body = "base:jacketsuit", equip = false, relocate = true, tailored = true,
             ids = {
                 "Base.2dw_bravadoouter", "Base.2dw_conejacketl", "Base.2dw_conejacketm",
@@ -311,9 +358,18 @@ return {
         { target = "base:cuirass", body = "base:tshirt", equip = false, relocate = true, ids = {
             "Base.2dw_cartonupper",
         } },
-        { target = "base:cuirass", body = "tdw:stylevest", equip = false, relocate = true, ids = {
-            "Base.2dw_reapenforcearmourneck",
-        } },
+        { target = "reap_cuirass", body = "tdw:stylevest", previous = "base:cuirass", equip = false,
+            ids = { "Base.2dw_reapenforcearmourneck" },
+            models = { ["Base.2dw_reapenforcearmourneck"] = "Xreapenforcearmourneck" },
+        },
+        { target = "white_heart", body = "base:torsoextra", equip = false,
+            ids = { "Base.clothes06_nan1", "Base.SQTFW_clothes06_nan1_Summer", "Base.SQTFW_clothes06_nan1_Winter" },
+            models = {
+                ["Base.clothes06_nan1"] = "clothes06_nan1",
+                ["Base.SQTFW_clothes06_nan1_Summer"] = "clothes06_nan1",
+                ["Base.SQTFW_clothes06_nan1_Winter"] = "clothes06_nan1",
+            },
+        },
         { target = "base:torsoextravestbullet", body = "tdw:stylevest", equip = false, relocate = true, ids = {
             "Base.2dw_nighthawkcables", "Base.2dw_nighthawkcablem", "Base.2dw_nighthawkcablel",
         } },
@@ -365,4 +421,208 @@ return {
             "Base.2dw_reapenforcearmourkneer",
         } },
     },
+    -- Exact armor models on this build. Limit the exception to known garments.
+    armor = {
+        { target = "plate", body = "base:cuirass", owner = "SuPrimitiveEquipment", models = {
+            ["Base.PE_SteelCuirass"] = "Cuirass_MetalScrap",
+        } },
+        { target = "plate", body = "base:cuirass", owner = "VanillaGearExpanded", models = {
+            ["VGE.Vest_Riot_Prison"] = "Vest_Riot_Prison",
+        } },
+        { target = "plate", body = "base:cuirass", owner = "pz-vanilla", models = {
+            ["Base.Cuirass_Bone"] = "Cuirass_Bone",
+            ["Base.Cuirass_CoatOfPlates"] = "Cuirass_CoatOfPlates",
+            ["Base.Cuirass_Magazine"] = "Cuirass_Magazine",
+            ["Base.Cuirass_Metal"] = "Cuirass_Metal",
+            ["Base.Cuirass_MetalScrap"] = "Cuirass_MetalScrap",
+            ["Base.Cuirass_Tire"] = "Cuirass_Tire",
+            ["Base.Cuirass_Wood"] = "Cuirass_Wood",
+        } },
+        { target = "pad_left", body = "base:shoulderpadleft", owner = "VanillaGearExpanded", pad = true, models = {
+            ["VGE.Shoulderpad_L_Prison"] = "Shoulderpad_L_Prison",
+        } },
+        { target = "pad_left", body = "base:shoulderpadleft", owner = "pz-vanilla", pad = true, models = {
+            ["Base.Shoulderpad_ArticulatedSpike_L"] = "Shoulderpad_ArticulatedSpike_L",
+            ["Base.Shoulderpad_Articulated_L_Metal"] = "Shoulderpad_Articulated_L_Metal",
+            ["Base.Shoulderpad_Bone_L"] = "Shoulderpad_Bone_L",
+            ["Base.Shoulderpad_Football_L"] = "Shoulderpad_Football_L",
+            ["Base.Shoulderpad_Football_Spiked_L"] = "Shoulderpad_Football_Spiked_L",
+            ["Base.Shoulderpad_MetalScrap_L"] = "Shoulderpad_MetalScrap_L",
+            ["Base.Shoulderpad_MetalSpikeScrap_L"] = "Shoulderpad_MetalSpikeScrap_L",
+            ["Base.Shoulderpad_MetalSpike_L"] = "Shoulderpad_MetalSpike_L",
+            ["Base.Shoulderpad_Metal_L"] = "Shoulderpad_Metal_L",
+            ["Base.Shoulderpad_Tire_L"] = "Shoulderpad_Tire_L",
+            ["Base.Shoulderpad_Wood_L"] = "Shoulderpad_Wood_L",
+        } },
+        { target = "bracer_left", body = "base:forearm_left", owner = "SuPrimitiveEquipment", models = {
+            ["Base.PE_SteelVambraceSpike_L"] = "VambraceSpikeScrap_Left",
+        } },
+        { target = "bracer_left", body = "base:forearm_left", owner = "VanillaGearExpanded", models = {
+            ["VGE.Vambrace_Prison_Left"] = "Vambrace_Prison_Left",
+        } },
+        { target = "bracer_left", body = "base:forearm_left", owner = "pz-vanilla", models = {
+            ["Base.VambraceBone_Left"] = "VambraceBone_Left",
+            ["Base.VambraceMagazine_Left"] = "VambraceMagazine_Left",
+            ["Base.VambraceScrap_Left"] = "VambraceScrap_Left",
+            ["Base.VambraceSpikeScrap_Left"] = "VambraceSpikeScrap_Left",
+            ["Base.VambraceSpike_Left"] = "VambraceSpike_Left",
+            ["Base.VambraceTire_Left"] = "VambraceTire_Left",
+            ["Base.VambraceWood_Left"] = "VambraceWood_Left",
+            ["Base.Vambrace_BodyArmour_Left"] = "Vambrace_BodyArmour_Left",
+            ["Base.Vambrace_BodyArmour_Left_Army"] = "Vambrace_BodyArmour_Left_Army",
+            ["Base.Vambrace_BodyArmour_Left_Civ"] = "Vambrace_BodyArmour_Left_Civ",
+            ["Base.Vambrace_BodyArmour_Left_Desert"] = "Vambrace_BodyArmour_Left_Desert",
+            ["Base.Vambrace_BodyArmour_Left_Police"] = "Vambrace_BodyArmour_Left_Police",
+            ["Base.Vambrace_BodyArmour_Left_SWAT"] = "Vambrace_BodyArmour_Left_SWAT",
+            ["Base.Vambrace_FullMetal_Left"] = "Vambrace_FullMetal_Left",
+            ["Base.Vambrace_LeatherSpike_Left"] = "Vambrace_LeatherSpike_Left",
+            ["Base.Vambrace_Leather_Left"] = "Vambrace_Leather_Left",
+            ["Base.Vambrace_Left"] = "Vambrace_Left",
+        } },
+        { target = "thigh_plate_left", body = "base:thigh_left", owner = "SuPrimitiveEquipment", models = {
+            ["Base.PE_SteelThighSpike_L"] = "ThighScrapMetalSpike_L",
+        } },
+        { target = "thigh_plate_left", body = "base:thigh_left", owner = "pz-vanilla", models = {
+            ["Base.ThighBodyArmour_L"] = "ThighBodyArmour_L",
+            ["Base.ThighBodyArmour_L_Army"] = "ThighBodyArmour_L_Army",
+            ["Base.ThighBodyArmour_L_Civ"] = "ThighBodyArmour_L_Civ",
+            ["Base.ThighBodyArmour_L_Desert"] = "ThighBodyArmour_L_Desert",
+            ["Base.ThighBodyArmour_L_Police"] = "ThighBodyArmour_L_Police",
+            ["Base.ThighBodyArmour_L_SWAT"] = "ThighBodyArmour_L_SWAT",
+            ["Base.ThighBone_L"] = "ThighBone_L",
+            ["Base.ThighMagazine_L"] = "ThighMagazine_L",
+            ["Base.ThighMetalSpike_L"] = "ThighMetalSpike_L",
+            ["Base.ThighMetal_L"] = "ThighMetal_L",
+            ["Base.ThighProtective_L"] = "ThighProtective_L",
+            ["Base.ThighScrapMetalSpike_L"] = "ThighScrapMetalSpike_L",
+            ["Base.ThighScrapMetal_L"] = "ThighScrapMetal_L",
+            ["Base.ThighTire_L"] = "ThighTire_L",
+            ["Base.ThighWood_L"] = "ThighWood_L",
+            ["Base.Thigh_ArticMetal_L"] = "Thigh_ArticMetal_L",
+        } },
+        { target = "greave_left", body = "base:calf_left", owner = "SuPrimitiveEquipment", models = {
+            ["Base.PE_SteelGreave_Left"] = "GreaveSpikeScrap_Left",
+        } },
+        { target = "greave_left", body = "base:calf_left", owner = "pz-vanilla", models = {
+            ["Base.GreaveBodyArmour_Left"] = "GreaveBodyArmour_Left",
+            ["Base.GreaveBodyArmour_Left_Army"] = "GreaveBodyArmour_Left_Army",
+            ["Base.GreaveBodyArmour_Left_Civ"] = "GreaveBodyArmour_Left_Civ",
+            ["Base.GreaveBodyArmour_Left_Desert"] = "GreaveBodyArmour_Left_Desert",
+            ["Base.GreaveBodyArmour_Left_Police"] = "GreaveBodyArmour_Left_Police",
+            ["Base.GreaveBodyArmour_Left_SWAT"] = "GreaveBodyArmour_Left_SWAT",
+            ["Base.GreaveBone_Left"] = "GreaveBone_Left",
+            ["Base.GreaveMagazine_Left"] = "GreaveMagazine_Left",
+            ["Base.GreaveScrap_Left"] = "GreaveScrap_Left",
+            ["Base.GreaveSpikeScrap_Left"] = "GreaveSpikeScrap_Left",
+            ["Base.GreaveSpike_Left"] = "GreaveSpike_Left",
+            ["Base.GreaveTire_Left"] = "GreaveTire_Left",
+            ["Base.GreaveWood_Left"] = "GreaveWood_Left",
+            ["Base.Greave_Left"] = "Greave_Left",
+        } },
+        { target = "pad_right", body = "base:shoulderpadright", owner = "VanillaGearExpanded", pad = true, models = {
+            ["VGE.Shoulderpad_R_Prison"] = "Shoulderpad_R_Prison",
+        } },
+        { target = "pad_right", body = "base:shoulderpadright", owner = "pz-vanilla", pad = true, models = {
+            ["Base.Shoulderpad_ArticulatedSpike_R"] = "Shoulderpad_ArticulatedSpike_R",
+            ["Base.Shoulderpad_Articulated_R_Metal"] = "Shoulderpad_Articulated_R_Metal",
+            ["Base.Shoulderpad_Bone_R"] = "Shoulderpad_Bone_R",
+            ["Base.Shoulderpad_Football_R"] = "Shoulderpad_Football_R",
+            ["Base.Shoulderpad_Football_Spiked_R"] = "Shoulderpad_Football_Spiked_R",
+            ["Base.Shoulderpad_MetalScrap_R"] = "Shoulderpad_MetalScrap_R",
+            ["Base.Shoulderpad_MetalSpikeScrap_R"] = "Shoulderpad_MetalSpikeScrap_R",
+            ["Base.Shoulderpad_MetalSpike_R"] = "Shoulderpad_MetalSpike_R",
+            ["Base.Shoulderpad_Metal_R"] = "Shoulderpad_Metal_R",
+            ["Base.Shoulderpad_Tire_R"] = "Shoulderpad_Tire_R",
+            ["Base.Shoulderpad_Wood_R"] = "Shoulderpad_Wood_R",
+        } },
+        { target = "bracer_right", body = "base:forearm_right", owner = "SuPrimitiveEquipment", models = {
+            ["Base.PE_SteelVambraceSpike_R"] = "VambraceSpikeScrap_Right",
+        } },
+        { target = "bracer_right", body = "base:forearm_right", owner = "VanillaGearExpanded", models = {
+            ["VGE.Vambrace_Prison_Right"] = "Vambrace_Prison_Right",
+        } },
+        { target = "bracer_right", body = "base:forearm_right", owner = "pz-vanilla", models = {
+            ["Base.VambraceBone_Right"] = "VambraceBone_Right",
+            ["Base.VambraceMagazine_Right"] = "VambraceMagazine_Right",
+            ["Base.VambraceScrap_Right"] = "VambraceScrap_Right",
+            ["Base.VambraceSpikeScrap_Right"] = "VambraceSpikeScrap_Right",
+            ["Base.VambraceSpike_Right"] = "VambraceSpike_Right",
+            ["Base.VambraceTire_Right"] = "VambraceTire_Right",
+            ["Base.VambraceWood_Right"] = "VambraceWood_Right",
+            ["Base.Vambrace_BodyArmour_Right"] = "Vambrace_BodyArmour_Right",
+            ["Base.Vambrace_BodyArmour_Right_Army"] = "Vambrace_BodyArmour_Right_Army",
+            ["Base.Vambrace_BodyArmour_Right_Civ"] = "Vambrace_BodyArmour_Right_Civ",
+            ["Base.Vambrace_BodyArmour_Right_Desert"] = "Vambrace_BodyArmour_Right_Desert",
+            ["Base.Vambrace_BodyArmour_Right_Police"] = "Vambrace_BodyArmour_Right_Police",
+            ["Base.Vambrace_BodyArmour_Right_SWAT"] = "Vambrace_BodyArmour_Right_SWAT",
+            ["Base.Vambrace_FullMetal_Right"] = "Vambrace_FullMetal_Right",
+            ["Base.Vambrace_LeatherSpike_Right"] = "Vambrace_LeatherSpike_Right",
+            ["Base.Vambrace_Leather_Right"] = "Vambrace_Leather_Right",
+            ["Base.Vambrace_Right"] = "Vambrace_Right",
+        } },
+        { target = "thigh_plate_right", body = "base:thigh_right", owner = "SuPrimitiveEquipment", models = {
+            ["Base.PE_SteelThighSpike_R"] = "ThighScrapMetalSpike_R",
+        } },
+        { target = "thigh_plate_right", body = "base:thigh_right", owner = "pz-vanilla", models = {
+            ["Base.ThighBodyArmour_R"] = "ThighBodyArmour_R",
+            ["Base.ThighBodyArmour_R_Army"] = "ThighBodyArmour_R_Army",
+            ["Base.ThighBodyArmour_R_Civ"] = "ThighBodyArmour_R_Civ",
+            ["Base.ThighBodyArmour_R_Desert"] = "ThighBodyArmour_R_Desert",
+            ["Base.ThighBodyArmour_R_Police"] = "ThighBodyArmour_R_Police",
+            ["Base.ThighBodyArmour_R_SWAT"] = "ThighBodyArmour_R_SWAT",
+            ["Base.ThighBone_R"] = "ThighBone_R",
+            ["Base.ThighMagazine_R"] = "ThighMagazine_R",
+            ["Base.ThighMetalSpike_R"] = "ThighMetalSpike_R",
+            ["Base.ThighMetal_R"] = "ThighMetal_R",
+            ["Base.ThighProtective_R"] = "ThighProtective_R",
+            ["Base.ThighScrapMetalSpike_R"] = "ThighScrapMetalSpike_R",
+            ["Base.ThighScrapMetal_R"] = "ThighScrapMetal_R",
+            ["Base.ThighTire_R"] = "ThighTire_R",
+            ["Base.ThighWood_R"] = "ThighWood_R",
+            ["Base.Thigh_ArticMetal_R"] = "Thigh_ArticMetal_R",
+        } },
+        { target = "greave_right", body = "base:calf_right", owner = "SuPrimitiveEquipment", models = {
+            ["Base.PE_SteelGreave_Right"] = "GreaveSpikeScrap_Right",
+        } },
+        { target = "greave_right", body = "base:calf_right", owner = "pz-vanilla", models = {
+            ["Base.GreaveBodyArmour_Right"] = "GreaveBodyArmour_Right",
+            ["Base.GreaveBodyArmour_Right_Army"] = "GreaveBodyArmour_Right_Army",
+            ["Base.GreaveBodyArmour_Right_Civ"] = "GreaveBodyArmour_Right_Civ",
+            ["Base.GreaveBodyArmour_Right_Desert"] = "GreaveBodyArmour_Right_Desert",
+            ["Base.GreaveBodyArmour_Right_Police"] = "GreaveBodyArmour_Right_Police",
+            ["Base.GreaveBodyArmour_Right_SWAT"] = "GreaveBodyArmour_Right_SWAT",
+            ["Base.GreaveBone_Right"] = "GreaveBone_Right",
+            ["Base.GreaveMagazine_Right"] = "GreaveMagazine_Right",
+            ["Base.GreaveScrap_Right"] = "GreaveScrap_Right",
+            ["Base.GreaveSpikeScrap_Right"] = "GreaveSpikeScrap_Right",
+            ["Base.GreaveSpike_Right"] = "GreaveSpike_Right",
+            ["Base.GreaveTire_Right"] = "GreaveTire_Right",
+            ["Base.GreaveWood_Right"] = "GreaveWood_Right",
+            ["Base.Greave_Right"] = "Greave_Right",
+        } },
+        { target = "sports_under", body = "base:sportshoulderpad", owner = "pz-vanilla", pad = true, models = {
+            ["Base.Shoulderpads_Football"] = "Shoulderpads_Football",
+            ["Base.Shoulderpads_IceHockey"] = "Shoulderpads_IceHockey",
+        } },
+        { target = "sports_over", body = "base:sportshoulderpadontop", owner = "pz-vanilla", pad = true, models = {
+            ["Base.Shoulderpads_FootballOnTop"] = "Shoulderpads_FootballOnTop",
+            ["Base.Shoulderpads_FootballOnTop_Spiked"] = "Shoulderpads_FootballOnTop_Spiked",
+            ["Base.Shoulderpads_IceHockeyOnTop"] = "Shoulderpads_IceHockeyOnTop",
+        } },
+        { target = "gauntlets", body = "base:hands", owner = "SuPrimitiveEquipment", models = {
+            ["Base.PE_SteelGloves"] = "Gloves_MetalScrapArmour",
+        } },
+        { target = "gauntlets", body = "base:hands", owner = "pz-vanilla", models = {
+            ["Base.Gloves_BoneGloves"] = "Gloves_BoneGloves",
+            ["Base.Gloves_MetalArmour"] = "Gloves_MetalArmour",
+            ["Base.Gloves_MetalScrapArmour"] = "Gloves_MetalScrapArmour",
+        } },
+    },
 }
+for _, row in ipairs(rules.armor) do
+    row.ids = {}
+    for id in pairs(row.models) do row.ids[#row.ids + 1] = id end
+    table.sort(row.ids)
+    rules.items[#rules.items + 1] = row
+end
+return rules

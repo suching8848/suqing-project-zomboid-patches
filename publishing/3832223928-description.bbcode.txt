@@ -1,0 +1,121 @@
+[h1]蘇清的补丁合集 / SuQing’s Patch Collection[/h1]
+2026.12.20-84 · 75 个可选子模组 / 75 optional modules
+[b]B42.23.0[/b] 74 项，旧手柄提示修复仅限旧版。 / 74 supported branches. Legacy Prompt Fix is for older builds.
+按需启用并订阅前置。 / Enable only what you need with its dependencies.
+
+[url=https://github.com/suching8848/suqing-project-zomboid-patches]源码仓库 / Source repository[/url]
+[h2]Xixi 高危掉落 / Xixi Loot[/h2]
+SuQingXixiHighRiskLoot_4222 1.1.0 · MP
+前置 / Requires Xixi's Weapon Pack + XixiBalanceOptions + RaccoonCityB42
+XixiBalance.Mode=5 · LootMultiplier=0 · LootAlways=false
+浣熊市、路易斯维尔各4处，归来之地加2处。每处2～4件，仅一次。
+8 sites, or 10 with HavenFall. Each rolls 2–4 items once per world.
+[h2]针剂减重与肾上腺素笔 / Stims & Adrenapen[/h2]
+Codex_StimCompatibility_4221 1.1.1 · B42.23.0
+前置 / Requires AdrenalineShot (3791221767) + TarkovCombatStims (3815980431)
+针剂、空针管和笔各重 0.01，独立笔持续 240 游戏分钟。联机待实测。
+Stims, empties and pens weigh 0.01. Separate pen lasts 240 game minutes. Live MP tests pending.
+[h2]同名物品混组菜单修复 / Mixed Stack Menu Fix[/h2]
+SuQingLuckyStrikeMenuFix_4221 0.2.0 · CleanUI 2.10.9
+修复食物和非食物同名混组时的右键报错。沿用好彩补丁 ID，军粮可选。联机实测待验。
+Fixes mixed food stacks. Same Lucky Strike ID. MRE optional. Live tests pending.
+[h2]军粮香烟 × 传奇打火机 / MRE × Legendary Lighter[/h2]
+SuQingMRELegendaryLighter_4222 0.1.0 · 42 种单支及盒装 / 42 cigarettes and packs
+在以下前置之后启用 / Load after MREfood4213 + LULB42
+[h2]界面与训练 / UI and training[/h2]
+Project Iron 0.9.0 汉化及单人训练强化。晾晒架可分别设速。Viewpoint 瞄准和模拟支持 0.1.7.2。
+Project Iron 0.9.0 CN and SP training. Separate rack speeds. Viewpoint 0.1.7.2 aim and simulation.
+离线检查通过，实机待验。 / Offline checks passed. In-game tests pending.
+[h2]弹药盒联机更新 / Multiplayer ammo boxes[/h2]
+MFS 弹盒统一与瞬开。保留原有联机装拆规则。
+MFS instant opening and consistent box sizes. MP packing rules retained.
+[h2]穿戴部位兼容 / Clothing slot compatibility[/h2]
+穿戴 1.5.0 支持吉利服分层与护肩叠穿。衣物减重 1.2.1 需裁缝台。
+Clothing 1.5.0 adds ghillie layers and shoulder pads. Weight 1.2.1 requires TerziMasasi.
+
+[h2]兼容 / Compatibility[/h2]
+[list]
+[*]Poppin’Party 0.1.0 修复第 75 首磁带及黑胶路径。New Music 磁带已实测。
+[*]Poppin’Party 0.1.0 fixes track 75 on tape and vinyl. Tape tested with New Music.
+[*]裁缝台穿戴 0.1.1 放在 TerziMasasi 后。SQTailorCorpse.Mode=4 启用，默认 1 对照。联机验证 9 具。
+[*]Tailor 0.1.1 after TerziMasasi. SQTailorCorpse.Mode=4 fixes worn slots, 1 is the default control. MP tested on 9 bodies.
+[*]VGE 胸挂归位 / VGE chest rig return
+[*]玩具模组液体提示 / Toy fluid tooltip
+[/list]
+酿酒书停用前先 RestoreOriginal 并保存。Java 更新须重新批准。晾晒架保护需 PZO b14d4982 和 ZombieBuddy 2.3.4。
+Save after RestoreOriginal before disabling Brewing 50x. Reapprove updated JARs. Rack Guard needs PZO b14d4982 and ZombieBuddy 2.3.4.
+[h2]补丁 / Modules[/h2]
+[list]
+[*]晾晒架存档保护 / Drying Rack Save Guard
+[*]少前枪械 MFS 配件适配 / GFL2 MFS Attachment Compatibility
+[*]等距投掷预览 / Isometric Throw Preview
+[*]现代枪械弹药盒统一补丁 / Modern Firearms Ammo Box Counts
+[*]单点扳机补丁 / Single-Fire Trigger
+[*]枪械升级扩展 / Firearm Upgrade Extension
+[*]能量弹匣电池快装 / Energy Magazine Quick Fill
+[*]批量操作菜单汉化 / More Batch Operation Menus Translation
+[*]REAP 护臂电子表兼容补丁 / REAP Vambrace and Digital Watch Compatibility
+[*]衣物减重 / Clothing Weight Reduction
+[*]裁缝工作台 VGE 简中补丁 / Tailor's Bench VGE Simplified Chinese Patch
+[*]裁缝工作台简中补丁 / Tailor's Bench Simplified Chinese Patch
+[*]双马尾头饰帽檐灯适配 / Koroe Headlight Compatibility
+[*]猫又岭挂画搬运修复 / Nekomata Ridge Poster Pickup Fix
+[/list]
+[h2]2026.11.30-66 更新 / Updated[/h2]
+[list]
+[*]批量转移库存刷新优化 / [B42.21] Inventory Transfer Performance (Local)
+[*]提示框与融合物品栏修复 / Tooltip and Proximity Selection Fixes
+[*]好彩香烟菜单修复 / Lucky Strike Menu Fix
+[*]CleanUI 容器拖动排序修复 / CleanUI Container Drag Fix
+[*]现代枪械强化补丁 / Modern Firearm Upgrade Patch
+[*]Live Wire × ISA 统一电网 / Live Wire × ISA Unified Grid
+[*]Live Wire × Waterpipes 水路桥接 [单人] / Live Wire and Waterpipes Bridge [SP]
+[*]LiveWire 长距离接电 [单人] / LiveWire Long Cable [SP]
+[*]Project Iron 简体中文补丁 / Project Iron Chinese Patch
+[*]蛋白饮料训练强化 [单人] / Protein Shake Training Boost [SP]
+[*]便携病毒侦测器 / Portable Virus Detector
+[/list]
+[h2]其他可选补丁 / Other modules[/h2]
+[list]
+[*]洗衣皂中文文本修复 / Washing Soap Chinese Text Fix
+[*]挂点物品分组与穿戴菜单修复 / Attached Item Grouping and Wear Menu Fix
+[*]中华菜与N&C种子提示兼容 / Chinese Cuisine and N&C Seed Tooltips
+[*]酿酒技能书50倍补丁 / Brewing Skill Books 50x Patch
+[*]Fashionoid储液提示兼容 / Fashionoid Fluid Tooltip Compatibility
+[*]MFS瞄具标签修复 / MFS Optics Tag Fix
+[*]Mustang引擎盖配方输入保护 / Mustang Hood Recipe Guard
+[*]N&C药物状态面板 / N&C Drug Status Panel
+[*]Viewpoint旧版手柄提示修复补丁 / Viewpoint Legacy Prompt Fix Patch
+[*]XFACTION进度记录保护 / XFACTION Progress Record Guard
+[*]人物菜单调整 / Character Menu Tweaks
+[*]N&C中文补丁 / N&C Chinese Translation
+[*]True 3D Items百分号提示修复 / True 3D Items Percent Tooltip Fix
+[*]XFACTION动态特性汉化 / XFACTION Dynamic Traits Chinese Translation
+[*]DAMN原版轮胎维修兼容 / DAMN Vanilla Tire Repair Compatibility
+[*]Erika家具与可选调试生成器修复 / Erika Furniture and Optional Debug Generator Fix
+[*]MFS弹药盒与弹匣显示兼容 / MFS Ammo Box and Magazine Visual Compatibility
+[*]MFS附加手电快捷键修复 / MFS Attached Flashlight Hotkey Fix
+[*]Noir枪带单人兼容 / Noir Sling Single-player Compatibility
+[*]拼音搜索与界面兼容 / Pinyin Search UI Compatibility
+[*]批量农耕菜单筛选 / Batch Farming Menu Filter
+[*]造船就地取材补丁 / Boat Crafting Nearby Materials Patch
+[*]船舱与房车房间兼容补丁 / Boat Cabin and RV Room Compatibility Patch
+[*]饵托量产补丁 / Chum Mass Production Patch
+[*]野马防护改装修复 / Mustang Protection Repair
+[*]配方材料输入修复 / Recipe Input Guard
+[*]世界对象状态保护（修复候选） / World Object State Guard (Candidate)
+[*]They Knew沙盒文本修复 / They Knew Sandbox Text Fix
+[*]True Music耳机单人兼容 / True Music Headphones Single-player Compatibility
+[*]收藏配方材料标记修复 / SuQing's Favourite Recipe Materials Fix
+[*]撬锁拓展补丁 / Crowbar Prying Expansion Patch
+[*]美沙酮增强 / Methadone Reset
+[*]皮革晾晒加速 / SuQing's Faster Leather Drying
+[*]增强消防斧耐久保险 / Trusty Fire Axe Condition Guard
+[*]现代枪械弹药重量补丁 / MFS Ammunition Weight
+[*]现代枪械弹药名称修复 / MFS Chinese Ammo Names
+[*]KNOXWAVE 音量修复 / KNOXWAVE Volume Fix
+[*]Viewpoint 模拟频率 / Viewpoint Simulation Control
+[*]擦拭修复 / 蘇清的擦拭修复
+[*]近战强化 / Melee Upgrade
+[*]瞄准增强补丁 / Viewpoint Aim Enhancement
+[/list]

@@ -55,17 +55,17 @@ local function checkProjectIron()
     end
     local info = getModInfoByID(id)
     local version = info and info.getModVersion and tostring(info:getModVersion())
-    local usesDoseStrength = version == "0.8.0"
+    local usesDoseStrength = version == "0.8.0" or version == "0.9.0"
     if (not usesDoseStrength and version ~= "0.6.0" and version ~= "0.7.0") or not info.getVersionDir then
-        return nil, "reviewed Project Iron 0.6.0, 0.7.0 or 0.8.0 required"
+        return nil, "reviewed Project Iron 0.6.0, 0.7.0, 0.8.0 or 0.9.0 required"
     end
     local dir = normalized(info:getVersionDir())
     local supplements = SweatWorkzSupps
     local ui = SweatWorkz_BoostUI
     local script = dir and dir .. "/media/lua/shared/sweatworkz_supplements.lua"
     if not dir or dir:sub(-3) ~= "/42" or not supplements or not ui
-        or not reviewed(supplements.xpBoost, script, usesDoseStrength and 57 or 46)
-        or not reviewed(supplements.boostActive, script, usesDoseStrength and 138 or 121)
+        or not reviewed(supplements.xpBoost, script, version == "0.9.0" and 98 or usesDoseStrength and 57 or 46)
+        or not reviewed(supplements.boostActive, script, version == "0.9.0" and 179 or usesDoseStrength and 138 or 121)
         or not reviewed(ui.prerender, dir .. "/media/lua/client/sweatworkz_boostui.lua", 138) then
         return nil, "unreviewed Project Iron supplement or UI hooks"
     end

@@ -1,8 +1,10 @@
-name=[B42.23.0] MFS Attached Flashlight Hotkey Fix (Local)
+name=[B42.23.0] MFS Attached Flashlight Hotkey and Tooltip Fix (Local)
+namezh=[B42.23.0] 蘇清的 MFS 枪灯快捷键与提示修复
 id=Codex_MFS_AttachedLight_Hotkey_4221
-description=Lets the normal light-source hotkey reach an attached flashlight when a held ranged weapon reports a non-switchable light. Preserves MFS automatic aiming lights, normal handheld lights, vehicle headlights and existing light handlers.
+description=Supports the updated mounted light without requiring aim. Keeps the flashlight hotkey and guards laser and battery tooltips in item previews.
+descriptionzh=适配新版枪灯常亮逻辑，保留手电快捷键、激光和电量提示的预览保护。
 require=ModernFirearmsSystem
 loadModAfter=ModernFirearmsSystem,VanillaFoodsExpanded,FixedLightOnBeltAF,Flashlight&LanternOnBeltB42
-modversion=1.0.1-rc.1
+modversion=1.0.3
 versionMin=42.23.0
 versionMax=42.23.0

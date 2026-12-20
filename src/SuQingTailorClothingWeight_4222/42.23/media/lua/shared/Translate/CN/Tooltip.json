@@ -1,1 +1,3 @@
-{"Tooltip_SQ_ClothingWeightReduction":"脱下衣物后加工。当前重量至少为 0.8 时减重一半，每件可加工一次。"}
+{
+  "Tooltip_SQ_ClothingWeightReduction": "先脱下，每件自重减半一次。普通衣物至少 0.4。清单中的护具、套装件和 REAP 不限此门槛。两款 REAP 包只减包重。"
+}

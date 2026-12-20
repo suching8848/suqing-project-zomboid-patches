@@ -1,0 +1,11 @@
+VERSION = 1,
+
+option SQTailorCorpse.Mode
+{
+    type = enum,
+    numValues = 4,
+    default = 1,
+    page = SQTailorCorpse,
+    translation = SQTailorCorpse_Mode,
+    valueTranslation = SQTailorCorpse_Mode,
+}

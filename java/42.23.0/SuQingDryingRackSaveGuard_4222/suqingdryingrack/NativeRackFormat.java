@@ -86,7 +86,12 @@ final class NativeRackFormat {
             if (entityType != 1 || x != rack.x() || y != rack.y() || z != rack.z()) continue;
             if (!healthy(parts, rack.script())) continue;
             Map<Integer, byte[]> expected = components(ByteBuffer.wrap(expectedComponents));
-            if (sameComponents(expected, parts)) result = Arrays.copyOfRange(file, start, input.position());
+            // Only a live SpriteConfig-first snapshot and a native
+            // script-first record can have a different master bit.
+            boolean offloadOrder = expectedComponents.length > 6 && expectedComponents[0] == 8
+                    && ByteBuffer.wrap(expectedComponents).getShort(5) == 3
+                    && input.get(start + META_HEADER) == 8 && input.getShort(start + META_HEADER + 5) == SCRIPT;
+            if (sameComponents(expected, parts, offloadOrder)) result = Arrays.copyOfRange(file, start, input.position());
         }
         if (input.hasRemaining()) throw new IOException("Trailing entity data");
         return result;
@@ -108,10 +113,20 @@ final class NativeRackFormat {
             && parts.containsKey(RESOURCES) && parts.containsKey(DRYING_CRAFT) && !parts.containsKey(META_TAG);
     }
 
-    private static boolean sameComponents(Map<Integer, byte[]> expected, Map<Integer, byte[]> actual) {
+    private static boolean sameComponents(Map<Integer, byte[]> expected, Map<Integer, byte[]> actual, boolean offloadOrder) {
         if (!expected.keySet().equals(actual.keySet())) return false;
         for (var entry : expected.entrySet()) {
-            if (!Arrays.equals(entry.getValue(), actual.get(entry.getKey()))) return false;
+            byte[] live = entry.getValue();
+            byte[] detached = actual.get(entry.getKey());
+            if (Arrays.equals(live, detached)) continue;
+            // B42.23 writes SpriteConfig.isMultiSquareMaster() last. An
+            // unloaded MetaEntity has no tile. Only the 1 -> 0 transition
+            // is allowed, with the same dictionary entry, version and all
+            // other component bytes. The ID, position and binding were
+            // checked independently. Never modify either payload.
+            if (!offloadOrder || entry.getKey() != 3 || live.length != 13 || detached.length != 13
+                    || live[0] != 1 || live[1] != 1 || live[12] != 1 || detached[12] != 0
+                    || !Arrays.equals(live, 0, 12, detached, 0, 12)) return false;
         }
         return true;
     }

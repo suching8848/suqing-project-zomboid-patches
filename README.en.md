@@ -2,6 +2,37 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## B42.23.0 · 2026-12-20
+
+[2026.12.20-84](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928) · [Release verification](publishing/42.23.0-3832223928.json)
+
+Updated 14 existing modules. Updated MFS lights, sights, magazine visuals, firearm upgrades and GFL2 attachments. Revised ghillie suits, armor layers, tailoring, inventory transfers, drying rack recovery and speed settings. Added Project Iron 0.9.0 support for Chinese text and training boosts. Viewpoint aim and simulation now support 0.1.7.2. Check dependencies and reapprove changed JARs before using Java modules.
+
+The same Workshop item has 75 optional modules. 74 ship a 42.23 branch. The legacy controller prompt fix stays on its previous branch. Check dependencies and enable only what you need.
+
+| Mod ID | Version | Dependencies |
+| --- | --- | --- |
+| `Codex_MFSOpticsFix_4221` | 1.0.3 | ModernFirearmsSystem |
+| `Codex_InventoryTransferPerformance_4221` | 1.3.0 | CleanUI |
+| `Codex_MFS_AmmoVisual_Compat_4221` | 1.0.3 | ModernFirearmsSystem |
+| `Codex_MFS_AttachedLight_Hotkey_4221` | 1.0.3 | ModernFirearmsSystem |
+| `SuQingClothingSlotCompat_4222` | 1.5.0 | — |
+| `SuQingDryingRackSaveGuard_4222` | 0.2.2 | ZombieBuddy, PZO b14d4982 |
+| `SuQingGFL2MFSParts_4222` | 0.1.1 | ModernFirearmsSystem, GFL2Exilium |
+| `SuQingLeatherRackSpeed_4222` | 1.1.0 | — |
+| `SuQingMFSFirearmUpgrade_4221` | 0.14.1 | ModernFirearmsSystem, Nekomata Ridge |
+| `SuQingProjectIronCN_4221` | 1.0.2-rc.5 | SweatWorkz |
+| `SuQingProteinTrainingBoost` | 1.1.1-rc.5 | VanillaFoodsExpanded |
+| `SuQingTailorClothingWeight_4222` | 1.2.1 | TerziMasasi |
+| `SuQingViewpointAimEnhancement_4222` | 0.1.2 | Viewpoint, ZombieBuddy |
+| `SuQingViewpointSimulation_4222` | 0.1.2 | Viewpoint, ZombieBuddy |
+
+Drying rack speeds range from 1× to 10×. Defaults are 2× for leather and 1× for plants. Java modules require ZombieBuddy 2.3.4. Approve changed JARs and restart. Check the compatible build if you use PZO. Multiplayer support varies by module.
+
+Verified the anonymous Steam download file by file. Offline checks passed. In-game testing is pending. Get the complete runtime from the Workshop. [Branch manifest](publishing/branches-42.23.0.json)
+
+## Earlier releases and usage notes
+
 ## B42.23.0 · 2026-12-17
 
 Workshop 2026.12.17-83 · [Verified manifest](publishing/42.23.0-3832223928.json)

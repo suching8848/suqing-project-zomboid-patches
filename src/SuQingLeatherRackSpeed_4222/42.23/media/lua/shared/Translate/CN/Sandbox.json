@@ -1,0 +1,7 @@
+{
+  "Sandbox_SuQingRackSpeed": "蘇清的晾晒加速",
+  "Sandbox_SQRS_Leather": "皮革晾晒倍率",
+  "Sandbox_SQRS_Leather_tooltip": "适用于小、中、大皮革架。1 倍为原版速度，默认 2 倍。受潮仍会暂停。",
+  "Sandbox_SQRS_Plant": "谷物和草药晾晒倍率",
+  "Sandbox_SQRS_Plant_tooltip": "适用于普通和简易植物架，包括支持的模组配方。默认 1 倍。温度和受潮仍影响进度。"
+}

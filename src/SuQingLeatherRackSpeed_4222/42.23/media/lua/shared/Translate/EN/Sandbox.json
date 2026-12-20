@@ -1,0 +1,7 @@
+{
+  "Sandbox_SuQingRackSpeed": "SuQing’s Drying Racks",
+  "Sandbox_SQRS_Leather": "Leather drying speed",
+  "Sandbox_SQRS_Leather_tooltip": "Applies to all three leather rack sizes. 1x is vanilla. Defaults to 2x. Damp batches still pause.",
+  "Sandbox_SQRS_Plant": "Grain and herb drying speed",
+  "Sandbox_SQRS_Plant_tooltip": "Applies to regular and simple plant racks, including supported mod recipes. Defaults to 1x. Temperature and moisture still affect progress."
+}

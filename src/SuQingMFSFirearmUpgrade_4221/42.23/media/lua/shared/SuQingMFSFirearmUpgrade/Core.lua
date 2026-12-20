@@ -448,6 +448,80 @@ function Core.updateActiveSight(player)
     end
 end
 
+-- Only replace an additive field if GFL2 just wrote its unmodified value
+-- (or the save already contained that value). Never compound an old bonus.
+-- Compare with float precision, then write an absolute result on either backend.
+local function merged(current, raw, delta)
+    if delta ~= 0 and math.abs(current - raw) <= 0.0000001 * math.max(1, math.abs(raw)) then
+        return raw + delta
+    end
+    return current
+end
+
+local function applyRefresh(item, t)
+    if item:getMinDamage() ~= t.lo then item:setMinDamage(t.lo) end
+    if item:getMaxDamage() ~= t.hi then item:setMaxDamage(t.hi) end
+    if item:getMaxRange() ~= t.range then item:setMaxRange(t.range) end
+    if item:getHitChance() ~= t.hit then item:setHitChance(t.hit) end
+    if item:getSoundRadius() ~= t.radius then item:setSoundRadius(t.radius) end
+    if item:getCriticalChance() ~= t.chance then item:setCriticalChance(t.chance) end
+    if item:getCriticalDamageMultiplier() ~= t.factor then item:setCriticalDamageMultiplier(t.factor) end
+    if item:getConditionLowerChance() ~= t.wear then item:setConditionLowerChance(t.wear) end
+end
+
+-- The upstream module also writes transient fields on its early-return path.
+-- Its public preview supplies the current calibration and sandbox values.
+-- Keep the exact upgrade rules, saved deltas, and legacy state checks above.
+function Core.afterGflRefresh(item, balance, attachments, bridge)
+    if not criticalHookReady or isClient() or isServer() or not isHandWeapon(item)
+        or not item:hasModData() or not item:getModData()[STATE_KEY] then return end
+    local level, state = readState(item)
+    if not state or not Core.isGfl2Firearm(item) or damageSandboxActive() then return end
+    local data = item:getModData()
+    if data.GFL2BalanceBase ~= 9 or data.GFL2BalanceMult ~= balance.damageMultiplier() then return end
+    local kind = item:getFullType()
+    local spec = balance.specs[kind]
+    if not spec or spec.melee then return end
+    local slots = attachments.sanitizeFunctionalSlots(attachments.getSlots(item), spec.cat)
+    local st = balance.previewStats(kind, data.GFL2BalanceCal, slots)
+    if not st or st.melee then return end
+    local d, r, h = 0, 0, 0
+    local parts = item:getAllWeaponParts()
+    for i = 0, parts:size() - 1 do
+        local part = parts:get(i)
+        if part then
+            d = d + (part.getDamage and part:getDamage() or 0)
+            r = r + (part.getMaxRange and part:getMaxRange() or 0)
+            h = h + (part.getHitChance and part:getHitChance() or 0)
+        end
+    end
+    local tier = tiers[level]
+    local t = {
+        lo = merged(item:getMinDamage(), math.max(0.05, st.minD + d), state.minDelta),
+        hi = merged(item:getMaxDamage(), math.max(0.05, st.maxD + d), state.maxDelta),
+        range = merged(item:getMaxRange(), math.max(1, st.rng + r), rangeBonus(state, tier)),
+        hit = merged(item:getHitChance(), math.max(1, math.min(100, math.floor(st.hit + h + 0.5))),
+            state.gfl2 and GFL2_HIT_BONUS or 0),
+        radius = noiseRadiusFor(item, level, state.gfl2) or item:getSoundRadius(),
+        wear = item:getConditionLowerChance(),
+        chance = item:getCriticalChance(),
+        factor = item:getCriticalDamageMultiplier(),
+    }
+    if tier then
+        local base = readCriticalBase(item)
+        if base then t.chance, t.factor = criticalStats(base, tier, state) end
+        t.wear = wearRollFor(item, tier)
+    end
+    if not validDamage(t.lo, t.hi) or not validBaseRange(t.range) or not validHitChance(t.hit)
+        or not validNumber(t.chance) or not validNumber(t.factor) or not validNumber(t.radius)
+        or not validHitChance(t.wear) or data[STATE_KEY] ~= state then return end
+    if bridge then
+        local ok, done = pcall(bridge.publish, item, state, t)
+        if ok and done then return end
+    end
+    if data[STATE_KEY] == state then applyRefresh(item, t) end
+end
+
 function Core.installCriticalHook()
     if criticalHookReady then return end
     local applyPartStats = AWCWF_ApplyPartStats

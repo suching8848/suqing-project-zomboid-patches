@@ -1,0 +1,10 @@
+name=SuQing's Toy Mod Fluid Tooltip Fix
+namezh=蘇清的玩具模组液体提示修复
+id=SuQingToyFluidTooltip_4223
+author=SuQing
+modversion=1.0.0
+versionMin=42.23.0
+versionMax=42.23.0
+loadModBefore=P4MySoCalledToy
+description=Fixes fluid bar hover errors while preserving model progress. Place directly before My So-Called Toy 1.8.2.
+descriptionzh=修复 My So-Called Toy 1.8.2 的液位条悬停报错，保留模型拼装进度。放在该模组正前方。

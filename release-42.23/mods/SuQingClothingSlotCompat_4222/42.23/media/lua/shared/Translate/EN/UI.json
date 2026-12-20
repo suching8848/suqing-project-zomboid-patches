@@ -40,5 +40,21 @@
   "UI_ClothingType_suqingwear:choker": "Decorative choker",
   "UI_ClothingType_suqingwear:wardrobe_coat": "Wardrobe long coat",
   "UI_ClothingType_suqingwear:wardrobe_jacket": "Wardrobe bulky jacket",
-  "UI_ClothingType_suqingwear:wardrobe_hood": "Wardrobe hooded jacket"
+  "UI_ClothingType_suqingwear:wardrobe_hood": "Wardrobe hooded jacket",
+  "UI_ClothingType_suqingwear:reap_cuirass": "REAP chest armor",
+  "UI_ClothingType_suqingwear:white_heart": "Little Devil coat (White Heart)",
+  "UI_ClothingType_suqingwear:plate": "Outer cuirass",
+  "UI_ClothingType_suqingwear:pad_left": "Left shoulder pad",
+  "UI_ClothingType_suqingwear:bracer_left": "Left outer bracer",
+  "UI_ClothingType_suqingwear:thigh_plate_left": "Left thigh armor",
+  "UI_ClothingType_suqingwear:greave_left": "Left greave",
+  "UI_ClothingType_suqingwear:pad_right": "Right shoulder pad",
+  "UI_ClothingType_suqingwear:bracer_right": "Right outer bracer",
+  "UI_ClothingType_suqingwear:thigh_plate_right": "Right thigh armor",
+  "UI_ClothingType_suqingwear:greave_right": "Right greave",
+  "UI_ClothingType_suqingwear:sports_under": "Sports pads underneath",
+  "UI_ClothingType_suqingwear:sports_over": "Sports pads on top",
+  "UI_ClothingType_suqingwear:gauntlets": "Outer gauntlets",
+  "UI_ClothingType_suqingwear:ghillie_top": "Ghillie top",
+  "UI_ClothingType_suqingwear:ghillie_trousers": "Ghillie trousers"
 }

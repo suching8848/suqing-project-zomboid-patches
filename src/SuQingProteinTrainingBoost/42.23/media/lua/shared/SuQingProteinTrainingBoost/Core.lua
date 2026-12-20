@@ -2,7 +2,7 @@
 SuQingProteinTrainingBoost = SuQingProteinTrainingBoost or {}
 local B = SuQingProteinTrainingBoost
 
-B.VERSION = "1.1.1-rc.4"
+B.VERSION = "1.1.1-rc.5"
 B.MULTIPLIER = 10
 B.DOSE_LITRES = 0.5
 B.MAX_HOURS = 3

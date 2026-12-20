@@ -1,0 +1,24 @@
+module Tsarcraft
+{
+    sound CassettePPP75
+    {
+        category = True Music,
+        master = Ambient,
+        clip
+        {
+            file = media/yourMusic/TCBoombox/PPP75.ogg,
+            distanceMax = 100,
+        }
+    }
+
+    sound VinylPPP75
+    {
+        category = True Music,
+        master = Ambient,
+        clip
+        {
+            file = media/yourMusic/TCVinylplayer/PPP75.ogg,
+            distanceMax = 100,
+        }
+    }
+}
