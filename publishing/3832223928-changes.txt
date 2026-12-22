@@ -1,4 +1,4 @@
-2026.12.20-84 · B42.23.0
-更新 14 个已有子模组。适配 MFS 枪灯、瞄具和弹匣显示，保留少前强化和配件。更新吉利服及护具叠穿、裁缝减重、物品转移、晾晒架保护与分项速度、Project Iron 0.9.0 汉化和训练强化。Viewpoint 瞄准及模拟支持 0.1.7.2。使用 Java 组件前请核对版本并重新批准对应 JAR。
-Updated 14 existing modules. Updated MFS lights, sights, magazine visuals, firearm upgrades and GFL2 attachments. Revised ghillie suits, armor layers, tailoring, inventory transfers, drying rack recovery and speed settings. Added Project Iron 0.9.0 support for Chinese text and training boosts. Viewpoint aim and simulation now support 0.1.7.2. Check dependencies and reapprove changed JARs before using Java modules.
-离线检查通过，实机待验。 / Offline checks passed. In-game testing pending.
+2026.12.23-85 · B42.23.0
+8 项兼容更新。CleanUI 2.11.0 下保留融合物品栏选区，修复混合堆叠右键和滚动侧栏拖放，适配批量转移。转移、晾晒架保护和 MFS 升级刷新适配 PZO c6429016-dirty。瞄准与模拟支持 Viewpoint 0.1.7.2 最新热修（2acbefd1）。更新 Java 组件后请按加载器提示重新批准。
+Eight compatibility updates. CleanUI 2.11.0 keeps inventory selections and handles mixed stacks, scrolled container lists and batch transfers. Transfer, rack protection and MFS upgrade refresh support PZO c6429016-dirty. Aim and simulation support the Viewpoint 0.1.7.2 hotfix (2acbefd1). Review and approve updated JARs in the loader.
+离线验证通过，游戏内待验。 / Offline checks passed. In-game testing pending.

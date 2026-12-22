@@ -1,5 +1,15 @@
 # 蘇清的 CleanUI 容器拖动排序修复 / SuQing's CleanUI Container Drag Fix
 
+## B42.23.0 · 2026-12-23
+
+SuQingCleanUIContainerDrag_4222 · 1.0.4 · [创意工坊 / Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928)
+
+按侧栏滚动距离校正容器按钮的插入位置。
+
+Account for sidebar scrolling when reordering container buttons.
+
+## 历史说明 / Earlier notes
+
 **1.0.2 · 2026-11-30**
 
 CleanUI 2.10.8 侧栏滚动后拖排 适用范围与依赖按本版 mod.info。游戏内验收按各项记录。

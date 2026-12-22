@@ -42,13 +42,13 @@ public final class Main {
     static boolean verified(Path clean) throws Exception {
         var build=new Properties();
         try(var stream=Files.newInputStream(Path.of("pzopt/build-info.properties"))) {build.load(stream);}
-        return "b14d4982".equals(build.getProperty("commit")) && "bda9fe80f6".equals(build.getProperty("revision"))
+        return "c6429016-dirty".equals(build.getProperty("commit")) && "bda9fe80f6".equals(build.getProperty("revision"))
             && GAME.equals(build.getProperty("jar.sha256")) && GAME.equals(hash(Path.of("projectzomboid.jar")))
             && BUDDY.equals(hash(Path.of(Loader.class.getProtectionDomain().getCodeSource().getLocation().toURI())))
-            && "284102e8622395acf3591f282e7dbfe698f0dfed39179d8e3916b330e6e819f4".equals(hash(Path.of("pzopt/agent/pzopt-agent.jar")))
+            && "415435fcc1ac2addc7e9f8f87f8333c91d86985a9fda41a16cf97b7b45c98a15".equals(hash(Path.of("pzopt/agent/pzopt-agent.jar")))
             && "420b03816a155a3ba0ce6b8a41d2b1fcac7be6cbcf0c0fe6048c4e556a82d883".equals(hash(Path.of("media/lua/shared/luautils.lua")))
             && "7a6a92a82a82e12bd332c1a2152f9d9528ad0e8cb2895c372cec3243f3dae0f4".equals(hash(clean.resolve("ISInventoryPane.lua")))
-            && "3351c7150204c10f0dd6a504c2e236af759e0df607dcdd71b7ba9dc6a0d0ffd3".equals(hash(clean.resolve("ISInventoryPage.lua")));
+            && "b2dd65a72eaa7dcad29c3ca4bbbaabd0f5feda744cf89d867a2876120fbe655a".equals(hash(clean.resolve("ISInventoryPage.lua")));
     }
 
     static boolean local() {
@@ -76,7 +76,7 @@ public final class Main {
                 var ui=ChooseGameInfo.getModDetails("CleanUI");
                 var me=ChooseGameInfo.getModDetails(ID);
                 if (ui==null || me==null || !"1.3.0".equals(me.getModVersion())
-                        || !"2.10.10".equals(ui.getModVersion())
+                        || !"2.11.0".equals(ui.getModVersion())
                         || !verified(Path.of(ui.getVersionDir(),"media/lua/client/ISUI")))
                     throw new IllegalStateException("unverified PZO, game, CleanUI or local patch");
                 owner=Thread.currentThread();

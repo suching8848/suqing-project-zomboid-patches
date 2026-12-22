@@ -27,8 +27,8 @@ final class Compatibility {
             }
             boolean supported = "42.23.0".equals(Core.getInstance().getVersionNumber())
                 && "bda9fe80f6".equals(Core.getGitRevisionString())
-                && Core.getGitRevisionString().equals(p.getProperty("revision")) && "b14d4982".equals(p.getProperty("commit"))
-                && HexFormat.of().formatHex(RackJournal.digest(Files.readAllBytes(Path.of("pzopt", "agent", "pzopt-agent.jar")))).equals("284102e8622395acf3591f282e7dbfe698f0dfed39179d8e3916b330e6e819f4")
+                && Core.getGitRevisionString().equals(p.getProperty("revision")) && "c6429016-dirty".equals(p.getProperty("commit"))
+                && HexFormat.of().formatHex(RackJournal.digest(Files.readAllBytes(Path.of("pzopt", "agent", "pzopt-agent.jar")))).equals("415435fcc1ac2addc7e9f8f87f8333c91d86985a9fda41a16cf97b7b45c98a15")
                 && matchesOverride("zombie/iso/IsoChunk.class", "36ee3f63025e4a0ca2058e38e442b63e277d1f81287d7cf2c92179d6c2a59f27")
                 && matchesOverride("zombie/iso/IsoObject.class", "32d8aac07dfec95844278b83a55ae0b4239e6631ac1f45c1120491f4cf969dbe")
                 && matches("zombie/entity/GameEntityManager.class", "0ec91abcd0a14eebb17e1016213c450c9ccc416e94cf739d22bea26f0b68e6eb")
@@ -39,7 +39,7 @@ final class Compatibility {
                 && matches("zombie/entity/components/spriteconfig/SpriteConfig.class", "85ca8274f4e97732da6d43dce9204bac247c9f3facb09511dc728a029c9e6a1b")
                 && matches("zombie/entity/MetaEntity.class", "266a8978556ce2b47e38b72eb40dca8443e2169da19eb2d6d84dc6827a653a5f")
                 && matches("zombie/entity/meta/MetaTagComponent.class", "ea8e7386b1a3708f1732a12f0e12b26d0b0e999a875d86eaf07d122e4eec9289");
-            System.out.println("[SuQingRackSaveGuard] " + (supported ? "verified 42.23.0 / PZO b14d4982 profile" : "unsupported game/PZO profile"));
+            System.out.println("[SuQingRackSaveGuard] " + (supported ? "verified 42.23.0 / PZO c6429016-dirty profile" : "unsupported game/PZO profile"));
             return supported;
         } catch (Exception | LinkageError failure) {
             System.err.println("[SuQingRackSaveGuard] profile check failed: " + failure);

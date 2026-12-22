@@ -1,4 +1,4 @@
--- Simplified Chinese settings localization 1.3.0 for PZ Optimization fad57862 and f0bca707 / B42.22.2.
+-- Simplified Chinese settings for PZ Optimization c6429016-dirty / B42.23.0.
 -- Display data only. Never writes settings, changes choices or starts tools.
 CodexPZOptCN = CodexPZOptCN or {}
 local CN = CodexPZOptCN
@@ -1949,13 +1949,9 @@ CN.labels["groundTracksPersist"]=CN.strings["u154_69"]
 CN.strings["u154_70"]=CN.makeUnicode("5730 8868 75d5 8ff9 ff1a 6de1 5316 5929 6570")
 CN.labels["groundTracksDays"]=CN.strings["u154_70"]
 CN.strings["u154_71"]=CN.makeUnicode("7acb 4f53 8349 53f6")
-CN.labels["grassBlades"]=CN.strings["u154_71"]
 CN.strings["u154_72"]=CN.makeUnicode("7acb 4f53 8349 53f6 ff1a 8ddd 79bb ff08 683c ff09")
-CN.labels["grassBladeRadius"]=CN.strings["u154_72"]
 CN.strings["u154_73"]=CN.makeUnicode("7acb 4f53 8349 53f6 ff1a 5bc6 5ea6 ff08 25 ff09")
-CN.labels["grassBladeDensityPct"]=CN.strings["u154_73"]
 CN.strings["u154_74"]=CN.makeUnicode("7acb 4f53 8349 53f6 ff1a 6295 5c04 624b 7535 9634 5f71")
-CN.labels["grassBladeTorchShadows"]=CN.strings["u154_74"]
 CN.strings["u154_75"]=CN.makeUnicode("4f53 7d20 5149 7167 ff1a 6df1 5904 5ba4 5185 6700 4f4e 65e5 5149 ff08 25 ff09")
 CN.labels["voxelLightSkyFloorPct"]=CN.strings["u154_75"]
 CN.strings["u154_76"]=CN.makeUnicode("4f53 7d20 5149 7167 ff1a 5ba4 5185 65e5 5149 4f20 64ad 8ddd 79bb ff08 25 ff09")
@@ -2113,7 +2109,6 @@ CN.tips["luaLoadStream"]=CN.strings["u154_151"]
 CN.strings["u154_152"]=CN.makeUnicode("65b0 589e 6301 4e45 5730 8868 75d5 8ff9 6548 679c ff0c 8986 76d6 8f66 8f86 3001 811a 6b65 7b49 75d5 8ff9 3002 53d7 753b 8d28 589e 5f3a 603b 5f00 5173 53ca 5404 5b50 9879 63a7 5236 ff1b 6c49 5316 4e0d 4f1a 81ea 52a8 5f00 542f 3002")
 CN.tips["groundTracks"]=CN.strings["u154_152"]
 CN.strings["u154_153"]=CN.makeUnicode("4ee5 72ec 7acb 8349 53f6 6a21 578b 589e 5f3a 8fd1 5904 8349 5730 ff0c 589e 52a0 7ed8 5236 5f00 9500 3002 8ddd 79bb 4e0e 5bc6 5ea6 7531 539f 8bbe 7f6e 63a7 5236 ff1b 6c49 5316 4e0d 6539 53d8 753b 8d28 6216 6570 503c 3002")
-CN.tips["grassBlades"]=CN.strings["u154_153"]
 
 CN.presetByTitle = {
     ["Recommended (every optimization on)"] = CN.presets[1],
@@ -2231,6 +2226,374 @@ function CN.richText(s, width, font)
     return table.concat(out)
 end
 
+-- Translations for 42.23.0. Keep original option IDs and defaults.
+CN.labels["tileRecordParallel"]=CN.makeUnicode("5728 5176 4ed6 6838 5fc3 8bb0 5f55 534a 900f 660e 5730 5757")
+CN.labels["animalLosSnapshot"]=CN.makeUnicode("52a8 7269 89c6 91ce 6bcf 5e27 5171 7528 4e00 4efd 4e27 5c38 548c 73a9 5bb6 5217 8868")
+CN.labels["batchJoinWake"]=CN.makeUnicode("5de5 4f5c 6279 6b21 7ed3 675f 65f6 7acb 5373 5524 9192 4e3b 7ebf 7a0b")
+CN.labels["waitTimerSlackNs"]=CN.makeUnicode("77ed 6682 7b49 5f85 7684 8ba1 65f6 5bb9 5dee ff08 7eb3 79d2 ff09")
+CN.labels["luaSilentCombined"]=CN.makeUnicode("34 32 2e 32 33 20 65e0 76d1 542c 5668 65f6 8df3 8fc7 4e27 5c38 20 4c 75 61 20 4e8b 4ef6")
+CN.labels["zombieOffscreenMin"]=CN.makeUnicode("964d 4f4e 5c4f 5e55 5916 4e27 5c38 7684 66f4 65b0 9891 7387")
+CN.labels["zombieOffscreenTier"]=CN.makeUnicode("5c4f 5e55 5916 4e27 5c38 7684 66f4 65b0 6863 4f4d")
+CN.labels["zombieGroupTick"]=CN.makeUnicode("4f4e 9891 66f4 65b0 65f6 4fdd 7559 95f2 7f6e 4e27 5c38 7684 7fa4 4f53 79fb 52a8")
+CN.labels["simRateHz"]=CN.makeUnicode("56fa 5b9a 6a21 62df 6b65 957f")
+CN.labels["simInterp"]=CN.makeUnicode("5e73 6ed1 6a21 62df 6b65 4e4b 95f4 7684 79fb 52a8")
+CN.labels["simLockFps"]=CN.makeUnicode("5e27 7387 4e0a 9650 8ddf 968f 6a21 62df 9891 7387")
+CN.labels["simStepNominal"]=CN.makeUnicode("4f7f 7528 7cbe 786e 7684 6a21 62df 6b65 957f")
+CN.labels["waitWake"]=CN.makeUnicode("6bcf 6b21 7b49 5f85 90fd 5524 9192 5de5 4f5c 7ebf 7a0b")
+CN.labels["batchInline"]=CN.makeUnicode("5c0f 6279 91cf 4efb 52a1 4ea4 7531 4e3b 7ebf 7a0b 6267 884c")
+CN.labels["batchInlineUs"]=CN.makeUnicode("4e3b 7ebf 7a0b 6267 884c 7684 5c0f 6279 91cf 8017 65f6 4e0a 9650 ff08 5fae 79d2 ff09")
+CN.labels["batchInlineTasks"]=CN.makeUnicode("4e3b 7ebf 7a0b 76f4 63a5 5904 7406 7684 4efb 52a1 6570 4e0a 9650")
+CN.labels["batchInlineAsync"]=CN.makeUnicode("63d0 524d 542f 52a8 7684 5c0f 6279 91cf 4e5f 7531 4e3b 7ebf 7a0b 6267 884c")
+CN.labels["batchWakeDirect"]=CN.makeUnicode("6bcf 6b21 5524 9192 4e24 4e2a 5de5 4f5c 7ebf 7a0b")
+CN.labels["zombieLadder"]=CN.makeUnicode("4e27 5c38 5206 7ea7 66f4 65b0")
+CN.labels["zombieLadderTargetFps"]=CN.makeUnicode("4e0d 9650 5e27 65f6 7684 76ee 6807 5e27 7387")
+CN.labels["zombieLadderNear"]=CN.makeUnicode("4e27 5c38 8fd1 8ddd 79bb 8303 56f4 ff08 683c ff09")
+CN.labels["zombieLadderMaxDrop"]=CN.makeUnicode("6700 591a 964d 4f4e 7684 66f4 65b0 6863 6570")
+CN.labels["zombieTierLatch"]=CN.makeUnicode("5207 6362 4e27 5c38 66f4 65b0 9891 7387 65f6 907f 514d 8df3 5e27")
+CN.labels["zombieRateFloor"]=CN.makeUnicode("9650 5236 5df2 7ed8 5236 4e27 5c38 7684 6700 4f4e 66f4 65b0 9891 7387")
+CN.labels["zombieRateFloorHz"]=CN.makeUnicode("5df2 7ed8 5236 4e27 5c38 7684 6700 4f4e 66f4 65b0 9891 7387 ff08 8d6b 5179 ff09")
+CN.labels["zombieSeparateScale"]=CN.makeUnicode("4f4e 9891 66f4 65b0 65f6 4fdd 6301 4e27 5c38 95f4 7684 5206 79bb 901f 5ea6")
+CN.labels["animalLosSnapshotExact"]=CN.makeUnicode("89c6 91ce 5bf9 8c61 53d8 5316 65f6 91cd 5efa 52a8 7269 89c6 91ce 5feb 7167")
+CN.labels["mapCellFast"]=CN.makeUnicode("5730 56fe 76f4 63a5 8bfb 53d6 63a2 7d22 6807 8bb0")
+CN.labels["luaJitContain"]=CN.makeUnicode("7f16 8bd1 540e 7684 20 4c 75 61 20 51fd 6570 51fa 9519 65f6 6062 590d 89e3 91ca 6267 884c")
+CN.labels["compositeCull"]=CN.makeUnicode("5408 6210 533a 5757 56fe 50cf 65f6 8df3 8fc7 7a7a 767d 533a 57df")
+CN.labels["ringSharedIndex"]=CN.makeUnicode("7cbe 7075 7f13 51b2 533a 5171 7528 7d22 5f15")
+CN.labels["glNoError"]=CN.makeUnicode("8df3 8fc7 663e 5361 9a71 52a8 7684 9519 8bef 68c0 67e5")
+CN.labels["programCache"]=CN.makeUnicode("5728 78c1 76d8 7f13 5b58 5df2 94fe 63a5 7684 7740 8272 5668 7a0b 5e8f")
+CN.labels["shaderParallelCompile"]=CN.makeUnicode("7528 591a 4e2a 7ebf 7a0b 5e76 884c 7f16 8bd1 7740 8272 5668")
+CN.labels["farLod"]=CN.makeUnicode("62c9 8fdc 89c6 89d2 65f6 7f29 5c0f 533a 5757 56fe 50cf")
+CN.labels["farLodZoomPct"]=CN.makeUnicode("5f00 59cb 964d 4f4e 7ec6 8282 7684 7f29 653e 503c ff08 4e58 4ee5 20 31 30 30 ff09")
+CN.labels["farLodMaxShift"]=CN.makeUnicode("56fe 50cf 5c3a 5bf8 6700 591a 51cf 534a 51e0 6b21")
+CN.labels["farLodConvert"]=CN.makeUnicode("7f29 5c0f 5df2 70d8 7119 7684 533a 5757 56fe 50cf")
+CN.labels["farLodMakePerFrame"]=CN.makeUnicode("6bcf 5e27 65b0 5efa 7684 533a 5757 56fe 50cf 7ec4 6570")
+CN.labels["farLodLodBias"]=CN.makeUnicode("8fdc 666f 5730 5757 4ecd 6309 539f 59cb 7ec6 8282 53d6 6837")
+CN.labels["farLodTexelCentre"]=CN.makeUnicode("8fdc 666f 7eb9 7d20 4e0e 5730 5757 5bf9 9f50")
+CN.labels["farLodPoolMax"]=CN.makeUnicode("4fdd 7559 7684 7a7a 95f2 8fdc 666f 56fe 50cf 7ec4 6570")
+CN.labels["lodImpostors"]=CN.makeUnicode("7f3a 5931 533a 5757 56fe 50cf 65f6 4f7f 7528 66ff 4ee3 56fe")
+CN.labels["lodImpostorPx"]=CN.makeUnicode("66ff 4ee3 56fe 5c3a 5bf8")
+CN.labels["lodMemMax"]=CN.makeUnicode("663e 5b58 4e2d 4fdd 7559 7684 66ff 4ee3 56fe 6570 91cf")
+CN.labels["lodCapturePerFrame"]=CN.makeUnicode("6bcf 5e27 590d 5236 7684 66ff 4ee3 56fe 6570 91cf")
+CN.labels["lodLoadsInFlight"]=CN.makeUnicode("540c 65f6 8bfb 53d6 7684 66ff 4ee3 56fe 6570 91cf")
+CN.labels["lodDisk"]=CN.makeUnicode("5728 78c1 76d8 4fdd 5b58 66ff 4ee3 56fe")
+CN.labels["lodDiskMb"]=CN.makeUnicode("66ff 4ee3 56fe 78c1 76d8 7f13 5b58 4e0a 9650 ff08 4d 42 ff09")
+CN.labels["lodWriteDelayMs"]=CN.makeUnicode("5199 5165 66ff 4ee3 56fe 524d 7b49 5f85 7684 65f6 95f4 ff08 6beb 79d2 ff09")
+CN.labels["lodWritesPerFrame"]=CN.makeUnicode("6bcf 5e27 4e3a 78c1 76d8 5199 5165 56de 8bfb 7684 6b21 6570")
+CN.labels["lodRelight"]=CN.makeUnicode("66ff 4ee3 56fe 5149 7167 968f 65f6 95f4 53d8 5316")
+CN.labels["lodBeyond"]=CN.makeUnicode("5728 5df2 52a0 8f7d 533a 57df 4e4b 5916 4f7f 7528 66ff 4ee3 56fe")
+CN.labels["bakeAheadMs"]=CN.makeUnicode("6309 9884 8ba1 5230 8fbe 4f4d 7f6e 5b89 6392 533a 5757 70d8 7119")
+CN.labels["visSquareCull"]=CN.makeUnicode("8df3 8fc7 89c6 91ce 5916 65b9 683c 4e2d 7684 7269 54c1 548c 5c38 4f53")
+CN.labels["visItemMinPx"]=CN.makeUnicode("5ffd 7565 753b 9762 4e2d 8fc7 5c0f 7684 5730 9762 7269 54c1")
+CN.labels["visTreeCull"]=CN.makeUnicode("8df3 8fc7 88ab 5176 4ed6 6811 6728 906e 6321 7684 5df2 70d8 7119 6811 6728")
+CN.labels["handoffBudgetPct"]=CN.makeUnicode("6bcf 5e27 5206 914d 7ed9 533a 5757 4ea4 63a5 7684 65f6 95f4 5360 6bd4")
+CN.labels["handoffBudgetMinUs"]=CN.makeUnicode("533a 5757 4ea4 63a5 7684 6700 4f4e 65f6 95f4 9884 7b97 ff08 5fae 79d2 ff09")
+CN.labels["handoffPreSplit"]=CN.makeUnicode("8fb9 754c 91cd 7b97 540e 62c6 5206 533a 5757 4ea4 63a5")
+CN.labels["handoffMidSplit"]=CN.makeUnicode("533a 5757 4ea4 63a5 7684 4e2d 95f4 9636 6bb5 6bcf 5e27 6267 884c 4e00 6b65")
+CN.labels["handoffChunkRand"]=CN.makeUnicode("533a 5757 4ea4 63a5 4f7f 7528 72ec 7acb 968f 673a 6570")
+CN.labels["genSkipLater"]=CN.makeUnicode("53ea 751f 6210 8bf7 6c42 7684 65b0 533a 5757")
+CN.labels["genNoiseMemo"]=CN.makeUnicode("6bcf 4e2a 533a 5757 53ea 8ba1 7b97 4e00 6b21 751f 6001 566a 58f0")
+CN.labels["genRegexCache"]=CN.makeUnicode("9884 5148 7f16 8bd1 4fdd 62a4 533a 5339 914d 89c4 5219")
+CN.labels["genNoiseGpu"]=CN.makeUnicode("663e 5361 9884 8ba1 7b97 751f 6001 566a 58f0")
+CN.labels["genNoiseAheadCpu"]=CN.makeUnicode("5904 7406 5668 540e 53f0 9884 8ba1 7b97 751f 6001 566a 58f0")
+CN.labels["genFastSimplex"]=CN.makeUnicode("52a0 5feb 5355 7eaf 5f62 566a 58f0 8ba1 7b97")
+CN.labels["lightingRelitFarBudget"]=CN.makeUnicode("6bcf 8f6e 91cd 65b0 53d1 9001 7684 8fdc 5904 5149 7167 533a 5757 6570")
+CN.labels["lightingRelitNearChunks"]=CN.makeUnicode("89c6 4e3a 8fd1 5904 7684 5149 7167 8303 56f4 ff08 533a 5757 ff09")
+CN.labels["checkLightsSet"]=CN.makeUnicode("4f7f 7528 96c6 5408 68c0 67e5 706f 5177")
+CN.labels["visSplashCull"]=CN.makeUnicode("8df3 8fc7 89c6 91ce 5916 7684 96e8 6ef4 6c34 82b1")
+CN.labels["visSplashBatch"]=CN.makeUnicode("6279 91cf 7ed8 5236 96e8 6ef4 6c34 82b1")
+CN.labels["visSplashIdle"]=CN.makeUnicode("65e0 96e8 65f6 6682 505c 68c0 67e5 6c34 82b1")
+CN.labels["ferriteKeyframeShare"]=CN.makeUnicode("5171 4eab 52a8 753b 5173 952e 5e27")
+CN.labels["ferriteSlotKeys"]=CN.makeUnicode("6bcf 4e2a 52a8 753b 53d8 91cf 5171 7528 4e00 4efd 540d 79f0")
+CN.labels["allocStreams"]=CN.makeUnicode("4f7f 7528 5faa 73af 51cf 5c11 6d41 5bf9 8c61 5206 914d")
+CN.labels["allocBoxing"]=CN.makeUnicode("51cf 5c11 6570 5b57 88c5 7bb1")
+CN.labels["allocStrings"]=CN.makeUnicode("51cf 5c11 4e34 65f6 5b57 7b26 4e32")
+CN.labels["allocScratch"]=CN.makeUnicode("590d 7528 4e34 65f6 5bf9 8c61")
+CN.labels["allocItemWeight"]=CN.makeUnicode("7f13 5b58 914d 65b9 6750 6599 91cd 91cf")
+CN.labels["allocOwn"]=CN.makeUnicode("51cf 5c11 20 50 5a 4f 20 81ea 8eab 7684 5185 5b58 5206 914d")
+CN.labels["profilerOffSkip"]=CN.makeUnicode("6027 80fd 5206 6790 5173 95ed 65f6 8df3 8fc7 63a2 9488")
+CN.labels["actionEvalChange"]=CN.makeUnicode("4e27 5c38 51b3 7b56 590d 7528 672a 53d8 5316 7684 7ed3 679c")
+CN.labels["boneMathFast"]=CN.makeUnicode("4e00 6b21 590d 5236 9aa8 9abc 77e9 9635")
+CN.labels["unseenNoDraw"]=CN.makeUnicode("4e0d 7ed8 5236 89c6 91ce 5916 7684 4e27 5c38")
+CN.labels["unseenNoBones"]=CN.makeUnicode("8df3 8fc7 89c6 91ce 5916 4e27 5c38 7684 9aa8 9abc 8ba1 7b97")
+CN.labels["zombieUnseenMin"]=CN.makeUnicode("964d 4f4e 4e0d 53ef 89c1 4e27 5c38 7684 66f4 65b0 9891 7387")
+CN.labels["zombieUnseenTier"]=CN.makeUnicode("4e0d 53ef 89c1 4e27 5c38 7684 66f4 65b0 6863 4f4d")
+CN.ui["Shared data, fewer allocations"]=CN.makeUnicode("5171 4eab 6570 636e 4e0e 5185 5b58 5206 914d")
+CN.ui["Less to draw"]=CN.makeUnicode("51cf 5c11 7ed8 5236 91cf")
+CN.ui["Drawing on other cores"]=CN.makeUnicode("591a 6838 7ed8 5236")
+CN.ui["Chunk composite"]=CN.makeUnicode("533a 5757 56fe 50cf 5408 6210")
+CN.ui["Simulation rate"]=CN.makeUnicode("6a21 62df 9891 7387")
+CN.ui["New areas (first visit)"]=CN.makeUnicode("65b0 533a 57df 9996 6b21 751f 6210")
+CN.ui["Graphics driver"]=CN.makeUnicode("663e 5361 9a71 52a8")
+CN.ui["Far zoom"]=CN.makeUnicode("8fdc 666f 7ec6 8282")
+CN.ui["Stand-ins for missing chunks"]=CN.makeUnicode("7f3a 5931 533a 5757 7684 66ff 4ee3 56fe")
+
+-- 4ac50dc2 additions. Only translate displayed values.
+local patchNotes = {}
+local patchWhy = {}
+CN.labels.zombieCameraCull = CN.makeUnicode("8df3 8fc7 88ab 5efa 7b51 5b8c 5168 906e 6321 7684 4e27 5c38")
+CN.tips.zombieCameraCull = CN.makeUnicode("7528 533a 5757 6df1 5ea6 5224 65ad 5c4b 9876 3001 697c 677f 6216 9ad8 5899 662f 5426 5b8c 5168 6321 4f4f 4e27 5c38 ff0c 5b8c 5168 906e 6321 65f6 8df3 8fc7 6a21 578b 7ed8 5236 3002 5efa 7b51 53d8 5316 65f6 7167 5e38 7ed8 5236 3002 542f 7528 53cd 5c04 3001 592a 9633 9634 5f71 3001 955c 5b50 3001 906e 6321 8f6e 5ed3 3001 690d 88ab 6446 52a8 3001 7cbe 7075 6ee4 955c 6216 8fdc 666f 7f29 5c0f 533a 5757 56fe 50cf 65f6 81ea 52a8 505c 7528 3002 5206 5c4f 548c 20 4d 61 63 20 4e0d 652f 6301 3002 4f5c 8005 5728 8def 6613 65af 7ef4 5c14 5c38 7fa4 4e2d 672a 6d4b 51fa 660e 663e 6536 76ca 3002")
+patchWhy.zombieCameraCull = {["cpu"]=CN.makeUnicode("5de5 4f5c 7ebf 7a0b 5bf9 6bcf 53ea 4e27 5c38 505a 5c11 91cf 6bd4 8f83 ff0c 7701 53bb 88ab 906e 6321 6a21 578b 7684 706f 5149 548c 76f8 673a 6570 636e 51c6 5907 3002"),["render"]=CN.makeUnicode("8df3 8fc7 88ab 906e 6321 7684 6a21 578b ff0c 65b0 70d8 7119 7684 7eb9 7406 9700 505a 4e00 6b21 6df1 5ea6 8ba1 7b97 3002"),["gpu"]=CN.makeUnicode("8df3 8fc7 9690 85cf 6a21 578b 7684 7ed8 5236 ff0c 6bcf 5f20 65b0 533a 5757 7eb9 7406 9700 8bfb 4e00 6b21 6df1 5ea6 3002")}
+CN.labels.zombieCameraCullBudget = CN.makeUnicode("6bcf 5e27 68c0 67e5 7684 906e 6321 7eb9 7406 6570")
+CN.tips.zombieCameraCullBudget = CN.makeUnicode("6bcf 5e27 5904 7406 591a 5c11 5f20 65b0 70d8 7119 7684 533a 5757 6df1 5ea6 7eb9 7406 3002 6570 503c 8d8a 5927 ff0c 5efa 7b51 53d8 5316 540e 8d8a 5feb 751f 6548 ff0c 8ba1 7b97 91cf 4e5f 8d8a 5927 3002")
+patchNotes.zombieCameraCullBudget = {["4"]=CN.makeUnicode("34 ff08 9ed8 8ba4 ff09")}
+CN.labels.zombieCameraCullMarginPx = CN.makeUnicode("906e 6321 5224 5b9a 7684 5b89 5168 8fb9 8ddd")
+CN.tips.zombieCameraCullMarginPx = CN.makeUnicode("5728 4e27 5c38 5468 56f4 9884 7559 4e16 754c 50cf 7d20 ff0c 51cf 5c11 955c 5934 548c 8d85 5206 8fa8 7387 6296 52a8 5f15 53d1 7684 8bef 5224 3002 6570 503c 8d8a 5927 ff0c 8df3 8fc7 7ed8 5236 7684 4e27 5c38 8d8a 5c11 3002")
+patchNotes.zombieCameraCullMarginPx = {["12"]=CN.makeUnicode("31 32 20 50cf 7d20 ff08 9ed8 8ba4 ff09"),["8"]=CN.makeUnicode("38 20 50cf 7d20"),["16"]=CN.makeUnicode("31 36 20 50cf 7d20"),["24"]=CN.makeUnicode("32 34 20 50cf 7d20")}
+CN.labels.focusEvents = CN.makeUnicode("901a 8fc7 4e8b 4ef6 68c0 6d4b 7a97 53e3 7126 70b9")
+CN.tips.focusEvents = CN.makeUnicode("4c 69 6e 75 78 20 7684 20 58 31 31 20 548c 20 58 57 61 79 6c 61 6e 64 20 4f7f 7528 7a97 53e3 7126 70b9 4e8b 4ef6 ff0c 6bcf 20 35 30 30 20 6beb 79d2 590d 6838 4e00 6b21 ff0c 51cf 5c11 6e32 67d3 7ebf 7a0b 4e0e 7a97 53e3 7cfb 7edf 4e4b 95f4 7684 5f80 8fd4 3002")
+patchWhy.focusEvents = {["render"]=CN.makeUnicode("51cf 5c11 6bcf 5e27 5411 20 58 20 670d 52a1 5668 67e5 8be2 7684 7b49 5f85 3002 4f5c 8005 6d4b 5f97 5e73 5747 7b49 5f85 20 32 38 20 5fae 79d2 ff0c 5076 5c14 8fbe 5230 20 32 2e 35 20 6beb 79d2 3002")}
+CN.labels.governor = CN.makeUnicode("81ea 52a8 8c03 8282 5e27 7387")
+CN.tips.governor = CN.makeUnicode("5355 4eba 6e38 620f 5e27 7387 4e0d 8db3 65f6 ff0c 4f9d 6b21 964d 4f4e 5c4f 5e55 5916 4e27 5c38 66f4 65b0 9891 7387 3001 542f 7528 4e27 5c38 5206 7ea7 66f4 65b0 3001 5c06 6a21 62df 9891 7387 56fa 5b9a 4e3a 6bcf 79d2 20 36 30 20 6b65 3001 542f 7528 52a8 6001 5206 8fa8 7387 3002 5e27 7387 6062 590d 540e 9010 6b65 64a4 9500 3002 624b 52a8 8bbe 7f6e 4f18 5148 ff0c 4e34 65f6 8c03 6574 4e0d 4f1a 4fdd 5b58 ff0c 90e8 5206 8c03 6574 53ef 80fd 5f71 54cd 73a9 6cd5 3002")
+patchWhy.governor = {["cpu"]=CN.makeUnicode("672a 8fbe 5230 76ee 6807 5e27 7387 65f6 ff0c 9010 6b65 51cf 5c11 4e3b 7ebf 7a0b 7684 4e27 5c38 548c 6a21 62df 8fd0 7b97 3002"),["gpu"]=CN.makeUnicode("6700 540e 4e00 6b65 901a 8fc7 964d 4f4e 6e32 67d3 5206 8fa8 7387 51cf 8f7b 663e 5361 8d1f 62c5 3002")}
+CN.labels.governorFps = CN.makeUnicode("81ea 52a8 8c03 8282 7684 76ee 6807 5e27 7387")
+CN.tips.governorFps = CN.makeUnicode("9ed8 8ba4 8ddf 968f 5e27 7387 4e0a 9650 3002 9009 62e9 9ed8 8ba4 503c 4e14 6e38 620f 672a 9650 5236 5e27 7387 65f6 ff0c 8c03 8282 5668 5f85 673a 3002")
+patchNotes.governorFps = {["0"]=CN.makeUnicode("8ddf 968f 5e27 7387 4e0a 9650 ff08 9ed8 8ba4 ff09")}
+CN.labels.exactFramebuffers = CN.makeUnicode("5e27 7f13 51b2 533a 5339 914d 5c4f 5e55 5c3a 5bf8")
+CN.tips.exactFramebuffers = CN.makeUnicode("5168 5c4f 7f13 51b2 533a 76f4 63a5 91c7 7528 5c4f 5e55 5c3a 5bf8 ff0c 907f 514d 5411 4e0a 6269 5230 4e0b 4e00 4e2a 20 32 20 7684 6574 6570 6b21 5e42 3002 4f5c 8005 5728 20 35 31 32 30 d7 32 31 36 30 20 4e0b 6d4b 5f97 663e 5b58 5360 7528 51cf 5c11 7ea6 20 30 2e 37 20 47 42 3002")
+patchWhy.exactFramebuffers = {["vram"]=CN.makeUnicode("4f5c 8005 5728 20 35 31 32 30 d7 32 31 36 30 20 4e0b 6d4b 5f97 663e 5b58 5360 7528 964d 4f4e 20 30 2e 36 20 81f3 20 30 2e 37 35 20 47 42 3002"),["gpu"]=CN.makeUnicode("9700 8981 6e05 7a7a 548c 586b 5145 7684 7f13 51b2 533a 66f4 5c0f 3002")}
+CN.labels.emptyLevelSkip = CN.makeUnicode("8df3 8fc7 7a7a 697c 5c42 7684 533a 5757 56fe 50cf")
+CN.tips.emptyLevelSkip = CN.makeUnicode("8fde 7eed 4e24 5c42 90fd 6ca1 6709 7269 4f53 65f6 ff0c 8df3 8fc7 8fd9 5bf9 697c 5c42 7684 533a 5757 56fe 50cf ff0c 51cf 5c11 663e 5b58 5360 7528 548c 7a7a 767d 56fe 50cf 70d8 7119 3002")
+patchWhy.emptyLevelSkip = {["vram"]=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d 5c11 4fdd 7559 7ea6 20 32 35 20 81f3 20 33 35 20 5f20 533a 5757 56fe 50cf ff0c 8282 7701 7ea6 20 31 33 30 20 4d 42 20 663e 5b58 3002"),["gpu"]=CN.makeUnicode("7701 53bb 7a7a 767d 7eb9 7406 7684 70d8 7119 3002")}
+CN.labels.floorDecalsDry = CN.makeUnicode("4ec5 5728 96e8 5929 9010 5e27 7ed8 5236 5730 9762 8d34 82b1")
+CN.tips.floorDecalsDry = CN.makeUnicode("53ea 5728 7ed8 5236 79ef 6c34 65f6 9010 5e27 7ed8 5236 5730 9762 8d34 82b1 3002 5e72 71e5 65f6 5c06 8d34 82b1 70d8 7119 8fdb 533a 5757 56fe 50cf 3002 4f5c 8005 5728 539f 5730 65cb 8f6c 7684 6d4b 8bd5 4e2d 672a 6d4b 51fa 6536 76ca 3002")
+patchWhy.floorDecalsDry = {["gpu"]=CN.makeUnicode("5e72 71e5 65f6 8d34 82b1 53ea 9700 70d8 7119 4e00 6b21 ff0c 4f5c 8005 539f 5730 65cb 8f6c 6d4b 8bd5 672a 89c1 6027 80fd 53d8 5316 3002")}
+CN.labels.fireLampShare = CN.makeUnicode("71c3 70e7 4e2d 7684 89d2 8272 5171 7528 5149 6e90")
+CN.tips.fireLampShare = CN.makeUnicode("5355 4eba 6e38 620f 4e2d ff0c 8ba9 71c3 70e7 7684 4e27 5c38 548c 73a9 5bb6 5171 7528 5149 6e90 3002 540c 683c 5171 7528 57fa 672c 4fdd 6301 539f 6709 6548 679c ff0c 6269 5927 8303 56f4 540e 5149 6e90 53ef 80fd 504f 79bb 89d2 8272 3002 4f5c 8005 5728 71c3 70e7 5c38 7fa4 4e2d 6d4b 8bd5 65f6 ff0c 5171 7528 534a 5f84 4e3a 4e24 683c 53cd 800c 66f4 6162 3002")
+patchNotes.fireLampShare = {["0"]=CN.makeUnicode("5173 95ed ff0c 6bcf 4e2a 89d2 8272 72ec 7acb 5149 6e90 ff08 539f 7248 ff09"),["1"]=CN.makeUnicode("540c 683c 5171 7528 ff0c 4fdd 6301 539f 6709 6548 679c"),["2"]=CN.makeUnicode("76f8 8ddd 20 31 20 683c 5185"),["3"]=CN.makeUnicode("76f8 8ddd 20 32 20 683c 5185"),["4"]=CN.makeUnicode("76f8 8ddd 20 33 20 683c 5185")}
+CN.labels.fireIgniteGuard = CN.makeUnicode("5728 4e3b 7ebf 7a0b 66f4 65b0 71c3 70e7 4e2d 7684 4e27 5c38")
+CN.tips.fireIgniteGuard = CN.makeUnicode("542f 7528 591a 6838 4e27 5c38 66f4 65b0 65f6 ff0c 628a 7ad9 5728 8d77 706b 5730 5757 4e0a 6216 5373 5c06 79fb 9664 706b 5149 7684 4e27 5c38 4ea4 8fd8 4e3b 7ebf 7a0b 5904 7406 ff0c 907f 514d 591a 4e2a 7ebf 7a0b 540c 65f6 4fee 6539 71c3 70e7 3001 97f3 6548 548c 5149 6e90 5217 8868 3002")
+CN.labels.bootSpecsAsync = CN.makeUnicode("5728 72ec 7acb 7ebf 7a0b 8bfb 53d6 7cfb 7edf 4fe1 606f")
+CN.tips.bootSpecsAsync = CN.makeUnicode("542f 52a8 65f6 7528 72ec 7acb 7ebf 7a0b 6536 96c6 63a7 5236 53f0 6240 9700 7684 7cfb 7edf 4fe1 606f 3002 4f5c 8005 5c06 5b83 4e0e 5730 5757 89e3 6790 4e00 8d77 6d4b 8bd5 ff0c 672a 6d4b 51fa 8fdb 5165 4e16 754c 7684 8017 65f6 7f29 77ed 3002")
+patchWhy.bootSpecsAsync = {["load"]=CN.makeUnicode("6536 96c6 7cfb 7edf 4fe1 606f 65f6 4e0d 518d 963b 585e 542f 52a8 6d41 7a0b 3002 4f5c 8005 5728 20 4c 69 6e 75 78 20 4e0a 8bb0 5f55 5230 8fd9 4e00 6b65 6700 591a 8017 65f6 20 30 2e 34 34 20 79d2 3002")}
+CN.labels.bootParseAsync = CN.makeUnicode("52a0 8f7d 811a 672c 65f6 5e76 884c 89e3 6790 5730 5757 6570 636e")
+CN.tips.bootParseAsync = CN.makeUnicode("52a0 8f7d 7269 54c1 811a 672c 7684 540c 65f6 ff0c 53e6 5f00 7ebf 7a0b 89e3 6790 5730 5757 51e0 4f55 3001 6df1 5ea6 7eb9 7406 3001 63a5 7f1d 548c 5ea7 4f4d 6570 636e 3002 4f5c 8005 6d4b 8bd5 4e2d 672a 89c2 5bdf 5230 660e 663e 7684 542f 52a8 63d0 901f 3002")
+patchWhy.bootParseAsync = {["load"]=CN.makeUnicode("8ba9 5730 5757 89e3 6790 4e0e 811a 672c 52a0 8f7d 540c 65f6 8fdb 884c ff0c 51cf 5c11 4e32 884c 7b49 5f85 3002")}
+CN.labels.worldExitClean = CN.makeUnicode("9000 56de 4e3b 83dc 5355 65f6 91ca 653e 4e16 754c 5149 7167 6570 636e")
+CN.tips.worldExitClean = CN.makeUnicode("9000 51fa 4e16 754c 540e 91ca 653e 533a 5757 56fe 50cf 7684 73af 5883 5149 906e 853d 548c 592a 9633 9634 5f71 6570 636e 3002 4f5c 8005 4f30 8ba1 ff0c 5173 95ed 6b64 9879 65f6 6bcf 6b21 8fd4 56de 4e3b 83dc 5355 518d 8bfb 6863 90fd 4f1a 591a 5360 7528 7ea6 20 32 38 30 20 81f3 20 33 38 30 20 4d 42 20 663e 5b58 3002")
+patchWhy.worldExitClean = {["vram"]=CN.makeUnicode("6309 4f5c 8005 4f30 7b97 ff0c 6bcf 6b21 8fd4 56de 4e3b 83dc 5355 53ef 91ca 653e 7ea6 20 32 38 30 20 81f3 20 33 38 30 20 4d 42 20 663e 5b58 3002")}
+CN.labels.pplShadowCasters = CN.makeUnicode("9010 50cf 7d20 7167 660e 7684 624b 7535 7b52 6295 5f71 6765 6e90")
+CN.tips.pplShadowCasters = CN.makeUnicode("533a 5757 56fe 50cf 5305 542b 5bb6 5177 3002 5efa 7b51 7f51 683c 5305 542b 5c4f 5e55 5916 7684 5899 4f53 3001 5730 9762 548c 5c4b 9876 ff0c 4f46 6ca1 6709 5bb6 5177 9634 5f71 ff0c 90e8 5206 7a97 5149 4f1a 6d88 5931 ff0c 5899 89d2 53ef 80fd 51fa 73b0 7ec6 7f1d 3002 4e5f 53ef 4ee5 540c 65f6 4f7f 7528 4e24 8005 3002 4e0b 6b21 542f 52a8 751f 6548 3002")
+patchNotes.pplShadowCasters = {["texels"]=CN.makeUnicode("533a 5757 56fe 50cf ff08 9ed8 8ba4 ff09"),["mesh"]=CN.makeUnicode("5899 58c1 3001 5730 9762 548c 5c4b 9876 7f51 683c"),["both"]=CN.makeUnicode("4e24 8005 5e76 7528")}
+CN.labels.pplShadowMeshPiecePct = CN.makeUnicode("624b 7535 7b52 9634 5f71 7f51 683c 5206 7247 5927 5c0f")
+CN.tips.pplShadowMeshPiecePct = CN.makeUnicode("4f7f 7528 5efa 7b51 7f51 683c 65f6 ff0c 6309 4e00 683c 7684 767e 5206 6bd4 9650 5236 56db 8fb9 5f62 5206 7247 5927 5c0f 3002 5206 7247 8d8a 5c0f ff0c 9634 5f71 8d8a 8d34 5408 5899 58c1 ff0c 7ed8 5236 5f00 9500 4e5f 8d8a 5927 3002 4e0b 6b21 542f 52a8 751f 6548 3002")
+patchNotes.pplShadowMeshPiecePct = {["100"]=CN.makeUnicode("9ed8 8ba4")}
+CN.ui["Video memory"] = CN.makeUnicode("663e 5b58")
+CN.labels.vehicleLightHold = CN.makeUnicode("9632 6b62 591c 95f4 884c 8f66 65f6 8f66 8eab 95ea 70c1")
+CN.tips.vehicleLightHold = CN.makeUnicode("539f 7248 6bcf 79d2 66f4 65b0 7ea6 5341 6b21 8f66 8f86 5149 7167 3002 65f6 901f 8fbe 5230 7ea6 20 36 30 20 516c 91cc 540e ff0c 8f66 8f86 53ef 80fd 5728 4e0b 6b21 66f4 65b0 524d 9a76 5165 81ea 5df1 7684 706f 5149 8303 56f4 ff0c 5bfc 81f4 8f66 8eab 5ffd 660e 5ffd 6697 3002 5f00 542f 540e ff0c 9ad8 901f 884c 9a76 65f6 6cbf 7528 4e0a 6b21 66f4 65b0 4f4d 7f6e 7684 5149 7167 ff0c 5e76 5e73 6ed1 8fc7 6e21 3002 4f4e 901f 548c 505c 8f66 65f6 4fdd 6301 539f 7248 5149 7167 3002 4e0b 6b21 542f 52a8 751f 6548 3002")
+CN.labels.simSlice = CN.makeUnicode("56fa 5b9a 6a21 62df 95f4 9694 ff1a 5c06 6bcf 6b65 8fd0 7b97 5206 644a 5230 591a 5e27")
+CN.tips.simSlice = CN.makeUnicode("5f00 542f 56fa 5b9a 6a21 62df 95f4 9694 540e ff0c 5c06 6bcf 4e00 6b65 7684 8fd0 7b97 5206 644a 5230 540e 7eed 51e0 5e27 ff0c 51cf 5c11 5e27 65f6 95f4 6ce2 52a8 3002 8fd0 7b97 987a 5e8f 548c 50f5 5c38 6bcf 6b65 66f4 65b0 6b21 6570 4e0d 53d8 ff0c 8fdc 5904 50f5 5c38 7684 79fb 52a8 6700 591a 5ef6 8fdf 4e00 4e2a 6a21 62df 6b65 3002 5e27 7387 8fdc 9ad8 4e8e 6a21 62df 9891 7387 65f6 6548 679c 8f83 660e 663e 3002 5206 5c4f 6a21 5f0f 4ecd 6574 6b65 8fd0 884c 3002 5373 65f6 751f 6548 3002")
+CN.labels.carOccupantRealtime = CN.makeUnicode("8f66 7a97 73bb 7483 ff1a 5b9e 65f6 7ed8 5236 8f66 5185 4eba 7269")
+CN.tips.carOccupantRealtime = CN.makeUnicode("6bcf 5e27 91cd 7ed8 8f66 7a97 540e 7684 4e58 5458 ff0c 8ba9 8fdb 98df 3001 996e 6c34 3001 7784 51c6 548c 6362 5ea7 66f4 6d41 7545 3002 9ed8 8ba4 5173 95ed ff0c 4eba 7269 79fb 52a8 65f6 6700 9ad8 6bcf 79d2 91cd 7ed8 20 36 30 20 6b21 ff0c 671f 95f4 753b 9762 968f 8f66 79fb 52a8 3002 4f7f 7528 56fa 5b9a 6a21 62df 9891 7387 65f6 ff0c 4eba 7269 52a8 4f5c 4e5f 53d7 8be5 9891 7387 9650 5236 3002 8f66 7a97 4e58 5458 6e32 67d3 987b 9009 7528 66ff 8eab 8d34 56fe ff08 49 6d 70 6f 73 74 6f 72 ff09 6a21 5f0f 3002 5373 65f6 751f 6548 3002")
+patchWhy.carOccupantRealtime = {cpu=CN.makeUnicode("4f5c 8005 5728 9510 9f99 53f0 5f0f 673a 4e0a 6d4b 5f97 ff0c 4e00 8f86 8f7d 4eba 8f66 8f86 6bcf 5e27 989d 5916 82b1 8d39 7ea6 20 31 31 20 5fae 79d2 63d0 4ea4 4eba 7269 7ed8 5236 3002"), render=CN.makeUnicode("753b 9762 4e2d 6700 591a 56db 8f86 8f7d 4eba 8f66 8f86 6bcf 5e27 5404 591a 7ed8 5236 4e00 6b21 ff0c 4f5c 8005 5728 9510 9f99 53f0 5f0f 673a 4e0a 6d4b 5f97 6bcf 8f86 7ea6 9700 20 35 20 81f3 20 32 30 20 5fae 79d2 3002 5173 95ed 65f6 53ea 5728 4eba 7269 79fb 52a8 65f6 91cd 7ed8 3002"), gpu=CN.makeUnicode("4f5c 8005 5728 20 52 54 58 20 34 30 39 30 3001 35 31 32 30 d7 32 31 36 30 20 4e0b 6d4b 5f97 ff0c 4e00 8f86 8f66 6bcf 5e27 989d 5916 7ea6 20 32 31 20 81f3 20 32 35 20 5fae 79d2 ff0c 56db 8f86 7ea6 20 36 33 20 5fae 79d2 ff0c 6a21 62df 9891 7387 4e3a 20 36 30 20 8d6b 5179 65f6 7ea6 20 36 20 5fae 79d2 3002")}
+CN.labels.dsFast = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 5168 90e8 5bb9 5668")
+CN.tips.dsFast = CN.makeUnicode("4e00 6b21 542f 7528 5168 90e8 5df2 63a5 5165 7684 5bb9 5668 4f18 5316 3002 5173 95ed 603b 5f00 5173 540e ff0c 4ecd 53ef 6309 7c7b 522b 5355 72ec 542f 7528 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsSnapshot = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 50f5 5c38 51b3 7b56 5feb 7167")
+CN.tips.dsSnapshot = CN.makeUnicode("5de5 4f5c 7ebf 7a0b 8ba1 7b97 50f5 5c38 884c 4e3a 65f6 ff0c 4ece 5c0f 578b 7d22 5f15 8868 8bfb 53d6 51b3 7b56 6570 636e 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsEcs = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 89d2 8272 7ec4 4ef6")
+CN.tips.dsEcs = CN.makeUnicode("5c06 89d2 8272 7ec4 4ef6 7684 67e5 627e 7ed3 679c 4fdd 5b58 5728 89d2 8272 4e0a ff0c 7ec4 4ef6 53d8 5316 540e 518d 66f4 65b0 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsReused = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 50f5 5c38 590d 7528 72b6 6001")
+CN.tips.dsReused = CN.makeUnicode("76f4 63a5 8bfb 53d6 50f5 5c38 8eab 4e0a 7684 590d 7528 6807 8bb0 ff0c 7701 53bb 904d 5386 5bf9 8c61 6c60 7684 5f00 9500 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsMoveMember = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 65b9 683c 5185 7684 89d2 8272")
+CN.tips.dsMoveMember = CN.makeUnicode("5148 68c0 67e5 89d2 8272 4e0a 6b21 5728 5217 8868 4e2d 7684 4f4d 7f6e ff0c 518d 5224 65ad 89d2 8272 662f 5426 4ecd 5728 8be5 683c 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsActionStack = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 8ba1 65f6 52a8 4f5c 961f 5217")
+CN.tips.dsActionStack = CN.makeUnicode("67e5 8be2 52a8 4f5c 6570 91cf 548c 961f 5217 662f 5426 4e3a 7a7a 65f6 7701 53bb 52a0 9501 64cd 4f5c 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsPool = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 4f7f 7528 4e2d 7684 5bf9 8c61")
+CN.tips.dsPool = CN.makeUnicode("7528 6570 7ec4 8bb0 5f55 5df2 501f 51fa 7684 5bf9 8c61 ff0c 6bcf 4e2a 5bf9 8c61 8bb0 4f4f 81ea 5df1 7684 4f4d 7f6e 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsTraits = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 89d2 8272 7279 8d28")
+CN.tips.dsTraits = CN.makeUnicode("7528 5b57 8282 8bb0 5f55 5404 9879 7279 8d28 ff0c 5728 811a 672c 9700 8981 65f6 518d 751f 6210 6620 5c04 8868 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsStats = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 89d2 8272 72b6 6001 6570 503c")
+CN.tips.dsStats = CN.makeUnicode("76f4 63a5 8bfb 53d6 9965 997f 3001 75b2 52b3 3001 6050 614c 7b49 6570 503c ff0c 51cf 5c11 4e34 65f6 5bf9 8c61 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsObjectList = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 4e16 754c 7269 4f53 5217 8868")
+CN.tips.dsObjectList = CN.makeUnicode("6309 539f 6709 987a 5e8f 904d 5386 7269 4f53 6570 7ec4 ff0c 4ec5 5728 96c6 5408 53d8 5316 65f6 66f4 65b0 526f 672c 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsLevelData = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 5404 697c 5c42 5256 9762 6570 636e")
+CN.tips.dsLevelData = CN.makeUnicode("6309 697c 5c42 7f16 53f7 76f4 63a5 8bfb 53d6 533a 5757 7684 906e 6321 4e0e 5256 9762 6570 636e 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsVocals = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 50f5 5c38 53eb 58f0")
+CN.tips.dsVocals = CN.makeUnicode("5728 50f5 5c38 8eab 4e0a 505a 6807 8bb0 ff0c 907f 514d 91cd 590d 52a0 5165 53d1 58f0 961f 5217 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsItemTags = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 7269 54c1 6807 7b7e")
+CN.tips.dsItemTags = CN.makeUnicode("7528 6807 7b7e 7f16 53f7 68c0 67e5 5bf9 5e94 7684 4e8c 8fdb 5236 4f4d ff0c 7701 53bb 5217 8868 641c 7d22 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsProgramId = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 7740 8272 5668 7a0b 5e8f 7f16 53f7")
+CN.tips.dsProgramId = CN.makeUnicode("6309 663e 5361 9a71 52a8 5206 914d 7684 7f16 53f7 76f4 63a5 67e5 627e 7740 8272 5668 7a0b 5e8f 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsRingOps = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 7cbe 7075 7f13 51b2 533a 6307 4ee4")
+CN.tips.dsRingOps = CN.makeUnicode("5728 540c 4e00 7f13 51b2 533a 5185 8fde 7eed 5b58 653e 7ed8 5236 6307 4ee4 ff0c 5404 6279 6b21 53ea 8bb0 5f55 8303 56f4 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsSplash = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 9c7c 7fa4 6c34 82b1 8ba1 6570")
+CN.tips.dsSplash = CN.makeUnicode("7528 7d27 51d1 7684 8868 683c 67e5 8be2 9493 9c7c 6c34 82b1 8ba1 6570 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsSpriteFlags = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 7cbe 7075 6807 8bb0")
+CN.tips.dsSpriteFlags = CN.makeUnicode("628a 5730 9762 8d34 82b1 7b49 91cd 590d 67e5 8be2 7ed3 679c 4fdd 5b58 5728 7cbe 7075 4e0a 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsBuckets = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 66f4 65b0 8c03 5ea6 5206 7ec4")
+CN.tips.dsBuckets = CN.makeUnicode("6bcf 5e27 6309 6570 7ec4 5206 7ec4 8c03 5ea6 9700 8981 66f4 65b0 7684 5bf9 8c61 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsShaderParams = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 7740 8272 5668 53c2 6570")
+CN.tips.dsShaderParams = CN.makeUnicode("4fdd 7559 53c2 6570 6dfb 52a0 987a 5e8f ff0c 6309 540d 79f0 67e5 8be2 65f6 5148 6bd4 8f83 5b57 7b26 4e32 5f15 7528 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsUniforms = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 7740 8272 5668 7edf 4e00 53d8 91cf")
+CN.tips.dsUniforms = CN.makeUnicode("6309 540d 79f0 67e5 627e 7edf 4e00 53d8 91cf 65f6 5148 68c0 67e5 662f 5426 4e3a 540c 4e00 5b57 7b26 4e32 5bf9 8c61 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsTileProps = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 5730 5757 5c5e 6027 540d")
+CN.tips.dsTileProps = CN.makeUnicode("52a0 5feb 4ece 5730 5757 5c5e 6027 540d 79f0 5230 7f16 53f7 7684 8f6c 6362 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsLuaFunction = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 8f66 8f86 90e8 4ef6 811a 672c")
+CN.tips.dsLuaFunction = CN.makeUnicode("7f13 5b58 8f66 8f86 90e8 4ef6 4e0a 6b21 67e5 8be2 7684 20 4c 75 61 20 51fd 6570 540d 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsOwn = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 4f18 5316 6a21 7ec4 5185 90e8 7d22 5f15")
+CN.tips.dsOwn = CN.makeUnicode("590d 7528 5c38 7fa4 6279 5904 7406 3001 5149 7167 3001 70d8 7119 8c03 5ea6 548c 89d2 8272 7ed8 5236 4f7f 7528 7684 6620 5c04 8868 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsChunkLists = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 542b 900f 660e 7269 4f53 7684 533a 5757")
+CN.tips.dsChunkLists = CN.makeUnicode("7528 533a 5757 6807 8bb0 5224 65ad 662f 5426 5305 542b 9700 900f 660e 663e 793a 7684 7269 4f53 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsShaderById = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 7740 8272 5668 7f16 53f7")
+CN.tips.dsShaderById = CN.makeUnicode("5c0f 7f16 53f7 7684 7740 8272 5668 53ef 901a 8fc7 6570 7ec4 76f4 63a5 67e5 627e 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsKeyBindings = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 6309 952e 7ed1 5b9a")
+CN.tips.dsKeyBindings = CN.makeUnicode("6309 540d 79f0 67e5 627e 7ed1 5b9a 65f6 4f18 5148 6bd4 8f83 5b57 7b26 4e32 5f15 7528 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsScriptBucket = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 811a 672c 540d 79f0")
+CN.tips.dsScriptBucket = CN.makeUnicode("52a0 5feb 811a 672c 7ec4 5185 7684 540d 79f0 67e5 8be2 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsObjectPools = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 50f5 5c38 5bf9 8c61 6c60")
+CN.tips.dsObjectPools = CN.makeUnicode("7528 6570 7ec4 6808 4fdd 5b58 7b49 5f85 590d 7528 7684 50f5 5c38 76f8 5173 5bf9 8c61 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsMatrixStacks = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 77e9 9635 6808")
+CN.tips.dsMatrixStacks = CN.makeUnicode("901a 8fc7 6570 7ec4 4fdd 5b58 548c 6062 590d 7ed8 5236 77e9 9635 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsStreamPools = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 8bfb 5199 7f13 51b2 6c60")
+CN.tips.dsStreamPools = CN.makeUnicode("4e3a 5404 7ebf 7a0b 5206 914d 72ec 7acb 7684 5c0f 578b 8bfb 5199 7f13 51b2 6c60 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsKeyframes = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 52a8 753b 5173 952e 5e27")
+CN.tips.dsKeyframes = CN.makeUnicode("6309 9aa8 9abc 5bf9 52a8 753b 5173 952e 5e27 505a 4e00 6b21 8ba1 6570 6392 5e8f 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsStateParams = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 89d2 8272 72b6 6001 53c2 6570")
+CN.tips.dsStateParams = CN.makeUnicode("7528 53c2 6570 7f16 53f7 76f4 63a5 8bbf 95ee 89d2 8272 72b6 6001 53c2 6570 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsTileProperties = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 5730 5757 5c5e 6027 503c")
+CN.tips.dsTileProperties = CN.makeUnicode("76f4 63a5 4ece 6570 7ec4 8bfb 53d6 6307 5b9a 5730 5757 7684 5c5e 6027 503c 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsSharedTextures = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 5171 4eab 7eb9 7406")
+CN.tips.dsSharedTextures = CN.makeUnicode("901a 8fc7 7edf 4e00 7684 540d 79f0 7d22 5f15 67e5 627e 5171 4eab 7eb9 7406 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsActionTags = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 52a8 753b 72b6 6001 6807 7b7e")
+CN.tips.dsActionTags = CN.makeUnicode("7528 6807 7b7e 63a9 7801 5224 65ad 52a8 753b 80fd 5426 8fdb 5165 5b50 72b6 6001 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsActionEvents = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 52a8 753b 4e8b 4ef6 8bb0 5f55")
+CN.tips.dsActionEvents = CN.makeUnicode("5148 6839 636e 540d 79f0 957f 5ea6 6392 9664 4e0d 53ef 80fd 5339 914d 7684 4e8b 4ef6 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsAnimEvents = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 52a8 753b 4e8b 4ef6 76d1 542c 5668")
+CN.tips.dsAnimEvents = CN.makeUnicode("6309 4e8b 4ef6 540d 79f0 7f13 5b58 5bf9 5e94 7684 76d1 542c 5668 5217 8868 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsTracks = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 52a8 753b 6df7 5408 9879")
+CN.tips.dsTracks = CN.makeUnicode("53ea 6e05 9664 4e0a 4e00 8f6e 5b9e 9645 5199 5165 7684 6df7 5408 6570 636e 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsAnimNodes = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 52a8 753b 72b6 6001 8282 70b9")
+CN.tips.dsAnimNodes = CN.makeUnicode("901a 8fc7 6570 7ec4 904d 5386 52a8 753b 72b6 6001 8282 70b9 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsSharedChunks = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 73a9 5bb6 5171 4eab 533a 5757")
+CN.tips.dsSharedChunks = CN.makeUnicode("6309 5750 6807 7d22 5f15 4e0d 540c 73a9 5bb6 5730 56fe 5171 540c 4f7f 7528 7684 533a 5757 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsMetaRooms = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 623f 95f4 548c 5efa 7b51 7f16 53f7")
+CN.tips.dsMetaRooms = CN.makeUnicode("7528 7f16 53f7 76f4 63a5 67e5 627e 5730 56fe 5355 5143 4e2d 7684 623f 95f4 548c 5efa 7b51 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsModules = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 811a 672c 6a21 5757")
+CN.tips.dsModules = CN.makeUnicode("8df3 8fc7 7a7a 8868 ff0c 5e76 907f 514d 91cd 590d 67e5 627e 540c 4e00 4e2a 811a 672c 6a21 5757 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsSeparateWalk = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 50f5 5c38 95f4 8ddd")
+CN.tips.dsSeparateWalk = CN.makeUnicode("9010 683c 8bfb 53d6 4f4d 7f6e 548c 4f53 578b 6570 636e 6765 8ba1 7b97 50f5 5c38 95f4 8ddd 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsScriptNames = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 811a 672c 4e0e 670d 88c5 5168 540d")
+CN.tips.dsScriptNames = CN.makeUnicode("901a 8fc7 7edf 4e00 7d22 5f15 6309 5168 540d 67e5 627e 811a 672c 548c 670d 88c5 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsLookupMemo = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 65e0 9501 67e5 8be2 7f13 5b58")
+CN.tips.dsLookupMemo = CN.makeUnicode("51cf 5c11 8bfb 53d6 5df2 7f13 5b58 670d 88c5 548c 52a8 753b 6570 636e 65f6 7684 9501 7ade 4e89 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsListeners = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 5355 4e2a 52a8 753b 76d1 542c 5668")
+CN.tips.dsListeners = CN.makeUnicode("52a8 753b 8f68 9053 53ea 6709 4e00 4e2a 76d1 542c 5668 65f6 76f4 63a5 8c03 7528 5b83 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsSquareObjects = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 7269 4f53 5728 65b9 683c 5185 7684 4f4d 7f6e")
+CN.tips.dsSquareObjects = CN.makeUnicode("6309 5f15 7528 6bd4 8f83 7269 4f53 ff0c 5899 4f53 68c0 6d4b 53ea 8bfb 53d6 4e00 6b21 7269 4f53 5217 8868 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsChunkSounds = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 5df2 7ed3 675f 7684 533a 5757 97f3 6548")
+CN.tips.dsChunkSounds = CN.makeUnicode("68c0 67e5 97f3 6548 662f 5426 7ed3 675f 524d ff0c 5148 8df3 8fc7 6ca1 6709 58f0 97f3 7684 533a 5757 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsStaticNames = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 56f4 680f 3001 8bd1 6587 548c 52a8 7269 540d 79f0")
+CN.tips.dsStaticNames = CN.makeUnicode("6309 540d 79f0 67e5 8be2 9759 6001 6570 636e 65f6 4f18 5148 6bd4 8f83 5b57 7b26 4e32 5f15 7528 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsReplay = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 4c 75 61 20 4e8b 4ef6 91cd 653e")
+CN.tips.dsReplay = CN.makeUnicode("6bcf 4e2a 4efb 52a1 7528 4e00 4e2a 6807 8bb0 5224 65ad 662f 5426 91cd 653e 20 4c 75 61 20 4e8b 4ef6 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsBoneMaps = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 5171 4eab 9aa8 9abc 6620 5c04")
+CN.tips.dsBoneMaps = CN.makeUnicode("6bcf 5bf9 9aa8 67b6 53ea 751f 6210 4e00 6b21 6620 5c04 ff0c 4f9b 4e0d 540c 89d2 8272 590d 7528 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsMoodles = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 72b6 6001 56fe 6807")
+CN.tips.dsMoodles = CN.makeUnicode("901a 8fc7 7c7b 578b 7f16 53f7 67e5 627e 5f53 524d 72b6 6001 56fe 6807 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsRagdollSquares = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 5173 95e8 9644 8fd1 7684 5e03 5a03 5a03")
+CN.tips.dsRagdollSquares = CN.makeUnicode("5173 95e8 65f6 53ea 68c0 67e5 9644 8fd1 5012 4e0b 7684 8eab 4f53 ff0c 51cf 5c11 5168 5c40 904d 5386 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsSorts = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 9010 5e27 6392 5e8f")
+CN.tips.dsSorts = CN.makeUnicode("7528 7d27 51d1 7684 6570 5b57 6392 5e8f 952e 5904 7406 53eb 58f0 3001 73af 5883 97f3 3001 4e16 754c 7269 54c1 548c 70b9 51fb 76ee 6807 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsSubModels = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 9690 85cf 5b50 6a21 578b")
+CN.tips.dsSubModels = CN.makeUnicode("9690 85cf 6a21 578b 65f6 7701 7565 65e0 7528 7684 5b50 6a21 578b 904d 5386 3002 91cd 542f 751f 6548 3002")
+CN.labels.dsLampWalk = CN.makeUnicode("5bb9 5668 4f18 5316 20 b7 20 706f 5177 5217 8868")
+CN.tips.dsLampWalk = CN.makeUnicode("672c 7248 7531 5faa 73af 4f18 5316 63a5 7ba1 540c 4e00 6bb5 706f 5177 904d 5386 ff0c 5355 72ec 66f4 6539 6b64 9879 6682 65f6 65e0 6548 3002 91cd 542f 751f 6548 3002")
+CN.labels.loops = CN.makeUnicode("5faa 73af 4f18 5316")
+CN.tips.loops = CN.makeUnicode("7cbe 786e 6a21 5f0f 4f7f 7528 4f5c 8005 6bd4 5bf9 901a 8fc7 7684 20 32 34 30 20 9879 5faa 73af 6539 5199 3002 5168 90e8 6a21 5f0f 53e6 542b 20 35 20 9879 8fd1 4f3c 6216 6d4b 8bd5 672a 8986 76d6 7684 6539 5199 3002 91cd 542f 751f 6548 3002")
+CN.labels.branches = CN.makeUnicode("6761 4ef6 5224 65ad 4f18 5316")
+CN.tips.branches = CN.makeUnicode("5148 6267 884c 4f4e 5f00 9500 5224 65ad ff0c 5408 5e76 91cd 590d 6761 4ef6 3002 4ec5 5e94 7528 4f5c 8005 6bd4 5bf9 901a 8fc7 7684 20 31 32 30 20 9879 6539 5199 3002 91cd 542f 751f 6548 3002")
+CN.labels.ragdollMelee = CN.makeUnicode("8fd1 6218 51fb 5012 7684 5e03 5a03 5a03 6548 679c")
+CN.tips.ragdollMelee = CN.makeUnicode("50f5 5c38 88ab 63a8 5012 6216 8fd1 6218 51fb 5012 540e ff0c 6309 51b2 51fb 65b9 5411 3001 6b66 5668 548c 529b 5ea6 6a21 62df 5012 5730 3002")
+CN.labels.ragdollMeleeAtBlow = CN.makeUnicode("547d 4e2d 65f6 7acb 5373 542f 7528 5e03 5a03 5a03")
+CN.tips.ragdollMeleeAtBlow = CN.makeUnicode("914d 5408 8fd1 6218 5e03 5a03 5a03 4f7f 7528 3002 4ece 51fb 4e2d 65f6 5f00 59cb 6a21 62df ff0c 63a8 6421 548c 8e09 8dc4 8fc7 7a0b 4e5f 7531 7269 7406 8ba1 7b97 3002")
+CN.labels.ragdollShoveForcePct = CN.makeUnicode("63a8 6421 529b 5ea6 ff08 25 ff09")
+CN.tips.ragdollShoveForcePct = CN.makeUnicode("8c03 6574 63a8 5012 50f5 5c38 65f6 7684 51b2 91cf ff0c 31 30 30 25 20 4e3a 539f 59cb 529b 5ea6 3002")
+CN.labels.ragdollMeleeForcePct = CN.makeUnicode("8fd1 6218 6b66 5668 51b2 51fb 529b ff08 25 ff09")
+CN.tips.ragdollMeleeForcePct = CN.makeUnicode("8c03 6574 8fd1 6218 6b66 5668 51fb 5012 65f6 7684 51b2 91cf ff0c 31 30 30 25 20 4e3a 539f 59cb 529b 5ea6 3002")
+CN.labels.ragdollStairs = CN.makeUnicode("697c 68af 4e0a 7684 7ffb 6eda")
+CN.tips.ragdollStairs = CN.makeUnicode("50f5 5c38 5728 697c 68af 4e0a 5012 4e0b 65f6 4f1a 6cbf 53f0 9636 7ffb 6eda ff0c 76f4 5230 505c 7a33 3002")
+CN.labels.ragdollForce = CN.makeUnicode("6309 5c04 51fb 51b2 91cf 63a8 52a8 8eab 4f53")
+CN.tips.ragdollForce = CN.makeUnicode("6839 636e 5f39 836f 548c 5b9e 9645 547d 4e2d 7684 5f39 4e38 8ba1 7b97 8eab 4f53 53d7 5230 7684 63a8 52a8 3002")
+CN.labels.ragdollForcePct = CN.makeUnicode("5c04 51fb 51b2 51fb 529b ff08 25 ff09")
+CN.tips.ragdollForcePct = CN.makeUnicode("6309 767e 5206 6bd4 8c03 6574 4e2d 5f39 540e 7684 63a8 52a8 529b 5ea6 3002")
+CN.labels.ragdollJoints = CN.makeUnicode("6309 8eab 4f53 7ed3 6784 8c03 6574 5173 8282")
+CN.tips.ragdollJoints = CN.makeUnicode("8c03 6574 5173 8282 4f4d 7f6e 548c 6d3b 52a8 8303 56f4 ff0c 8ba9 5012 5730 59ff 52bf 66f4 81ea 7136 3002")
+CN.labels.ragdollMuscles = CN.makeUnicode("808c 8089 5f20 529b")
+CN.tips.ragdollMuscles = CN.makeUnicode("6a21 62df 819d 3001 8098 548c 9acb 5173 8282 7684 5f20 529b ff0c 51cf 5c11 5012 5730 65f6 7684 677e 8f6f 611f 3002")
+CN.labels.ragdollSolid = CN.makeUnicode("9632 6b62 80a2 4f53 7a7f 5899 6216 7a7f 8f66")
+CN.tips.ragdollSolid = CN.makeUnicode("51cf 5c11 5012 5730 65f6 56db 80a2 7a7f 8fc7 5899 4f53 3001 56f4 680f 548c 8f66 8f86 7684 60c5 51b5 3002")
+CN.labels.ragdollPile = CN.makeUnicode("5c38 4f53 5806 53e0")
+CN.tips.ragdollPile = CN.makeUnicode("8ba9 5012 4e0b 7684 8eab 4f53 4e92 76f8 78b0 649e ff0c 5c38 4f53 5bc6 96c6 65f6 4f1a 589e 52a0 7269 7406 8ba1 7b97 3002")
+CN.labels.ragdollSettle = CN.makeUnicode("9759 6b62 540e 7acb 5373 53ef 641c 522e")
+CN.tips.ragdollSettle = CN.makeUnicode("8eab 4f53 505c 7a33 540e 5c3d 5feb 8f6c 4e3a 53ef 641c 522e 7684 5c38 4f53 3002")
+CN.labels.ragdollLimbs = CN.makeUnicode("80a2 4f53 8131 843d")
+CN.tips.ragdollLimbs = CN.makeUnicode("81f4 547d 51b2 51fb 8fc7 5f3a 65f6 ff0c 50f5 5c38 53ef 80fd 5931 53bb 53d7 51fb 90e8 4f4d 3002")
+CN.labels.ragdollLimbsPct = CN.makeUnicode("80a2 4f53 8131 843d 9608 503c ff08 25 ff09")
+CN.tips.ragdollLimbsPct = CN.makeUnicode("6570 503c 8d8a 4f4e ff0c 8d8a 5bb9 6613 53d1 751f 80a2 4f53 8131 843d 3002 31 30 30 25 20 4e3a 9ed8 8ba4 9608 503c 3002")
+CN.labels.ragdollDrag = CN.makeUnicode("62d6 62fd 5c38 4f53 65f6 6a21 62df 7269 7406")
+CN.tips.ragdollDrag = CN.makeUnicode("62d6 52a8 65f6 6309 6293 63e1 70b9 6a21 62df 5c38 4f53 ff0c 8eab 4f53 4f1a 968f 79fb 52a8 65b9 5411 6446 52a8 3002")
+CN.labels.physicsOriginNear = CN.makeUnicode("63d0 9ad8 8f66 8f86 548c 5e03 5a03 5a03 7a33 5b9a 6027")
+CN.tips.physicsOriginNear = CN.makeUnicode("628a 7269 7406 8fd0 7b97 7684 5750 6807 539f 70b9 79fb 5230 9644 8fd1 ff0c 51cf 5c11 8fdc 79bb 5730 56fe 539f 70b9 65f6 7684 6296 52a8 3002")
+CN.labels.hitBrakingFix = CN.makeUnicode("7edf 4e00 4e0d 540c 5e27 7387 4e0b 7684 78b0 649e 51cf 901f")
+CN.tips.hitBrakingFix = CN.makeUnicode("6309 65f6 95f4 6821 6b63 8f66 8f86 649e 5230 50f5 5c38 6216 6811 7bf1 65f6 7684 51cf 901f ff0c 51cf 5c11 5e27 7387 9020 6210 7684 5dee 5f02 3002")
+CN.labels.glassShatter = CN.makeUnicode("95e8 7a97 73bb 7483 7834 788e 6548 679c")
+CN.tips.glassShatter = CN.makeUnicode("7a97 6237 6216 73bb 7483 95e8 88ab 6253 788e 65f6 ff0c 788e 7247 4f1a 4ece 53d7 51fb 4f4d 7f6e 5411 5916 98de 6563 3002")
+CN.labels.glassShatterMax = CN.makeUnicode("540c 65f6 663e 793a 7684 73bb 7483 788e 7247 4e0a 9650")
+CN.tips.glassShatterMax = CN.makeUnicode("540c 65f6 7834 788e 7684 73bb 7483 8d85 8fc7 4e0a 9650 65f6 ff0c 5148 79fb 9664 6700 65e9 4ea7 751f 7684 788e 7247 3002")
+CN.ui["Zombies and hordes"] = CN.makeUnicode("50f5 5c38 4e0e 5c38 7fa4")
+CN.ui["Faster containers"] = CN.makeUnicode("5bb9 5668 4f18 5316")
+CN.ui["Faster loops and conditions"] = CN.makeUnicode("5faa 73af 4e0e 6761 4ef6 5224 65ad 4f18 5316")
+CN.ui["Reflections and glass"] = CN.makeUnicode("53cd 5c04 4e0e 73bb 7483")
+CN.ui["Breaking windows and glass doors"] = CN.makeUnicode("95e8 7a97 73bb 7483 7834 788e")
+CN.ui["Ragdolls and physics"] = CN.makeUnicode("5e03 5a03 5a03 4e0e 7269 7406")
+CN.ui["Falls from blows and shoves"] = CN.makeUnicode("8fd1 6218 4e0e 63a8 6421 5012 5730")
+CN.ui["Shots"] = CN.makeUnicode("5c04 51fb")
+CN.ui["Bodies"] = CN.makeUnicode("8eab 4f53")
+CN.ui["Limbs"] = CN.makeUnicode("80a2 4f53")
+CN.ui["Dragged corpses"] = CN.makeUnicode("62d6 62fd 5c38 4f53")
+CN.ui["Physics"] = CN.makeUnicode("7269 7406")
+CN.ui["The zombie simulation spread over every core, cheaper checks, and faster containers, loops and conditions."] = CN.makeUnicode("591a 6838 5206 62c5 50f5 5c38 6a21 62df ff0c 4f18 5316 68c0 67e5 3001 5bb9 5668 3001 5faa 73af 548c 6761 4ef6 5224 65ad 3002")
+CN.ui["Water and puddles (reflections, ripples), mirrors and windows, car glass, breaking windows, wet blood."] = CN.makeUnicode("6c34 9762 548c 6c34 6d3c 53cd 5c04 3001 6d9f 6f2a 3001 955c 5b50 3001 8f66 7a97 3001 95e8 7a97 7834 788e 548c 6e7f 6da6 8840 8ff9 3002")
+CN.ui["Falls from blows, shoves and shots, bodies that pile up and lose limbs, dragged corpses, steadier physics."] = CN.makeUnicode("8fd1 6218 3001 63a8 6421 4e0e 5c04 51fb 5012 5730 ff0c 5c38 4f53 5806 53e0 3001 80a2 4f53 8131 843d 548c 62d6 62fd ff0c 4ee5 53ca 7269 7406 7a33 5b9a 6027 3002")
+CN.ui["Faster containers, loops and conditions (game thread)"] = CN.makeUnicode("5bb9 5668 3001 5faa 73af 548c 6761 4ef6 5224 65ad 4f18 5316 ff08 4e3b 7ebf 7a0b ff09")
+CN.ui["Ragdolls: falls from blows and shoves"] = CN.makeUnicode("5e03 5a03 5a03 20 b7 20 8fd1 6218 4e0e 63a8 6421")
+CN.ui["Ragdolls: shots"] = CN.makeUnicode("5e03 5a03 5a03 20 b7 20 5c04 51fb")
+CN.ui["Ragdolls: bodies (joints, muscle tone, walls, piles, looting)"] = CN.makeUnicode("5e03 5a03 5a03 20 b7 20 8eab 4f53 4e0e 78b0 649e")
+CN.ui["Ragdolls: limbs"] = CN.makeUnicode("5e03 5a03 5a03 20 b7 20 80a2 4f53")
+CN.ui["Ragdolls: dragged corpses"] = CN.makeUnicode("5e03 5a03 5a03 20 b7 20 62d6 62fd 5c38 4f53")
+CN.ui["Physics: ragdolls and cars"] = CN.makeUnicode("7269 7406 20 b7 20 5e03 5a03 5a03 4e0e 8f66 8f86")
+CN.ui["Breaking windows and glass doors (the glass flies)"] = CN.makeUnicode("95e8 7a97 73bb 7483 7834 788e 6548 679c")
+patchWhy.dsFast = {cpu=CN.makeUnicode("4f5c 8005 5728 8def 6613 65af 7ef4 5c14 5c38 7fa4 573a 666f 6d4b 5f97 ff0c 4e3b 7ebf 7a0b 6bcf 5e27 8282 7701 7ea6 20 30 2e 36 37 20 6beb 79d2 3002"), ram=CN.makeUnicode("6570 7ec4 7b49 7ed3 6784 989d 5916 5360 7528 7ea6 20 31 34 20 4d 42 20 4a 61 76 61 20 5185 5b58 3002")}
+patchWhy.dsSnapshot = {cpu=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 4e3b 7ebf 7a0b 6bcf 5e27 8282 7701 7ea6 20 38 20 5fae 79d2 3002")}
+patchWhy.dsEcs = {cpu=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 4e3b 7ebf 7a0b 6bcf 5e27 8282 7701 7ea6 20 35 39 20 5fae 79d2 3002"), cores=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 5de5 4f5c 7ebf 7a0b 6bcf 5e27 8282 7701 7ea6 20 30 2e 34 20 6beb 79d2 3002")}
+patchWhy.dsReused = {cores=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 5de5 4f5c 7ebf 7a0b 6bcf 5e27 8282 7701 7ea6 20 34 20 5fae 79d2 3002")}
+patchWhy.dsStats = {cpu=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 4e3b 7ebf 7a0b 6bcf 5e27 8282 7701 7ea6 20 38 20 5fae 79d2 3002")}
+patchWhy.dsObjectList = {cpu=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 4e3b 7ebf 7a0b 6bcf 5e27 8282 7701 7ea6 20 30 2e 33 39 20 6beb 79d2 3002")}
+patchWhy.dsLevelData = {cores=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 5de5 4f5c 7ebf 7a0b 6bcf 5e27 8282 7701 7ea6 20 39 20 81f3 20 31 37 20 5fae 79d2 3002")}
+patchWhy.dsVocals = {cpu=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 4e3b 7ebf 7a0b 6bcf 5e27 589e 52a0 7ea6 20 34 20 5fae 79d2 3002")}
+patchWhy.dsProgramId = {render=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 6e32 67d3 7ebf 7a0b 6bcf 5e27 8282 7701 7ea6 20 32 20 5fae 79d2 3002")}
+patchWhy.dsRingOps = {render=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 6e32 67d3 7ebf 7a0b 6bcf 5e27 8282 7701 7ea6 20 30 2e 32 32 20 6beb 79d2 3002")}
+patchWhy.dsSplash = {cpu=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 4e3b 7ebf 7a0b 6bcf 5e27 8282 7701 7ea6 20 31 31 20 5fae 79d2 3002")}
+patchWhy.dsSpriteFlags = {cpu=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 4e3b 7ebf 7a0b 6bcf 5e27 8282 7701 7ea6 20 31 33 20 5fae 79d2 3002"), cores=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 5de5 4f5c 7ebf 7a0b 6bcf 5e27 8282 7701 7ea6 20 36 37 20 5fae 79d2 3002")}
+patchWhy.dsShaderParams = {cores=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 5de5 4f5c 7ebf 7a0b 6bcf 5e27 589e 52a0 7ea6 20 32 35 20 5fae 79d2 3002")}
+patchWhy.dsLuaFunction = {cpu=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 4e3b 7ebf 7a0b 6bcf 5e27 8282 7701 7ea6 20 32 38 20 5fae 79d2 3002")}
+patchWhy.dsOwn = {render=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 6e32 67d3 7ebf 7a0b 6bcf 5e27 8282 7701 7ea6 20 31 30 20 5fae 79d2 3002")}
+patchWhy.dsKeyBindings = {cpu=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 4e3b 7ebf 7a0b 6bcf 5e27 589e 52a0 7ea6 20 34 20 5fae 79d2 3002")}
+patchWhy.dsObjectPools = {cpu=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 4e3b 7ebf 7a0b 6bcf 5e27 589e 52a0 7ea6 20 31 31 20 5fae 79d2 3002"), render=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 6e32 67d3 7ebf 7a0b 6bcf 5e27 589e 52a0 7ea6 20 35 20 5fae 79d2 3002")}
+patchWhy.dsStateParams = {cores=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 5de5 4f5c 7ebf 7a0b 6bcf 5e27 8282 7701 7ea6 20 35 20 5fae 79d2 3002")}
+patchWhy.dsChunkSounds = {cpu=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 4e3b 7ebf 7a0b 6bcf 5e27 8282 7701 7ea6 20 31 31 20 5fae 79d2 3002")}
+patchWhy.dsBoneMaps = {cpu=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 4e3b 7ebf 7a0b 6bcf 5e27 8282 7701 7ea6 20 39 20 81f3 20 31 31 20 5fae 79d2 3002")}
+patchWhy.loops = {cpu=CN.makeUnicode("4f5c 8005 6d4b 8bd5 4e2d ff0c 57ce 9547 9a7e 9a76 65f6 4e3b 7ebf 7a0b 8017 65f6 51cf 5c11 7ea6 20 39 25 ff0c 98ce 66b4 573a 666f 51cf 5c11 7ea6 20 32 31 25 3002")}
+patchWhy.branches = {cpu=CN.makeUnicode("4f5c 8005 7684 65cb 8f6c 89c6 89d2 6d4b 8bd5 4e2d ff0c 4e00 5904 6539 5199 6bcf 5e27 8282 7701 7ea6 20 34 35 20 5fae 79d2 3002")}
+patchWhy.ragdollMelee = {cpu=CN.makeUnicode("8eab 4f53 5012 4e0b 5230 505c 7a33 671f 95f4 9700 8981 989d 5916 7684 7269 7406 8ba1 7b97 3002")}
+patchWhy.ragdollMeleeAtBlow = {cpu=CN.makeUnicode("8eab 4f53 5012 4e0b 5230 505c 7a33 671f 95f4 9700 8981 989d 5916 7684 7269 7406 8ba1 7b97 3002")}
+patchWhy.ragdollStairs = {cpu=CN.makeUnicode("8eab 4f53 5012 4e0b 5230 505c 7a33 671f 95f4 9700 8981 989d 5916 7684 7269 7406 8ba1 7b97 3002")}
+patchWhy.ragdollMuscles = {cpu=CN.makeUnicode("6bcf 6b21 7269 7406 66f4 65b0 90fd 8981 8bfb 53d6 5012 5730 59ff 52bf 5e76 65bd 52a0 5173 8282 529b 3002")}
+patchWhy.ragdollPile = {cpu=CN.makeUnicode("53ea 6709 8eab 4f53 5728 5176 4ed6 5c38 4f53 9644 8fd1 5012 4e0b 65f6 624d 4f1a 589e 52a0 78b0 649e 8ba1 7b97 3002")}
+patchWhy.ragdollLimbs = {cpu=CN.makeUnicode("53d1 751f 80a2 4f53 8131 843d 540e 624d 4f1a 589e 52a0 6a21 578b 6570 636e 5904 7406 3002"), render=CN.makeUnicode("80a2 4f53 8131 843d 7684 8eab 4f53 9700 8981 989d 5916 7ed8 5236 6a21 578b 3002")}
+patchWhy.ragdollDrag = {cpu=CN.makeUnicode("62d6 52a8 65f6 53ea 9700 6a21 62df 4e00 5177 5c38 4f53 3002")}
+patchWhy.glassShatter = {cpu=CN.makeUnicode("73bb 7483 7834 788e 65f6 4e00 6b21 7b97 51fa 788e 7247 8f68 8ff9 3002"), gpu=CN.makeUnicode("6240 6709 98de 6563 7684 73bb 7483 788e 7247 5408 5e76 7ed8 5236 3002")}
+patchWhy.glassShatterMax = {gpu=CN.makeUnicode("5927 91cf 73bb 7483 540c 65f6 7834 788e 65f6 ff0c 8f83 9ad8 4e0a 9650 4f1a 589e 52a0 663e 5361 8d1f 62c5 3002")}
+patchNotes.loops = {none=CN.makeUnicode("5173 95ed ff0c 4f7f 7528 6e38 620f 539f 6709 5faa 73af"), exact=CN.makeUnicode("7cbe 786e 6a21 5f0f ff0c 32 34 30 20 9879 5df2 6bd4 5bf9"), all=CN.makeUnicode("5168 90e8 6539 5199 ff0c 542b 20 35 20 9879 8fd1 4f3c 6216 672a 8986 76d6 7684 6539 5199")}
+patchNotes.branches = {off=CN.makeUnicode("5173 95ed ff0c 4f7f 7528 539f 6709 5224 65ad"), checked=CN.makeUnicode("542f 7528 5df2 6bd4 5bf9 7684 20 31 32 30 20 9879 6539 5199")}
 local function installedSupportedCommit()
     local ok, commit = pcall(function()
         if Translator.getLanguage():name() ~= "CN" then return nil end
@@ -2238,12 +2601,145 @@ local function installedSupportedCommit()
         if not performance:hasPzoptOptions() then return nil end
         return performance:getPzoptUpdateInstalledCommit()
     end)
-    if ok and (commit == "fad57862" or commit == "f0bca707") then return commit end
+    if ok and commit == "c6429016-dirty" then return commit end
 end
 
 function CN.canApply()
     return installedSupportedCommit() ~= nil
 end
+
+-- c6429016-dirty
+CN.labels.sound3d=CN.makeUnicode("33 44 20 97f3 6548")
+CN.tips.sound3d=CN.makeUnicode("6309 58f0 6e90 65b9 5411 3001 906e 6321 548c 623f 95f4 5927 5c0f 6a21 62df 58f0 97f3 3002 9ed8 8ba4 5173 95ed ff0c 66f4 6539 540e 91cd 542f 6e38 620f 3002")
+CN.labels.sound3dOutput=CN.makeUnicode("64ad 653e 8bbe 5907")
+CN.tips.sound3dOutput=CN.makeUnicode("8033 673a 542f 7528 53cc 8033 5b9a 4f4d ff0c 97f3 7bb1 4fdd 7559 6e38 620f 58f0 9053 5b9a 4f4d 3002 91cd 542f 540e 751f 6548 3002")
+CN.labels.sound3dEars=CN.makeUnicode("8033 673a 5b9a 4f4d 6a21 578b")
+CN.tips.sound3dEars=CN.makeUnicode("4ec5 8033 673a 6709 6548 3002 82e5 96be 4ee5 5206 8fa8 524d 540e 65b9 ff0c 53ef 6362 53e6 4e00 79cd 6a21 578b 5e76 91cd 542f 6e38 620f 3002")
+CN.labels.sound3dWalls=CN.makeUnicode("5899 4f53 548c 5f00 53e3")
+CN.tips.sound3dWalls=CN.makeUnicode("6839 636e 5899 58c1 3001 95e8 7a97 4e0e 697c 677f 6750 8d28 8870 51cf 58f0 97f3 ff0c 6253 5f00 7684 95e8 7a97 53ef 4f20 58f0 3002")
+CN.labels.sound3dWallsPct=CN.makeUnicode("5899 4f53 9694 97f3 5f3a 5ea6")
+CN.tips.sound3dWallsPct=CN.makeUnicode("76f8 5bf9 9ed8 8ba4 9694 97f3 6548 679c 7684 767e 5206 6bd4 3002 8c03 4f4e 540e 66f4 5bb9 6613 542c 89c1 5899 540e 7684 52a8 9759 3002")
+CN.labels.sound3dReverb=CN.makeUnicode("623f 95f4 6df7 54cd")
+CN.tips.sound3dReverb=CN.makeUnicode("6309 623f 95f4 5927 5c0f 3001 5899 4f53 548c 95e8 7a97 5f00 5408 8ba1 7b97 56de 58f0 ff0c 5ba4 5916 5219 8003 8651 5468 56f4 5efa 7b51 3002")
+CN.labels.sound3dReverbPct=CN.makeUnicode("6df7 54cd 5f3a 5ea6")
+CN.tips.sound3dReverbPct=CN.makeUnicode("6309 9ed8 8ba4 6df7 54cd 7684 767e 5206 6bd4 8c03 8282 56de 58f0 5f3a 5f31 3002")
+CN.labels.overlayFpsOnly=CN.makeUnicode("4ec5 663e 793a 5e27 7387")
+CN.tips.overlayFpsOnly=CN.makeUnicode("7f29 5c0f 9762 677f ff0c 53ea 4fdd 7559 5e27 7387 6570 5b57 3002 5176 4ed6 9879 76ee 4ecd 4fdd 7559 8bbe 7f6e ff0c 5f55 5236 5185 5bb9 4e0d 53d8 3002")
+CN.labels.overlayMods=CN.makeUnicode("6a21 7ec4 20 4c 75 61 20 8017 65f6")
+CN.tips.overlayMods=CN.makeUnicode("6309 6700 8fd1 20 35 20 79d2 6bcf 5e27 8017 65f6 5217 51fa 6a21 7ec4 ff0c 5206 522b 7edf 8ba1 81ea 8eab 4ee3 7801 548c 8c03 7528 6e38 620f 811a 672c 7684 5f00 9500 3002 5176 4f59 6a21 7ec4 5408 5e76 663e 793a 3002")
+CN.labels.overlayModsFunctions=CN.makeUnicode("6bcf 4e2a 6a21 7ec4 7684 51fd 6570 660e 7ec6")
+CN.tips.overlayModsFunctions=CN.makeUnicode("5217 51fa 8017 65f6 6700 9ad8 7684 51fd 6570 3001 6e90 6587 4ef6 3001 884c 53f7 53ca 89e6 53d1 4e8b 4ef6 ff0c 65b9 4fbf 5b9a 4f4d 5361 987f 3002")
+CN.labels.overlayModsFlame=CN.makeUnicode("6a21 7ec4 20 4c 75 61 20 706b 7130 56fe")
+CN.tips.overlayModsFlame=CN.makeUnicode("5c55 793a 6700 8fd1 20 35 20 79d2 7684 6a21 7ec4 3001 4e8b 4ef6 3001 4c 75 61 20 51fd 6570 53ca 20 4a 61 76 61 20 8c03 7528 3002 8d8a 5bbd 8868 793a 8017 65f6 5360 6bd4 8d8a 9ad8 3002")
+CN.labels.overlayModsHz=CN.makeUnicode("6bcf 79d2 20 4c 75 61 20 91c7 6837 6b21 6570")
+CN.tips.overlayModsHz=CN.makeUnicode("91c7 6837 8d8a 5bc6 96c6 ff0c 8d8a 5bb9 6613 6355 6349 5c0f 6a21 7ec4 7684 8017 65f6 ff0c 540e 53f0 7ebf 7a0b 8d1f 62c5 4e5f 4f1a 589e 52a0 3002")
+CN.labels.overlayThreads=CN.makeUnicode("6700 5fd9 7684 7ebf 7a0b")
+CN.tips.overlayThreads=CN.makeUnicode("663e 793a 8fd1 20 32 20 79d2 5360 7528 5355 6838 8d85 8fc7 20 32 25 20 7684 20 4a 61 76 61 20 7ebf 7a0b ff0c 63a5 8fd1 6ee1 8f7d 65f6 52a0 4e0b 5212 7ebf ff0c 4e0d 542b 539f 751f 7ebf 7a0b 3002")
+CN.labels.overlayRecordSeconds=CN.makeUnicode("5f55 5236 65f6 957f")
+CN.tips.overlayRecordSeconds=CN.makeUnicode("6309 5f55 5236 952e ff08 9ed8 8ba4 20 46 38 ff09 5f00 59cb ff0c 9009 62e9 20 30 20 65f6 518d 6b21 6309 952e 7ed3 675f 3002 9690 85cf 9762 677f 4e5f 80fd 8bb0 5f55 3002")
+CN.labels.overlayRecordDelay=CN.makeUnicode("5f55 5236 5012 8ba1 65f6 ff08 79d2 ff09")
+CN.tips.overlayRecordDelay=CN.makeUnicode("6309 952e 540e 7b49 5f85 6307 5b9a 79d2 6570 3002 4ece 83dc 5355 5f00 59cb 5f55 5236 81f3 5c11 7b49 20 35 20 79d2 ff0c 7559 51fa 5173 95ed 83dc 5355 7684 65f6 95f4 3002")
+CN.labels.overlayRecordAuto=CN.makeUnicode("8fdb 6863 540e 81ea 52a8 5f55 5236")
+CN.tips.overlayRecordAuto=CN.makeUnicode("6bcf 5c40 6700 591a 81ea 52a8 5f00 59cb 4e00 6b21 3002 30 20 8868 793a 5173 95ed ff0c 5176 4ed6 6570 503c 8868 793a 8fdb 6863 540e 7b49 5f85 7684 79d2 6570 3002")
+CN.labels.overlayFpsColor=CN.makeUnicode("6570 503c 989c 8272 63d0 793a")
+CN.tips.overlayFpsColor=CN.makeUnicode("4e3a 5e27 7387 548c 6027 80fd 5224 65ad 7740 8272 3002 5173 95ed 65f6 9762 677f 4f7f 7528 5355 8272 3002")
+CN.labels.overlayFont=CN.makeUnicode("9762 677f 5b57 53f7")
+CN.tips.overlayFont=CN.makeUnicode("6309 5c4f 5e55 9ad8 5ea6 81ea 52a8 9009 62e9 6216 624b 52a8 8bbe 7f6e 5b57 53f7 3002 8f83 5927 5b57 53f7 4f1a 8c03 6574 8868 683c 4e0e 56fe 8868 5e03 5c40 3002")
+CN.ui["3D sound"]=CN.makeUnicode("33 44 20 97f3 6548")
+CN.ui["3D sound switches"]=CN.makeUnicode("33 44 20 97f3 6548 5f00 5173")
+CN.ui["Graphics and sound the stock game does not have. Off by default; each card says what it costs."]=CN.makeUnicode("4e3a 6e38 620f 589e 52a0 753b 9762 548c 58f0 97f3 6548 679c 3002 9ed8 8ba4 5173 95ed ff0c 5404 9879 8bf4 660e 4e2d 5217 51fa 4e86 6027 80fd 5f00 9500 3002")
+CN.ui["Every sound from where it is: measured ears on headphones, walls and openings, rooms that answer by their size."]=CN.makeUnicode("8033 673a 5b9a 4f4d 3001 5899 58c1 906e 6321 3001 95e8 7a97 4f20 58f0 548c 968f 623f 95f4 5927 5c0f 53d8 5316 7684 6df7 54cd 3002")
+CN.ui["Frame times, utilization, what the game thread does and what each mod costs, on screen."]=CN.makeUnicode("5728 5c4f 5e55 4e0a 67e5 770b 5e27 65f6 95f4 3001 8d44 6e90 5360 7528 3001 6e38 620f 7ebf 7a0b 53ca 5404 6a21 7ec4 8017 65f6 3002")
+CN.ui["Colours"]=CN.makeUnicode("989c 8272")
+CN.ui["Performance overlay: colours"]=CN.makeUnicode("6027 80fd 9762 677f 989c 8272")
+CN.ui["3D sound (every sound from where it is, through the walls and rooms in between)"]=CN.makeUnicode("33 44 20 97f3 6548 ff08 58f0 6e90 65b9 4f4d 3001 5899 4f53 906e 6321 4e0e 623f 95f4 6df7 54cd ff09")
+CN.ui["headphones"]=CN.makeUnicode("8033 673a")
+CN.ui["speakers"]=CN.makeUnicode("97f3 7bb1")
+patchNotes.sound3dOutput=patchNotes.sound3dOutput or {}
+patchNotes.sound3dOutput["headphones"]=CN.makeUnicode("8033 673a ff0c 9ed8 8ba4 4f7f 7528 53cc 8033 6ee4 6ce2")
+patchNotes.sound3dOutput["speakers"]=CN.makeUnicode("97f3 7bb1 ff0c 4f7f 7528 6e38 620f 58f0 9053 5b9a 4f4d")
+patchNotes.sound3dEars=patchNotes.sound3dEars or {}
+patchNotes.sound3dEars["kemar"]=CN.makeUnicode("9ed8 8ba4 ff0c 9ebb 7701 7406 5de5 5b66 9662 20 4b 45 4d 41 52")
+patchNotes.sound3dEars["ku100"]=CN.makeUnicode("7ea6 514b 5927 5b66 20 4e 65 75 6d 61 6e 6e 20 4b 55 20 31 30 30")
+patchNotes.overlayMods=patchNotes.overlayMods or {}
+patchNotes.overlayMods["4"]=CN.makeUnicode("8017 65f6 6700 9ad8 7684 20 34 20 4e2a 6a21 7ec4")
+patchNotes.overlayMods["8"]=CN.makeUnicode("8017 65f6 6700 9ad8 7684 20 38 20 4e2a 6a21 7ec4")
+patchNotes.overlayMods["12"]=CN.makeUnicode("8017 65f6 6700 9ad8 7684 20 31 32 20 4e2a 6a21 7ec4")
+patchNotes.overlayMods["16"]=CN.makeUnicode("8017 65f6 6700 9ad8 7684 20 31 36 20 4e2a 6a21 7ec4")
+patchNotes.overlayMods["24"]=CN.makeUnicode("8017 65f6 6700 9ad8 7684 20 32 34 20 4e2a 6a21 7ec4")
+patchNotes.overlayModsFunctions=patchNotes.overlayModsFunctions or {}
+patchNotes.overlayModsFunctions["1"]=CN.makeUnicode("8017 65f6 6700 9ad8 7684 20 31 20 4e2a 51fd 6570")
+patchNotes.overlayModsFunctions["2"]=CN.makeUnicode("8017 65f6 6700 9ad8 7684 20 32 20 4e2a 51fd 6570")
+patchNotes.overlayModsFunctions["3"]=CN.makeUnicode("8017 65f6 6700 9ad8 7684 20 33 20 4e2a 51fd 6570")
+patchNotes.overlayModsFunctions["5"]=CN.makeUnicode("8017 65f6 6700 9ad8 7684 20 35 20 4e2a 51fd 6570")
+patchNotes.overlayModsFunctions["8"]=CN.makeUnicode("8017 65f6 6700 9ad8 7684 20 38 20 4e2a 51fd 6570")
+patchNotes.overlayRecordSeconds=patchNotes.overlayRecordSeconds or {}
+patchNotes.overlayRecordSeconds["0"]=CN.makeUnicode("518d 6b21 6309 5f55 5236 952e 7ed3 675f")
+patchNotes.overlayRecordSeconds["30"]=CN.makeUnicode("33 30 20 79d2")
+patchNotes.overlayRecordSeconds["60"]=CN.makeUnicode("31 20 5206 949f")
+patchNotes.overlayRecordSeconds["120"]=CN.makeUnicode("32 20 5206 949f")
+patchNotes.overlayRecordSeconds["300"]=CN.makeUnicode("35 20 5206 949f")
+patchNotes.overlayRecordSeconds["600"]=CN.makeUnicode("31 30 20 5206 949f")
+patchNotes.overlayRecordAuto=patchNotes.overlayRecordAuto or {}
+patchNotes.overlayRecordAuto["10"]=CN.makeUnicode("8fdb 6863 20 31 30 20 79d2 540e 5f00 59cb")
+patchNotes.overlayRecordAuto["30"]=CN.makeUnicode("8fdb 6863 20 33 30 20 79d2 540e 5f00 59cb")
+patchNotes.overlayRecordAuto["60"]=CN.makeUnicode("8fdb 6863 20 36 30 20 79d2 540e 5f00 59cb")
+patchNotes.overlayFont=patchNotes.overlayFont or {}
+patchNotes.overlayFont["auto"]=CN.makeUnicode("6839 636e 5c4f 5e55 9ad8 5ea6 81ea 52a8 9009 62e9")
+patchWhy.sound3d={cpu=CN.makeUnicode("540e 53f0 8ba1 7b97 906e 6321 4e0e 53cc 8033 5b9a 4f4d 4f1a 989d 5916 5360 7528 5904 7406 5668 3002"),cores=CN.makeUnicode("540e 53f0 8ba1 7b97 906e 6321 4e0e 53cc 8033 5b9a 4f4d 4f1a 989d 5916 5360 7528 5904 7406 5668 3002")}
+patchWhy.overlayMods={cpu=CN.makeUnicode("542f 7528 65f6 7edf 8ba1 8c03 7528 6b21 6570 5e76 5728 540e 53f0 91c7 6837 20 4c 75 61 20 8c03 7528 6808 3002 6bcf 79d2 91c7 6837 5343 6b21 7ea6 5360 5355 6838 7684 20 31 25 20 81f3 20 32 25 3002"),cores=CN.makeUnicode("542f 7528 65f6 7edf 8ba1 8c03 7528 6b21 6570 5e76 5728 540e 53f0 91c7 6837 20 4c 75 61 20 8c03 7528 6808 3002 6bcf 79d2 91c7 6837 5343 6b21 7ea6 5360 5355 6838 7684 20 31 25 20 81f3 20 32 25 3002")}
+patchWhy.overlayModsHz={cpu=CN.makeUnicode("91c7 6837 8d8a 9891 7e41 ff0c 540e 53f0 7ebf 7a0b 5360 7528 8d8a 9ad8 3002"),cores=CN.makeUnicode("91c7 6837 8d8a 9891 7e41 ff0c 540e 53f0 7ebf 7a0b 5360 7528 8d8a 9ad8 3002")}
+patchWhy.overlayThreads={cpu=CN.makeUnicode("540e 53f0 6bcf 4e24 79d2 8bfb 53d6 4e00 6b21 5404 20 4a 61 76 61 20 7ebf 7a0b 7684 5904 7406 5668 7528 65f6 3002"),cores=CN.makeUnicode("540e 53f0 6bcf 4e24 79d2 8bfb 53d6 4e00 6b21 5404 20 4a 61 76 61 20 7ebf 7a0b 7684 5904 7406 5668 7528 65f6 3002")}
+patchWhy.overlayRecordSeconds={cpu=CN.makeUnicode("5f55 5236 65f6 6bcf 79d2 4e24 6b21 8bfb 53d6 8d1f 8f7d 4e0e 529f 8017 3002"),cores=CN.makeUnicode("5f55 5236 65f6 6bcf 79d2 4e24 6b21 8bfb 53d6 8d1f 8f7d 4e0e 529f 8017 3002")}
+-- c6429016-dirty
+CN.labels.visConeFast=CN.makeUnicode("4ece 8fd1 5230 8fdc 7ed8 5236 89c6 91ce 9634 5f71")
+CN.tips.visConeFast=CN.makeUnicode("8ba9 663e 5361 5c3d 65e9 8df3 8fc7 5df2 88ab 8fd1 5899 906e 6321 7684 50cf 7d20 ff0c 5e76 5728 538b 6697 65f6 8ba1 7b97 89c6 91ce 6df1 5ea6 3002 5c11 91cf 50cf 7d20 7684 660e 6697 53ef 80fd 76f8 5dee 4e00 4e24 7ea7 3002")
+patchWhy.visConeFast={gpu=CN.makeUnicode("4f5c 8005 5728 20 35 4b 20 884c 8f66 6d4b 8bd5 4e2d 6d4b 5f97 89c6 91ce 9634 5f71 8017 65f6 4ece 6bcf 5e27 20 30 2e 33 39 20 6beb 79d2 964d 81f3 20 30 2e 32 33 20 6beb 79d2 3002")}
+CN.labels.visConeCull=CN.makeUnicode("8df3 8fc7 88ab 8fd1 5899 5b8c 5168 906e 4f4f 7684 5899 5f71")
+CN.tips.visConeCull=CN.makeUnicode("9700 8981 5feb 901f 89c6 91ce 9634 5f71 3002 6309 7167 4e0e 73a9 5bb6 7684 8ddd 79bb 6392 5e8f ff0c 5728 751f 6210 9634 5f71 524d 6392 9664 6295 5f71 5b8c 5168 88ab 8fd1 5899 8986 76d6 7684 5899 58c1 3002")
+patchWhy.visConeCull={gpu=CN.makeUnicode("51cf 5c11 9634 5f71 4e09 89d2 5f62 ff0c 4f5c 8005 884c 8f66 6d4b 8bd5 4e2d 6bcf 5e27 8282 7701 7ea6 20 30 2e 31 20 6beb 79d2 3002")}
+CN.labels.visConeTiles=CN.makeUnicode("4ec5 538b 6697 6709 9634 5f71 7684 89c6 91ce 5206 5757")
+CN.tips.visConeTiles=CN.makeUnicode("9700 8981 5feb 901f 89c6 91ce 9634 5f71 4e0e 20 4f 70 65 6e 47 4c 20 34 2e 33 3002 5148 8ba1 7b97 8f6f 8fb9 ff0c 518d 53ea 5904 7406 5305 542b 9634 5f71 7684 20 33 32 20 50cf 7d20 5206 5757 3002")
+patchWhy.visConeTiles={gpu=CN.makeUnicode("4f5c 8005 884c 8f66 6d4b 8bd5 4e2d 89c6 91ce 7ed8 5236 8017 65f6 4ece 6bcf 5e27 20 30 2e 33 36 20 6beb 79d2 964d 81f3 7ea6 20 30 2e 31 31 20 6beb 79d2 3002")}
+CN.labels.compositeMdi=CN.makeUnicode("6bcf 6279 5408 6210 20 31 36 20 5f20 533a 5757 56fe 50cf")
+CN.tips.compositeMdi=CN.makeUnicode("9700 8981 20 4f 70 65 6e 47 4c 20 34 2e 35 3002 9010 50cf 7d20 5149 7167 3001 6d6e 96d5 3001 53cd 5c04 7b49 4f1a 6539 53d8 533a 5757 5408 6210 7684 589e 5f3a 6548 679c 5173 95ed 65f6 624d 4f7f 7528 3002 9a71 52a8 4e0d 652f 6301 6216 7740 8272 5668 7f16 8bd1 5931 8d25 65f6 56de 9000 3002")
+patchWhy.compositeMdi={gpu=CN.makeUnicode("4f5c 8005 7684 20 35 4b 20 884c 8f66 6d4b 8bd5 4e2d 5e27 7387 63d0 5347 7ea6 20 33 25 20 81f3 20 34 25 ff0c 53d7 6e38 620f 4e3b 7ebf 7a0b 9650 5236 65f6 53ef 80fd 6ca1 6709 63d0 5347 3002")}
+CN.labels.pplShadowCellDraw=CN.makeUnicode("9010 50cf 7d20 5149 7167 7684 624b 7535 9634 5f71 5355 5143 7ed8 5236 65b9 5f0f")
+CN.tips.pplShadowCellDraw=CN.makeUnicode("7eb9 7d20 6216 6df7 5408 6a21 5f0f 4e0b ff0c 9ed8 8ba4 4e00 6b21 7ed8 5236 671d 5411 624b 7535 7684 8868 9762 3002 4e5f 53ef 7ed8 5236 5b8c 6574 65b9 5757 3002 91cd 542f 751f 6548 3002")
+patchWhy.pplShadowCellDraw={gpu=CN.makeUnicode("4f5c 8005 5728 20 35 4b 20 4e0b 8f6c 52a8 624b 7535 65f6 ff0c 6bcf 5e27 7ed8 5236 8017 65f6 4ece 20 31 36 39 20 5fae 79d2 964d 5230 20 31 32 35 20 5fae 79d2 3002")}
+CN.labels.pplShadowThickNeeded=CN.makeUnicode("6309 9700 8ba1 7b97 624b 7535 9634 5f71 539a 5ea6")
+CN.tips.pplShadowThickNeeded=CN.makeUnicode("7eb9 7d20 6216 6df7 5408 6a21 5f0f 4e0b ff0c 4ec5 8ba1 7b97 5b9e 9645 6295 5f71 5355 5143 7684 89d2 70b9 539a 5ea6 ff0c 51cf 5c11 6df1 5ea6 8bfb 53d6 3002 91cd 542f 751f 6548 3002")
+patchWhy.pplShadowThickNeeded={gpu=CN.makeUnicode("4f5c 8005 5728 20 35 4b 20 6d4b 8bd5 4e2d 6bcf 5e27 8282 7701 7ea6 20 37 20 81f3 20 31 32 20 5fae 79d2 3002")}
+CN.labels.pplShadowCasters=CN.makeUnicode("9010 50cf 7d20 5149 7167 7684 624b 7535 6295 5f71 6765 6e90")
+CN.tips.pplShadowCasters=CN.makeUnicode("6df7 5408 6a21 5f0f 7528 7f51 683c 6295 5c04 5efa 7b51 9634 5f71 ff0c 7528 533a 5757 56fe 50cf 8865 5145 5bb6 5177 3001 6811 6728 548c 56f4 680f 3002 7f3a 5c11 20 4f 70 65 6e 47 4c 20 34 2e 33 20 8ba1 7b97 652f 6301 65f6 56de 9000 5230 7eb9 7d20 3002 4ec5 7528 7eb9 7d20 65f6 5256 9762 5899 53ef 80fd 6f0f 5149 ff0c 4ec5 7528 7f51 683c 65f6 5bb6 5177 548c 6811 6728 6ca1 6709 9634 5f71 3002 91cd 542f 751f 6548 3002")
+patchWhy.pplShadowCasters={gpu=CN.makeUnicode("4f5c 8005 7684 20 35 4b 20 6d4b 8bd5 4e2d ff0c 6df7 5408 3001 7eb9 7d20 3001 7f51 683c 548c 53e0 52a0 6a21 5f0f 6bcf 5e27 5206 522b 8017 65f6 20 31 31 36 3001 31 34 34 3001 32 31 20 548c 20 31 35 35 20 5fae 79d2 3002")}
+patchWhy.visConeCull.cores=CN.makeUnicode("540e 53f0 7ebf 7a0b 9700 8981 5bf9 5899 58c1 6392 5e8f ff0c 4f5c 8005 884c 8f66 6d4b 8bd5 4e2d 6bcf 4e2a 89c6 91ce 591a 8fb9 5f62 7ea6 591a 7528 20 30 2e 30 38 20 6beb 79d2 3002")
+patchNotes.pplShadowCasters={hybrid=CN.makeUnicode("9ed8 8ba4 ff0c 5efa 7b51 7528 7f51 683c ff0c 5176 4f59 7528 533a 5757 56fe 50cf"),texels=CN.makeUnicode("4ec5 533a 5757 56fe 50cf"),mesh=CN.makeUnicode("4ec5 5efa 7b51 7f51 683c"),both=CN.makeUnicode("533a 5757 56fe 50cf 4e0e 7f51 683c 53e0 52a0")}
+patchNotes.pplShadowCellDraw={faces=CN.makeUnicode("9ed8 8ba4 ff0c 53ea 7ed8 5236 671d 5411 624b 7535 7684 8868 9762"),instanced=CN.makeUnicode("5b9e 4f8b 5316 7ed8 5236 5b8c 6574 65b9 5757"),pull=CN.makeUnicode("4e00 6b21 7ed8 5236 6240 6709 5b8c 6574 65b9 5757")}
+-- December 22 rendered grass. Section names remain upstream routing keys.
+CN.ui["Rendered grass"] = CN.makeUnicode("7acb 4f53 8349 5730")
+CN.labels.grassReal = CN.makeUnicode("7acb 4f53 8349 5730")
+CN.tips.grassReal = CN.makeUnicode("5728 6240 6709 7f29 653e 7ea7 522b 9010 7247 7ed8 5236 8349 53f6 ff0c 66ff 6362 5e73 9762 8349 5730 548c 5c0f 8349 4e1b 3002 8349 53f6 4f1a 968f 98ce 6446 52a8 ff0c 88ab 884c 4eba 548c 8f66 8f86 538b 5012 ff0c 4e5f 4f1a 88ab 8fd1 6218 6325 51fb 5272 77ed 3002")
+patchWhy.grassReal = { gpu = CN.makeUnicode("751f 6210 533a 5757 7eb9 7406 65f6 7ed8 5236 8349 53f6 3002 5927 9762 79ef 8349 5730 968f 98ce 6446 52a8 4f1a 589e 52a0 663e 5361 8d1f 62c5 3002") }
+CN.labels.grassRealDensity = CN.makeUnicode("7acb 4f53 8349 5730 6bcf 683c 5355 8fb9 8349 53f6 6570")
+CN.tips.grassRealDensity = CN.makeUnicode("6bcf 683c 8349 53f6 6570 91cf 7ea6 4e3a 6b64 6570 7684 5e73 65b9 ff0c 90e8 5206 4f4d 7f6e 4f1a 968f 673a 7559 7a7a 3002 9ed8 8ba4 6bcf 8fb9 20 31 34 20 7247 3002")
+patchWhy.grassRealDensity = { gpu = CN.makeUnicode("5bc6 5ea6 8d8a 9ad8 ff0c 5730 9762 7eb9 7406 751f 6210 8017 65f6 8d8a 957f 3002") }
+CN.labels.grassRealHeightPct = CN.makeUnicode("7acb 4f53 8349 5730 9ad8 5ea6 ff08 25 ff09")
+CN.tips.grassRealHeightPct = CN.makeUnicode("8c03 6574 8349 53f6 7684 9ad8 5ea6 3002 31 30 30 25 20 5bf9 5e94 4fee 526a 8fc7 7684 77ed 8349 576a 3002")
+patchWhy.grassRealHeightPct = { gpu = CN.makeUnicode("8349 53f6 8d8a 9ad8 ff0c 7ed8 5236 5730 9762 7eb9 7406 65f6 8986 76d6 7684 8303 56f4 8d8a 5927 ff0c 8017 65f6 8d8a 957f 3002") }
+CN.labels.grassRealFarWind = CN.makeUnicode("6574 7247 8349 5730 968f 98ce 6446 52a8")
+CN.tips.grassRealFarWind = CN.makeUnicode("8ba9 6574 7247 8349 5730 968f 98ce 6447 52a8 ff0c 9700 8981 540c 65f6 5f00 542f 690d 88ab 6446 52a8 3002 5173 95ed 540e 8349 5730 9759 6b62 3002")
+CN.labels.grassRealFarWaves = CN.makeUnicode("6574 7247 8349 5730 7684 98ce 6d6a")
+CN.tips.grassRealFarWaves = CN.makeUnicode("8ba9 98ce 5439 8fc7 6574 7247 8349 5730 65f6 5f62 6210 8d77 4f0f 7684 6ce2 6d6a ff0c 9700 8981 5f00 542f 6574 7247 8349 5730 968f 98ce 6446 52a8 3002")
+CN.labels.grassRealFarForward = CN.makeUnicode("6574 7247 8349 5730 7684 5b8c 6574 6446 5e45")
+CN.tips.grassRealFarForward = CN.makeUnicode("8ba9 6240 6709 8349 53f6 968f 98ce 5f2f 66f2 3002 5173 95ed 540e 8349 53f6 53ea 8f7b 5fae 6643 52a8 ff0c 53ef 51cf 5c11 663e 5361 5f00 9500 3002")
+CN.labels.grassRealEdges = CN.makeUnicode("7acb 4f53 8349 5730 81ea 7136 8fb9 7f18")
+CN.tips.grassRealEdges = CN.makeUnicode("9760 8fd1 5c0f 5f84 3001 6c99 5730 3001 6ce5 571f 6216 516c 8def 65f6 ff0c 8349 53f6 9010 6e10 7a00 758f 5e76 7565 5411 8def 9762 503e 659c 3002 5173 95ed 540e 4f7f 7528 5730 56fe 539f 6709 8fb9 754c 3002")
+patchWhy.grassRealEdges = { gpu = CN.makeUnicode("8349 5730 8fb9 7f18 7684 5730 9762 7eb9 7406 9700 8981 7a0d 957f 7684 751f 6210 65f6 95f4 3002") }
+CN.labels.grassRealTufts = CN.makeUnicode("5c06 5c0f 8349 4e1b 7ed8 5236 4e3a 9ad8 8349")
+CN.tips.grassRealTufts = CN.makeUnicode("628a 5730 9762 4e0a 7684 5c0f 8349 4e1b 8d34 56fe 6362 6210 4e00 7c07 7c07 968f 98ce 6447 52a8 7684 9ad8 8349 3002")
+CN.labels.grassRealCalibrate = CN.makeUnicode("5339 914d 539f 6709 8349 5730 989c 8272")
+CN.tips.grassRealCalibrate = CN.makeUnicode("8ba9 6574 7247 8349 576a 7684 5e73 5747 989c 8272 4e0e 539f 8d34 56fe 4e00 81f4 3002 5173 95ed 540e 76f4 63a5 4f7f 7528 7d20 6750 7684 989c 8272 ff0c 53d7 6df1 8272 8349 6839 548c 95f4 9699 5f71 54cd ff0c 6574 4f53 770b 8d77 6765 7ea6 6697 4e09 5206 4e4b 4e00 3002")
 
 function CN.install()
     if CN.applied or not PzoptSettings or not PzoptOptionSections or not PzoptSettingsLayout then return end
@@ -2258,8 +2754,13 @@ function CN.install()
             count = count + 1
         end
         if CN.tips[e.key] then e.tip = CN.tips[e.key]; tips = tips + 1 end
+        if patchWhy[e.key] and e.why then
+            for axis, txt in pairs(patchWhy[e.key]) do
+                if e.why[axis] then e.why[axis] = txt end
+            end
+        end
         for value, note in pairs(e.note or {}) do
-            e.note[value] = CN.notes[note] or CN.ui[note] or note
+            e.note[value] = (patchNotes[e.key] and patchNotes[e.key][value]) or CN.notes[note] or CN.ui[note] or note
         end
     end
     for _, page in ipairs(PzoptOptionSections()) do
@@ -2280,6 +2781,17 @@ function CN.install()
         end
     end
     layoutText(PzoptSettingsLayout, {})
+    if PzoptSettingsLayout.leaves and PzoptSettingsLayout.leaves.overlayMods then PzoptSettingsLayout.leaves.overlayMods.label=CN.makeUnicode("5217 51fa 7684 6a21 7ec4 6570"); PzoptSettingsLayout.leaves.overlayMods.tip=CN.tips.overlayMods end
+    if PzoptSettingsLayout.leaves and PzoptSettingsLayout.leaves.overlayModsFunctions then PzoptSettingsLayout.leaves.overlayModsFunctions.label=CN.makeUnicode("5217 51fa 7684 51fd 6570 6570"); PzoptSettingsLayout.leaves.overlayModsFunctions.tip=CN.tips.overlayModsFunctions end
+    if PzoptSettingsLayout.leaves and PzoptSettingsLayout.leaves.overlayGraph then PzoptSettingsLayout.leaves.overlayGraph.label=CN.makeUnicode("56fe 8868 5e27 6570"); PzoptSettingsLayout.leaves.overlayGraph.tip=CN.tips.overlayGraph end
+    if PzoptSettingsLayout.leaves and PzoptSettingsLayout.leaves.overlayRecordAuto then PzoptSettingsLayout.leaves.overlayRecordAuto.label=CN.makeUnicode("8fdb 6863 540e 7b49 5f85 65f6 95f4"); PzoptSettingsLayout.leaves.overlayRecordAuto.tip=CN.tips.overlayRecordAuto end
+    local loopLeaf = PzoptSettingsLayout.leaves and PzoptSettingsLayout.leaves.loops
+    if loopLeaf then loopLeaf.label = CN.makeUnicode("6539 5199 8303 56f4"); loopLeaf.tip = CN.tips.loops end
+    local fireLeaf = PzoptSettingsLayout.leaves and PzoptSettingsLayout.leaves.fireLampShare
+    if fireLeaf then
+        fireLeaf.label = CN.makeUnicode("5171 7528 8303 56f4")
+        fireLeaf.tip = CN.makeUnicode("706b 5149 5141 8bb8 504f 79bb 71c3 70e7 89d2 8272 7684 8ddd 79bb 3002 540c 683c 5171 7528 65f6 4fdd 6301 539f 7248 753b 9762 3002")
+    end
     for _, axis in ipairs(PzoptSettings.AXES or {}) do axis.label = CN.ui[axis.label] or axis.label end
     PzoptSettings.RESTART_NOTE = CN.strings["s162"]
     PzoptSettings.LIVE_NOTE = CN.strings["s161"]
@@ -2288,7 +2800,7 @@ function CN.install()
     PzoptSettings.UNINSTALL_TITLE = CN.strings["s194"]
     PzoptSettings.UNINSTALL_TIP = CN.strings["s193"]
     PzoptSettings.UNINSTALL_CONFIRM = CN.strings["s192"]
-    if commit == "fad57862" then
+    if commit == "c6429016-dirty" then
         PzoptSettings.UNINSTALL_TIP = PzoptSettings.UNINSTALL_TIP .. " " .. CN.makeUnicode("57 69 6e 64 6f 77 73 ff1a 82e5 20 53 74 65 61 6d 20 542f 52a8 9009 9879 5f15 7528 20 70 7a 6f 70 74 2d 6c 61 75 6e 63 68 2e 63 6d 64 ff0c 5378 8f7d 540e 8bf7 6e05 9664 6b64 9879 ff0c 5426 5219 6e38 620f 65e0 6cd5 4ece 20 53 74 65 61 6d 20 542f 52a8 3002")
         PzoptSettings.UNINSTALL_CONFIRM = PzoptSettings.UNINSTALL_CONFIRM .. CN.makeUnicode("a a 57 69 6e 64 6f 77 73 ff1a 82e5 20 53 74 65 61 6d 20 542f 52a8 9009 9879 5f15 7528 a 70 7a 6f 70 74 2d 6c 61 75 6e 63 68 2e 63 6d 64 ff0c 5378 8f7d 540e 8bf7 6e05 9664 6b64 9879 ff0c a 5426 5219 6e38 620f 65e0 6cd5 4ece 20 53 74 65 61 6d 20 542f 52a8 3002")
     end

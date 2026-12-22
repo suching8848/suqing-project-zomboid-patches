@@ -1,5 +1,15 @@
 # 蘇清的好彩香烟菜单修复 / SuQing's Lucky Strike Menu Fix
 
+## B42.23.0 · 2026-12-23
+
+SuQingLuckyStrikeMenuFix_4221 · 0.2.2 · [创意工坊 / Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928)
+
+右键展开同名的食物和非食物堆叠时保留原有操作。
+
+Keep the original actions when a stack mixes food and non-food items with the same name.
+
+## 历史说明 / Earlier notes
+
 **0.1.1-rc.5 · 2026-11-30**
 
 CleanUI 2.10.8 混组香烟右键菜单 适用范围与依赖按本版 mod.info。游戏内验收按各项记录。

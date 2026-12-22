@@ -1,5 +1,15 @@
 # 蘇清的提示框与融合物品栏修复
 
+## B42.23.0 · 2026-12-23
+
+SuQingUIInteractionFixes · 1.0.9 · [创意工坊 / Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928)
+
+刷新融合物品栏后恢复可见选区与 Shift 起点。
+
+Restore visible selections and the Shift anchor when the combined inventory refreshes.
+
+## 历史说明 / Earlier notes
+
 **1.0.6 · 2026-11-30**
 
 CleanUI 2.10.8 背包选区与 Shift 连选 适用范围与依赖按本版 mod.info。游戏内验收按各项记录。

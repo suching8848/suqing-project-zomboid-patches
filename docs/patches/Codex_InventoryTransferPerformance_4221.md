@@ -1,5 +1,15 @@
 # 蘇清的批量转移库存刷新优化补丁 / SuQing’s Bulk Transfer Inventory Refresh Optimization Patch
 
+## B42.23.0 · 2026-12-23
+
+Codex_InventoryTransferPerformance_4221 · 1.3.0 · [创意工坊 / Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928)
+
+适配 CleanUI 2.11.0 的批量转移。可选 Java 加速支持 PZO c6429016-dirty。
+
+Update batch transfers for CleanUI 2.11.0. Optional Java acceleration supports PZO c6429016-dirty.
+
+## 历史说明 / Earlier notes
+
 **1.2.7 · 2026-11-30**
 
 CleanUI 2.10.8 批量转移刷新合并 适用范围与依赖按本版 mod.info。游戏内验收按各项记录。

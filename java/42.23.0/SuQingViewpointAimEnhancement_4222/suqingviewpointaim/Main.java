@@ -21,7 +21,7 @@ public final class Main {
     static final String ID = "SuQingViewpointAimEnhancement_4222";
     static final String LOG = "[" + ID + "] ";
     static final String GAME = "42.23.0";
-    static final String VIEWPOINT_HASH = "5094c574ec906308dfdad8fbba67c63ba7dbbb2364f1647093fa43772082c485";
+    static final String VIEWPOINT_HASH = "2acbefd11a7676c28efa661d440967c75ae992156b6ea52b2b35b38597f7f4bc";
     static final String BUDDY_HASH = "eb79b9876332010733a8e0d7ce4fe0377846059a9e28859029e2a0fb449f6cf2";
     private static AimTransform transformer;
 

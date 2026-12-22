@@ -8,7 +8,7 @@ local M = SuQingUIInteractionFixes.proximitySelection or {}
 SuQingUIInteractionFixes.proximitySelection = M
 if M.loaded then return end
 M.loaded = true
-M.version = "1.0.8"
+M.version = "1.0.9"
 M.enabled = true
 M.stats = { captured = 0, restored = 0, invalidated = 0 }
 
@@ -192,7 +192,7 @@ local function install()
     local cleanVersion = info and info.getModVersion and tostring(info:getModVersion())
     local branch = info and info.getVersionDir and info:getVersionDir()
     local branchName = type(branch) == "string" and branch:gsub("\\", "/"):match("/([^/]+)/?$")
-    local reviewedRecent = branchName == "42.23" and cleanVersion == "2.10.10"
+    local reviewedRecent = branchName == "42.23" and (cleanVersion == "2.10.10" or cleanVersion == "2.11.0")
     if not reviewedRecent then
         print("[SuQing UI Interaction] proximity selection inactive; unreviewed CleanUI version or branch")
         return
@@ -342,6 +342,13 @@ knownClosure = function(fn, id, version, relativePath)
     local info = getModInfoByID(id) or getModInfoByID("\\" .. id)
     local dir = info and info.getVersionDir and info:getVersionDir()
     if type(dir) ~= "string" or not info.getModVersion or tostring(info:getModVersion()) ~= version then return false end
+    -- The 2.11.0 mode switcher can reinstall UI functions. Only adapt the
+    -- original pane renderer verified in the 42.23 branch.
+    if id == "CleanUI" and version == "2.11.0" then
+        if type(getFirstLineOfClosure) ~= "function" then return false end
+        local lineOK, line = pcall(getFirstLineOfClosure, fn)
+        if not lineOK or line ~= 5766 then return false end
+    end
     local ok, source = pcall(getFilenameOfClosure, fn)
     return ok and type(source) == "string"
         and source:gsub("^@", ""):gsub("\\", "/"):lower()

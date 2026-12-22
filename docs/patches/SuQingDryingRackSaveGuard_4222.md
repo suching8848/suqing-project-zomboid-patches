@@ -1,5 +1,15 @@
 # 蘇清的晾晒架存档保护 / SuQing's Drying Rack Save Guard
 
+## B42.23.0 · 2026-12-23
+
+SuQingDryingRackSaveGuard_4222 · 0.2.2 · [创意工坊 / Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928)
+
+晾晒架存档保护需要 ZombieBuddy 2.3.4 和 PZO c6429016-dirty。
+
+Rack save protection requires ZombieBuddy 2.3.4 and PZO c6429016-dirty.
+
+## 历史说明 / Earlier notes
+
 **0.1.0-rc.2 · 2026-11-30**
 
 为原版小、中、大皮革晾晒架保留恢复记录。适用单人 B42.22.2 与 PZ Optimization fad57862。 适用范围与依赖按本版 mod.info。游戏内验收按各项记录。

@@ -2,6 +2,35 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## B42.23.0 · 2026-12-23
+
+[2026.12.23-85](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928) · [发布核验](publishing/42.23.0-3832223928.json)
+
+8 项兼容更新。CleanUI 2.11.0 下保留融合物品栏选区，修复混合堆叠右键和滚动侧栏拖放，适配批量转移。转移、晾晒架保护和 MFS 升级刷新适配 PZO c6429016-dirty。瞄准与模拟支持 Viewpoint 0.1.7.2 最新热修（2acbefd1）。更新 Java 组件后请按加载器提示重新批准。
+
+| Mod ID | 版本 | 改动 |
+| --- | --- | --- |
+| [SuQingUIInteractionFixes](docs/patches/SuQingUIInteractionFixes.md) | 1.0.9 | 刷新融合物品栏后恢复可见选区与 Shift 起点。 |
+| [SuQingLuckyStrikeMenuFix_4221](docs/patches/SuQingLuckyStrikeMenuFix_4221.md) | 0.2.2 | 右键展开同名的食物和非食物堆叠时保留原有操作。 |
+| [SuQingCleanUIContainerDrag_4222](docs/patches/SuQingCleanUIContainerDrag_4222.md) | 1.0.4 | 按侧栏滚动距离校正容器按钮的插入位置。 |
+| [Codex_InventoryTransferPerformance_4221](docs/patches/Codex_InventoryTransferPerformance_4221.md) | 1.3.0 | 适配 CleanUI 2.11.0 的批量转移。可选 Java 加速支持 PZO c6429016-dirty。 |
+| [SuQingDryingRackSaveGuard_4222](docs/patches/SuQingDryingRackSaveGuard_4222.md) | 0.2.2 | 晾晒架存档保护需要 ZombieBuddy 2.3.4 和 PZO c6429016-dirty。 |
+| [SuQingMFSFirearmUpgrade_4221](docs/patches/SuQingMFSFirearmUpgrade_4221.md) | 0.14.1 | 枪械升级刷新支持 PZO c6429016-dirty。保留原工坊音效。 |
+| [SuQingViewpointAimEnhancement_4222](docs/patches/SuQingViewpointAimEnhancement_4222.md) | 0.1.2 | 适配 Viewpoint 0.1.7.2 热修版的瞄准校验。 |
+| [SuQingViewpointSimulation_4222](docs/patches/SuQingViewpointSimulation_4222.md) | 0.1.2 | 适配 Viewpoint 0.1.7.2 热修版的模拟校验。 |
+
+### 仅 GitHub 源码
+
+下列三个项目提供原创代码和重建说明，工坊合集仍为 75 项。
+
+- [CodexPZOptimization_CN_4221](docs/patches/CodexPZOptimization_CN_4221.md) · 1.4.7 · 简体中文设置翻译适配 PZO c6429016-dirty。仅提供原创翻译辅助脚本，需另备 PZO。未附带上游菜单或完整安装包。
+- [SuQingMoreItemInfoText_4222](docs/patches/SuQingMoreItemInfoText_4222.md) · 1.2.1 · 适配星河属性和套装效果的合并绘制。使用本机 More Item Information 原件生成 ItemInfo.lua。
+- [SuQingNarcoticsMoodlesCompat_4222](docs/patches/SuQingNarcoticsMoodlesCompat_4222.md) · 1.1.0 · 在角色时钟下方排列 They Knew 和 N&C 的状态图标。仅在启用 Moodles in Lua 时运行对应纹理修复。使用旧版 1.0.1 的本地修复文件生成 MoodlesIn.lua。
+
+已核对离线测试及 Steam 匿名下载文件。实际游戏表现待验证。
+
+## 以往发布与使用说明
+
 ## B42.23.0 · 2026-12-20
 
 [2026.12.20-84](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928) · [发布核验](publishing/42.23.0-3832223928.json)

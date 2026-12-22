@@ -41,10 +41,10 @@ public final class Main {
     static boolean verified(Path gfl, Path mfs, Path mine) throws Exception {
         var build=new Properties();
         try(var stream=Files.newInputStream(Path.of("pzopt/build-info.properties"))) {build.load(stream);}
-        return "b14d4982".equals(build.getProperty("commit")) && "bda9fe80f6".equals(build.getProperty("revision"))
+        return "c6429016-dirty".equals(build.getProperty("commit")) && "bda9fe80f6".equals(build.getProperty("revision"))
             && GAME.equals(build.getProperty("jar.sha256")) && GAME.equals(hash(Path.of("projectzomboid.jar")))
             && BUDDY.equals(hash(Path.of(Loader.class.getProtectionDomain().getCodeSource().getLocation().toURI())))
-            && "284102e8622395acf3591f282e7dbfe698f0dfed39179d8e3916b330e6e819f4".equals(hash(Path.of("pzopt/agent/pzopt-agent.jar")))
+            && "415435fcc1ac2addc7e9f8f87f8333c91d86985a9fda41a16cf97b7b45c98a15".equals(hash(Path.of("pzopt/agent/pzopt-agent.jar")))
             && "420b03816a155a3ba0ce6b8a41d2b1fcac7be6cbcf0c0fe6048c4e556a82d883".equals(hash(Path.of("media/lua/shared/luautils.lua")))
             && "023e4eeba9ddbbd113ccaade4f27b401b5b37b624b68eae325b1cca246554806".equals(hash(gfl.resolve("GFL2WeaponBalance.lua")))
             && "2a15d12ad68cbf7b3be14202098800ec90ec6f5535420f4f6f0d29ca711aaa35".equals(hash(gfl.resolve("GFL2WeaponAttachments.lua")))

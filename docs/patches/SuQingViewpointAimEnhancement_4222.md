@@ -1,5 +1,15 @@
 # 蘇清的瞄准增强补丁 / SuQing's Viewpoint Aim Enhancement
 
+## B42.23.0 · 2026-12-23
+
+SuQingViewpointAimEnhancement_4222 · 0.1.2 · [创意工坊 / Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928)
+
+适配 Viewpoint 0.1.7.2 热修版的瞄准校验。
+
+Recognize the Viewpoint 0.1.7.2 hotfix for aiming.
+
+## 历史说明 / Earlier notes
+
 `SuQingViewpointAimEnhancement_4222` · 0.1.0 · Project Zomboid B42.22.2 单人 / single-player
 
 ## 中文

@@ -1,11 +1,11 @@
-name=SuQing's N&C Moodles in Lua Fix
+name=SuQing's N&C and They Knew Moodle Layout Fix
 namezh=蘇清的 N&C 状态图标兼容修复
 id=SuQingNarcoticsMoodlesCompat_4222
 author=SuQing
-modversion=1.0.1
-require=\moodlesinlua,\N&CsNarcotics
-loadModAfter=moodlesinlua,N&CsNarcotics
-description=Fixes the N&C and Moodles in Lua texture refresh error. Keeps N&C and They Knew built-in moodles in separate rows.
-descriptionzh=修复 N&C 与 Moodles in Lua 共用时的状态图标贴图刷新报错。让 N&C 和 They Knew 自绘状态图标错开排列。
+modversion=1.1.0
+require=\N&CsNarcotics
+loadModAfter=N&CsNarcotics,moodlesinlua,TheyKnewContinued,LUOYE_ClockCore,LUOYE_ClockSaber,CharacterMoodlesB42,SaberMoodlesB42
+description=Single player 42.23.0. Requires N&C. Keeps built-in They Knew and N&C moodles below the optional Character Clock and speed controls. The legacy texture fix runs only with Moodles in Lua.
+descriptionzh=单人 42.23.0，需 N&C。让 They Knew 自绘状态与 N&C 图标分行，在角色时钟和时间按钮下方排列。仅启用 Moodles in Lua 时加载旧版贴图修复。
 versionMin=42.23.0
 versionMax=42.23.0

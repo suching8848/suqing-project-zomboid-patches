@@ -21,7 +21,7 @@ public final class Main {
     private static final String LOG = "[SuQingViewpointSimulation] ";
     private static final String BUILD = "42.23.0";
     private static final String VIEWPOINT_SHA256 =
-        "5094c574ec906308dfdad8fbba67c63ba7dbbb2364f1647093fa43772082c485";
+        "2acbefd11a7676c28efa661d440967c75ae992156b6ea52b2b35b38597f7f4bc";
     private static final String OPTION_ROW = "combobox|SuQingViewpointSimulation_4222|mode|";
     private static final Mode DEFAULT_MODE = Mode.HZ_60;
     private static volatile Controller controller;

@@ -1,7 +1,9 @@
 [h1]蘇清的补丁合集 / SuQing’s Patch Collection[/h1]
-2026.12.20-84 · 75 个可选子模组 / 75 optional modules
+2026.12.23-85 · 75 个可选子模组 / 75 optional modules
 [b]B42.23.0[/b] 74 项，旧手柄提示修复仅限旧版。 / 74 supported branches. Legacy Prompt Fix is for older builds.
 按需启用并订阅前置。 / Enable only what you need with its dependencies.
+8 项更新 / 8 fixes · CleanUI 2.11.0 · PZO c6429016-dirty · Viewpoint 0.1.7.2 (2acbefd1)
+离线验证，游戏内待验。 / Offline checks passed. In-game testing pending.
 
 [url=https://github.com/suching8848/suqing-project-zomboid-patches]源码仓库 / Source repository[/url]
 [h2]Xixi 高危掉落 / Xixi Loot[/h2]
@@ -16,7 +18,7 @@ Codex_StimCompatibility_4221 1.1.1 · B42.23.0
 针剂、空针管和笔各重 0.01，独立笔持续 240 游戏分钟。联机待实测。
 Stims, empties and pens weigh 0.01. Separate pen lasts 240 game minutes. Live MP tests pending.
 [h2]同名物品混组菜单修复 / Mixed Stack Menu Fix[/h2]
-SuQingLuckyStrikeMenuFix_4221 0.2.0 · CleanUI 2.10.9
+SuQingLuckyStrikeMenuFix_4221 0.2.2 · CleanUI 2.11.0
 修复食物和非食物同名混组时的右键报错。沿用好彩补丁 ID，军粮可选。联机实测待验。
 Fixes mixed food stacks. Same Lucky Strike ID. MRE optional. Live tests pending.
 [h2]军粮香烟 × 传奇打火机 / MRE × Legendary Lighter[/h2]
@@ -42,8 +44,8 @@ Clothing 1.5.0 adds ghillie layers and shoulder pads. Weight 1.2.1 requires Terz
 [*]VGE 胸挂归位 / VGE chest rig return
 [*]玩具模组液体提示 / Toy fluid tooltip
 [/list]
-酿酒书停用前先 RestoreOriginal 并保存。Java 更新须重新批准。晾晒架保护需 PZO b14d4982 和 ZombieBuddy 2.3.4。
-Save after RestoreOriginal before disabling Brewing 50x. Reapprove updated JARs. Rack Guard needs PZO b14d4982 and ZombieBuddy 2.3.4.
+酿酒书停用前先 RestoreOriginal 并保存。Java 更新须重新批准。晾晒架保护需 PZO c6429016-dirty 和 ZombieBuddy 2.3.4。
+Save after RestoreOriginal before disabling Brewing 50x. Reapprove updated JARs. Rack Guard needs PZO c6429016-dirty and ZombieBuddy 2.3.4.
 [h2]补丁 / Modules[/h2]
 [list]
 [*]晾晒架存档保护 / Drying Rack Save Guard

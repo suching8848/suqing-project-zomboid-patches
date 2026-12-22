@@ -2,6 +2,35 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## B42.23.0 · 2026-12-23
+
+[2026.12.23-85](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928) · [Release checks](publishing/42.23.0-3832223928.json)
+
+Eight compatibility updates. CleanUI 2.11.0 keeps inventory selections and handles mixed stacks, scrolled container lists and batch transfers. Transfer, rack protection and MFS upgrade refresh support PZO c6429016-dirty. Aim and simulation support the Viewpoint 0.1.7.2 hotfix (2acbefd1). Review and approve updated JARs in the loader.
+
+| Mod ID | Version | Changes |
+| --- | --- | --- |
+| [SuQingUIInteractionFixes](docs/patches/SuQingUIInteractionFixes.md) | 1.0.9 | Restore visible selections and the Shift anchor when the combined inventory refreshes. |
+| [SuQingLuckyStrikeMenuFix_4221](docs/patches/SuQingLuckyStrikeMenuFix_4221.md) | 0.2.2 | Keep the original actions when a stack mixes food and non-food items with the same name. |
+| [SuQingCleanUIContainerDrag_4222](docs/patches/SuQingCleanUIContainerDrag_4222.md) | 1.0.4 | Account for sidebar scrolling when reordering container buttons. |
+| [Codex_InventoryTransferPerformance_4221](docs/patches/Codex_InventoryTransferPerformance_4221.md) | 1.3.0 | Update batch transfers for CleanUI 2.11.0. Optional Java acceleration supports PZO c6429016-dirty. |
+| [SuQingDryingRackSaveGuard_4222](docs/patches/SuQingDryingRackSaveGuard_4222.md) | 0.2.2 | Rack save protection requires ZombieBuddy 2.3.4 and PZO c6429016-dirty. |
+| [SuQingMFSFirearmUpgrade_4221](docs/patches/SuQingMFSFirearmUpgrade_4221.md) | 0.14.1 | Update firearm upgrade refresh for PZO c6429016-dirty. Workshop audio is unchanged. |
+| [SuQingViewpointAimEnhancement_4222](docs/patches/SuQingViewpointAimEnhancement_4222.md) | 0.1.2 | Recognize the Viewpoint 0.1.7.2 hotfix for aiming. |
+| [SuQingViewpointSimulation_4222](docs/patches/SuQingViewpointSimulation_4222.md) | 0.1.2 | Recognize the Viewpoint 0.1.7.2 hotfix for simulation. |
+
+### GitHub source only
+
+These three projects provide original sources and build notes. The Workshop collection still contains 75 modules.
+
+- [CodexPZOptimization_CN_4221](docs/patches/CodexPZOptimization_CN_4221.md) · 1.4.7 · Simplified Chinese settings for PZO c6429016-dirty. This source snapshot includes the translation helper only. Supply PZO separately. The upstream menu and complete mod are omitted.
+- [SuQingMoreItemInfoText_4222](docs/patches/SuQingMoreItemInfoText_4222.md) · 1.2.1 · Display XingHe attributes and set effects together. Rebuild ItemInfo.lua from a local copy of More Item Information.
+- [SuQingNarcoticsMoodlesCompat_4222](docs/patches/SuQingNarcoticsMoodlesCompat_4222.md) · 1.1.0 · Arrange They Knew and N&C icons below the character clock. Run the texture fix only when Moodles in Lua is enabled. Rebuild MoodlesIn.lua using the locally patched 1.0.1 input.
+
+Offline checks passed. Every file matched the anonymous Steam download. In-game testing is pending.
+
+## Earlier releases and usage notes
+
 ## B42.23.0 · 2026-12-20
 
 [2026.12.20-84](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928) · [Release verification](publishing/42.23.0-3832223928.json)

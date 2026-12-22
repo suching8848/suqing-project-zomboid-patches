@@ -1,5 +1,15 @@
 # 蘇清的 Viewpoint 模拟频率 / SuQing's Viewpoint Simulation Control
 
+## B42.23.0 · 2026-12-23
+
+SuQingViewpointSimulation_4222 · 0.1.2 · [创意工坊 / Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928)
+
+适配 Viewpoint 0.1.7.2 热修版的模拟校验。
+
+Recognize the Viewpoint 0.1.7.2 hotfix for simulation.
+
+## 历史说明 / Earlier notes
+
 `SuQingViewpointSimulation_4222` 0.1.0 支持 B42.22.2 单人。需要 Viewpoint 0.1.7 工坊验签热修、ZombieBuddy 2.3.4 和本补丁的 Java 批准。由独立 Java 模组接入现装 Viewpoint 的固定模拟选项。
 
 在原版游戏的 **选项 → 模组 → Viewpoint 模拟频率** 选择 **30 Hz**、**60 Hz** 或 **关闭**，点击 **应用**。默认 60 Hz，目标模拟间隔约 16.7 ms。更高频率会增加游戏线程负荷，实际帧率取决于场景和运行条件。关闭后按常规游戏循环和配置中的显示限帧运行。

@@ -1,5 +1,21 @@
 # 蘇清的物品详情提示修复 / SuQing's More Item Information Tooltip Fix
 
+## B42.23.0 · 2026-12-23
+
+SuQingMoreItemInfoText_4222 · 1.2.1 · 仅提供部分源码 / Partial source only
+
+适配星河属性和套装效果的合并绘制。使用本机 More Item Information 原件生成 ItemInfo.lua。
+
+Display XingHe attributes and set effects together. Rebuild ItemInfo.lua from a local copy of More Item Information.
+
+[本地重建工具 / Local build tool](../../tools/build_more_item_tooltip_4223.py) · [输入和输出校验 / Input and output hashes](../../publishing/source-only-42.23.0.json)
+
+~~~shell
+python tools/build_more_item_tooltip_4223.py <input.lua> <output.lua>
+~~~
+
+## 历史说明 / Earlier notes
+
 SuQingMoreItemInfoText_4222 · 1.0.0 · Build 42.22.2 单人 / Single-player
 
 ## 中文

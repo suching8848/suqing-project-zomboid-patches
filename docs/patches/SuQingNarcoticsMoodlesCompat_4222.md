@@ -1,5 +1,21 @@
 # 蘇清的 N&C 状态图标兼容修复 / SuQing's N&C Moodles in Lua Fix
 
+## B42.23.0 · 2026-12-23
+
+SuQingNarcoticsMoodlesCompat_4222 · 1.1.0 · 仅提供部分源码 / Partial source only
+
+在角色时钟下方排列 They Knew 和 N&C 的状态图标。仅在启用 Moodles in Lua 时运行对应纹理修复。使用旧版 1.0.1 的本地修复文件生成 MoodlesIn.lua。
+
+Arrange They Knew and N&C icons below the character clock. Run the texture fix only when Moodles in Lua is enabled. Rebuild MoodlesIn.lua using the locally patched 1.0.1 input.
+
+[本地重建工具 / Local build tool](../../tools/build_moodles_in_4223.py) · [输入和输出校验 / Input and output hashes](../../publishing/source-only-42.23.0.json)
+
+~~~shell
+python tools/build_moodles_in_4223.py <input.lua> <output.lua>
+~~~
+
+## 历史说明 / Earlier notes
+
 1.0.1 · 2026-11-30 · 本地运行包从已安装前置重建。 Build the runtime locally from the installed prerequisites.
 
 `SuQingNarcoticsMoodlesCompat_4222` · 1.0.0 · B42.22.2 单人 / single-player

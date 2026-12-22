@@ -213,7 +213,7 @@ local function runForced(fn, ...)
     return a, b, c
 end
 
--- CleanUI 2.10.1 through 2.10.10 finish category/search/pin ordering in a private helper,
+-- CleanUI 2.10.1 through 2.11.0 finish category/search/pin ordering in a private helper,
 -- after external refresh wrappers have run. Its public searchContainer method
 -- reaches that helper without drawing. Reuse the already completed refresh
 -- exactly once, then let all of CleanUI's own reconciliation execute normally.
@@ -364,7 +364,7 @@ end
 
 local function startBridge()
     endSession()
-    if not M.installed or not M.enabled or M.cleanUIVersion ~= "2.10.10"
+    if not M.installed or not M.enabled or M.cleanUIVersion ~= "2.11.0"
         or not SuQingTransferBridge or isClient() or isServer() then return end
     local ok, ready = pcall(SuQingTransferBridge.enter)
     if ok and ready == true then
@@ -479,16 +479,17 @@ local function install()
     local cleanVersion = info and info.getModVersion and tostring(info:getModVersion())
     local branch = info and info.getVersionDir and info:getVersionDir()
     local branchName = type(branch) == "string" and branch:gsub("\\", "/"):match("/([^/]+)/?$")
-    local reviewedBranch = branchName == "42.19" or branchName == "42.22" or (branchName == "42.23" and cleanVersion == "2.10.10")
+    local reviewedCurrent = branchName == "42.23" and cleanVersion == "2.11.0"
+    local reviewedBranch = branchName == "42.19" or branchName == "42.22" or (branchName == "42.23" and cleanVersion == "2.10.10") or reviewedCurrent
     local reviewedRecent = reviewedBranch
-        and (cleanVersion == "2.10.5" or cleanVersion == "2.10.6" or cleanVersion == "2.10.7" or cleanVersion == "2.10.8" or cleanVersion == "2.10.10")
+        and (cleanVersion == "2.10.5" or cleanVersion == "2.10.6" or cleanVersion == "2.10.7" or cleanVersion == "2.10.8" or cleanVersion == "2.10.10" or reviewedCurrent)
     local needsPriorityBarrier = cleanVersion == "2.10.1" or cleanVersion == "2.10.2"
         or cleanVersion == "2.10.3" or cleanVersion == "2.10.4" or reviewedRecent
     if cleanVersion ~= "2.9.9" and not needsPriorityBarrier then
         stopOptimizing("unreviewed CleanUI version or branch")
         return
     end
-    if (cleanVersion == "2.10.7" or cleanVersion == "2.10.8" or cleanVersion == "2.10.10") and not knownClosure(rawget(ISInventoryPane, "_cleanUIOwnRenderdetails"),
+    if (cleanVersion == "2.10.7" or cleanVersion == "2.10.8" or cleanVersion == "2.10.10" or reviewedCurrent) and not knownClosure(rawget(ISInventoryPane, "_cleanUIOwnRenderdetails"),
         "CleanUI", cleanVersion, "isui/isinventorypane.lua") then
         stopOptimizing("unreviewed CleanUI base renderer")
         return
@@ -515,7 +516,7 @@ local function install()
             return
         end
     end
-    M.expandedSelection = (cleanVersion == "2.10.4" or reviewedRecent) and (branchName == "42.22" or (branchName == "42.23" and cleanVersion == "2.10.10"))
+    M.expandedSelection = (cleanVersion == "2.10.4" or reviewedRecent) and (branchName == "42.22" or (branchName == "42.23" and (cleanVersion == "2.10.10" or cleanVersion == "2.11.0")))
     M.cleanUIVersion = cleanVersion
     M.needsPriorityBarrier = needsPriorityBarrier
     originals.searchContainer = ISInventoryPane.searchContainer
@@ -647,7 +648,7 @@ local function install()
             return originals.update(self, ...)
         end
     end
-    if cleanVersion == "2.10.10" and branchName == "42.23" then
+    if reviewedCurrent then
         if knownClosure(ISInventoryPage.updateItemCount, "CleanUI", cleanVersion, "isui/isinventorypage.lua") then installCount() end
         startBridge()
     end

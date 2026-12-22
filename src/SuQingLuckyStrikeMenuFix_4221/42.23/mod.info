@@ -1,7 +1,7 @@
 name=蘇清的同名物品混组菜单修复 / SuQing's Mixed Stack Menu Fix
 id=SuQingLuckyStrikeMenuFix_4221
 author=SuQing
-modversion=0.2.1
+modversion=0.2.2
 versionMin=42.23.0
 versionMax=42.23.0
 require=CleanUI

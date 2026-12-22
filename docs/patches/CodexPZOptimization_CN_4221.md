@@ -1,5 +1,15 @@
 # 蘇清的 PZ Optimization 设置汉化 / SuQing’s PZ Optimization Chinese Settings
 
+## B42.23.0 · 2026-12-23
+
+CodexPZOptimization_CN_4221 · 1.4.7 · 仅提供部分源码 / Partial source only
+
+简体中文设置翻译适配 PZO c6429016-dirty。仅提供原创翻译辅助脚本，需另备 PZO。未附带上游菜单或完整安装包。
+
+Simplified Chinese settings for PZO c6429016-dirty. This source snapshot includes the translation helper only. Supply PZO separately. The upstream menu and complete mod are omitted.
+
+## 历史说明 / Earlier notes
+
 | 项目 / Field | 当前值 / Value |
 | --- | --- |
 | Mod ID | `CodexPZOptimization_CN_4221` |

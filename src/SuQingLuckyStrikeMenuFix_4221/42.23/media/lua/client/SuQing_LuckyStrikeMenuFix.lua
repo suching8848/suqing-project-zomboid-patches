@@ -8,11 +8,11 @@ SuQingLuckyStrikeMenuFix = SuQingLuckyStrikeMenuFix or {}
 local M = SuQingLuckyStrikeMenuFix
 if M.loaded then return end
 M.loaded = true
-M.version = "0.2.1"
+M.version = "0.2.2"
 M.normalizedMenus = 0
 
--- Checked against the first executable statements of CleanUI 2.10.10.
-local reviewedVersions = { ["2.10.10"] = true }
+-- Checked against the first executable statements of CleanUI 2.10.10 and 2.11.0 on 42.23.
+local reviewedVersions = { ["2.10.10"] = true, ["2.11.0"] = true }
 local reviewedBranches = { ["42.23.0"] = "/42.23" }
 
 local function normalized(path)

@@ -1,5 +1,15 @@
 # 蘇清的现代枪械强化补丁 / SuQing's Modern Firearm Upgrades
 
+## B42.23.0 · 2026-12-23
+
+SuQingMFSFirearmUpgrade_4221 · 0.14.1 · [创意工坊 / Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928)
+
+枪械升级刷新支持 PZO c6429016-dirty。保留原工坊音效。
+
+Update firearm upgrade refresh for PZO c6429016-dirty. Workshop audio is unchanged.
+
+## 历史说明 / Earlier notes
+
 **0.14.0 · 2026-11-30**
 
 少前枪械强化、附近材料与配件联动。超载音效从猫又岭读取 适用范围与依赖按本版 mod.info。游戏内验收按各项记录。
