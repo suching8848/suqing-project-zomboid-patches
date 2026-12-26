@@ -1,7 +1,7 @@
 name=蘇清的 PZ Optimization 设置汉化
 id=CodexPZOptimization_CN_4221
 author=SuQing
-description=简体中文设置和菜单。需要外部 PZ Optimization c6429016-dirty 与游戏 B42.23.0。| Simplified Chinese settings and menus. Requires external PZ Optimization c6429016-dirty on B42.23.0.
-modversion=1.4.7
+description=简体中文设置和菜单。需要外部 PZ Optimization 427c0395-dirty 与游戏 B42.23.0。| Simplified Chinese settings and menus. Requires external PZ Optimization 427c0395-dirty on B42.23.0.
+modversion=1.4.14
 versionMin=42.23.0
 versionMax=42.23.0

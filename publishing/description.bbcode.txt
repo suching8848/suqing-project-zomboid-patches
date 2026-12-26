@@ -1,8 +1,8 @@
 [h1]蘇清的补丁合集 / SuQing’s Patch Collection[/h1]
-2026.12.23-85 · 75 个可选子模组 / 75 optional modules
+2026.12.26-86 · 75 个可选子模组 / 75 optional modules
 [b]B42.23.0[/b] 74 项，旧手柄提示修复仅限旧版。 / 74 supported branches. Legacy Prompt Fix is for older builds.
 按需启用并订阅前置。 / Enable only what you need with its dependencies.
-8 项更新 / 8 fixes · CleanUI 2.11.0 · PZO c6429016-dirty · Viewpoint 0.1.7.2 (2acbefd1)
+6 项更新 / 6 fixes · GFL2 0.8.8 + MFS · New Music · My So-Called Toy 1.9.1 · PZO 427c0395-dirty
 离线验证，游戏内待验。 / Offline checks passed. In-game testing pending.
 
 [url=https://github.com/suching8848/suqing-project-zomboid-patches]源码仓库 / Source repository[/url]
@@ -42,10 +42,10 @@ Clothing 1.5.0 adds ghillie layers and shoulder pads. Weight 1.2.1 requires Terz
 [*]裁缝台穿戴 0.1.1 放在 TerziMasasi 后。SQTailorCorpse.Mode=4 启用，默认 1 对照。联机验证 9 具。
 [*]Tailor 0.1.1 after TerziMasasi. SQTailorCorpse.Mode=4 fixes worn slots, 1 is the default control. MP tested on 9 bodies.
 [*]VGE 胸挂归位 / VGE chest rig return
-[*]玩具模组液体提示 / Toy fluid tooltip
+[*]玩具液位提示 / Fluid tooltip · 紧挨 P4MySoCalledToy 之前 / Immediately before P4MySoCalledToy
 [/list]
-酿酒书停用前先 RestoreOriginal 并保存。Java 更新须重新批准。晾晒架保护需 PZO c6429016-dirty 和 ZombieBuddy 2.3.4。
-Save after RestoreOriginal before disabling Brewing 50x. Reapprove updated JARs. Rack Guard needs PZO c6429016-dirty and ZombieBuddy 2.3.4.
+酿酒书停用前先 RestoreOriginal 并保存。Java 更新须重新批准。晾晒架保护需 PZO 427c0395-dirty 和 ZombieBuddy 2.3.4。
+Save after RestoreOriginal before disabling Brewing 50x. Reapprove updated JARs. Rack Guard needs PZO 427c0395-dirty and ZombieBuddy 2.3.4.
 [h2]补丁 / Modules[/h2]
 [list]
 [*]晾晒架存档保护 / Drying Rack Save Guard

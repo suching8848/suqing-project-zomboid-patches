@@ -1,5 +1,15 @@
 # 蘇清的配方材料输入修复 / SuQing's Recipe Input Guard
 
+## B42.23.0 · 2026-12-26
+
+SuQingRecipeInputGuard_4221 · 1.1.0 · [创意工坊 / Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928)
+
+启用 New Music 时，拆卸电子设备不再接受咖啡因片。保留 Sapph 草莓配方修复。
+
+Excludes caffeine pills from New Music device disassembly. Retains the Sapph strawberry recipe fix.
+
+## 历史说明 / Earlier notes
+
 | Field | Value |
 | --- | --- |
 | Mod ID / folder | `SuQingRecipeInputGuard_4221` |

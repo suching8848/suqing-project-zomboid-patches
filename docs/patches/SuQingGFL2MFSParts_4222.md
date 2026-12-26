@@ -1,5 +1,15 @@
 # 蘇清的少前枪械 MFS 配件适配 / SuQing's GFL2 MFS Attachment Compatibility
 
+## B42.23.0 · 2026-12-26
+
+SuQingGFL2MFSParts_4222 · 0.1.2 · [创意工坊 / Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928)
+
+为 GFL2.Guerno 和 GFL2.Njord 增加 MFS 功能配件适配，保留武器原外观。
+
+Adds MFS attachment support to GFL2.Guerno and GFL2.Njord while keeping the original weapon models.
+
+## 历史说明 / Earlier notes
+
 **0.1.0 · 2026-11-30**
 
 给少前枪械装配适用的 MFS 配件，使用原配件数值并保留枪械外观。适用 Build 42.22.2 单人模式。 适用范围与依赖按本版 mod.info。游戏内验收按各项记录。

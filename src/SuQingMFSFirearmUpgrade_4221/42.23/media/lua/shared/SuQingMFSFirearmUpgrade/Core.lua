@@ -36,6 +36,7 @@ local tiers = {
 }
 
 local criticalHookReady = false
+local javaBalanceReady = false
 local activeSightByPlayer = setmetatable({}, { __mode = "k" })
 
 Core.MAX_LEVEL = #tiers
@@ -200,9 +201,17 @@ end
 
 -- Mirror the installed MFS noise sync: use the script's radius, then the first
 -- recognized suppressor. MFS passes the result to the native integer setter.
-local function baselineNoiseRadius(weapon)
+-- The GFL2 preview is always unupgraded. Never use our last published values as baseline.
+local function javaStats(weapon)
+    if not javaBalanceReady or not Core.isGfl2Firearm(weapon) or not SuQingUpgradeRefreshBridge then return nil end
+    local ok, stats = pcall(SuQingUpgradeRefreshBridge.stats, weapon)
+    if ok then return stats end
+end
+
+local function baselineNoiseRadius(weapon, live)
     local script = weapon:getScriptItem()
-    local radius = script and script:getSoundRadius()
+    live = live or javaStats(weapon)
+    local radius = live and live.soundRadius or (script and script:getSoundRadius())
     if not validNumber(radius) then return nil end
     if AWCWF_SilencerSet then
         for slot, options in pairs(AWCWF_SilencerSet) do
@@ -214,11 +223,11 @@ local function baselineNoiseRadius(weapon)
     return radius
 end
 
-local function noiseRadiusFor(weapon, level, gfl2)
+local function noiseRadiusFor(weapon, level, gfl2, live)
     if not Core.isSupported(weapon) then return nil end
     if level == 0 or tiers[level] then
         local percent = (100 - level * 10) * (gfl2 and GFL2_NOISE_FACTOR or 1)
-        local original = baselineNoiseRadius(weapon)
+        local original = baselineNoiseRadius(weapon, live)
         if original then return math.floor(original * percent / 100 + 0.5), percent, original end
     end
 end
@@ -297,12 +306,13 @@ local function damageSandboxActive()
         or (type(MFSDamageSandbox) == "table" and type(MFSDamageSandbox.Apply) == "function")
 end
 
-local function readCriticalBase(weapon)
-    local origin = instanceItem(weapon:getFullType())
+local function readCriticalBase(weapon, live)
+    live = live or javaStats(weapon)
+    local origin = live or instanceItem(weapon:getFullType())
     if not origin then return nil end
 
-    local chance = origin:getCriticalChance()
-    local multiplier = origin:getCriticalDamageMultiplier()
+    local chance = live and live.crit or origin:getCriticalChance()
+    local multiplier = live and live.critM or origin:getCriticalDamageMultiplier()
     local partMultiplier = 0
     local parts = weapon:getAllWeaponParts()
     for i = 0, parts:size() - 1 do
@@ -472,18 +482,24 @@ end
 -- The upstream module also writes transient fields on its early-return path.
 -- Its public preview supplies the current calibration and sandbox values.
 -- Keep the exact upgrade rules, saved deltas, and legacy state checks above.
-function Core.afterGflRefresh(item, balance, attachments, bridge)
+function Core.afterGflRefresh(item, balance, attachments, bridge, preview)
     if not criticalHookReady or isClient() or isServer() or not isHandWeapon(item)
         or not item:hasModData() or not item:getModData()[STATE_KEY] then return end
     local level, state = readState(item)
     if not state or not Core.isGfl2Firearm(item) or damageSandboxActive() then return end
     local data = item:getModData()
-    if data.GFL2BalanceBase ~= 9 or data.GFL2BalanceMult ~= balance.damageMultiplier() then return end
-    local kind = item:getFullType()
-    local spec = balance.specs[kind]
-    if not spec or spec.melee then return end
-    local slots = attachments.sanitizeFunctionalSlots(attachments.getSlots(item), spec.cat)
-    local st = balance.previewStats(kind, data.GFL2BalanceCal, slots)
+    local st = preview
+    if preview then
+        if not javaBalanceReady or not bridge or data.GFL2BalanceBase ~= 9
+            or data.GFL2BalanceMult ~= preview.multiplier then return end
+    else
+        if data.GFL2BalanceBase ~= 9 or data.GFL2BalanceMult ~= balance.damageMultiplier() then return end
+        local kind = item:getFullType()
+        local spec = balance.specs[kind]
+        if not spec or spec.melee then return end
+        local slots = attachments.sanitizeFunctionalSlots(attachments.getSlots(item), spec.cat)
+        st = balance.previewStats(kind, data.GFL2BalanceCal, slots)
+    end
     if not st or st.melee then return end
     local d, r, h = 0, 0, 0
     local parts = item:getAllWeaponParts()
@@ -502,13 +518,13 @@ function Core.afterGflRefresh(item, balance, attachments, bridge)
         range = merged(item:getMaxRange(), math.max(1, st.rng + r), rangeBonus(state, tier)),
         hit = merged(item:getHitChance(), math.max(1, math.min(100, math.floor(st.hit + h + 0.5))),
             state.gfl2 and GFL2_HIT_BONUS or 0),
-        radius = noiseRadiusFor(item, level, state.gfl2) or item:getSoundRadius(),
+        radius = noiseRadiusFor(item, level, state.gfl2, preview) or item:getSoundRadius(),
         wear = item:getConditionLowerChance(),
         chance = item:getCriticalChance(),
         factor = item:getCriticalDamageMultiplier(),
     }
     if tier then
-        local base = readCriticalBase(item)
+        local base = readCriticalBase(item, preview)
         if base then t.chance, t.factor = criticalStats(base, tier, state) end
         t.wear = wearRollFor(item, tier)
     end
@@ -517,17 +533,97 @@ function Core.afterGflRefresh(item, balance, attachments, bridge)
         or not validHitChance(t.wear) or data[STATE_KEY] ~= state then return end
     if bridge then
         local ok, done = pcall(bridge.publish, item, state, t)
-        if ok and done then return end
+        if ok and done then return true end
+        if preview then return false end
     end
     if data[STATE_KEY] == state then applyRefresh(item, t) end
 end
 
+local function matches(mod, path, hash, size)
+    local stream = getModFileReader(mod, "media/lua/" .. path, false)
+    if not stream then return false end
+    local h, n = 0, 0
+    local ok = pcall(function()
+        local first = true
+        while true do
+            local line = stream:readLine()
+            if line == nil then break end
+            if not first then
+                h, n = (h * 131 + 10) % 1000000007, n + 1
+            end
+            first = false
+            for i = 1, #line do
+                local b = line:byte(i)
+                if b > 0 and b < 128 then h, n = (h * 131 + b) % 1000000007, n + 1 end
+            end
+        end
+    end)
+    stream:close()
+    return ok and h == hash and n == size
+end
+
+Core.matchesScript = matches
+
+-- GFL2 0.8.7 reuses one mutable upvalue for every part-stats wrapper.
+-- If it captures our wrapper again on equip, the two callbacks call one another.
+-- Register its own guard once and keep the verified installer from capturing it twice.
+local function sharedPartStats()
+    if not getActivatedMods or not getModFileReader then return nil end
+    local active = getActivatedMods()
+    if not active or not active:contains("GFL2Exilium") then return nil end
+    local info088 = getModInfoByID and getModInfoByID("GFL2Exilium")
+    if info088 and info088.getModVersion and info088:getModVersion() == "0.8.8" then
+        -- In 0.8.8 Java captures an immutable predecessor. Never mutate its guard table.
+        if javaBalanceReady then return nil end
+        return false
+    end
+    local file = "shared/ZZ_GFL2ModernFirearmsSharedCompat.lua"
+    if not matches("GFL2Exilium", file, 353639981, 4816) then
+        local info = getModInfoByID and getModInfoByID("GFL2Exilium")
+        if info and info.getModVersion and info:getModVersion() == "0.8.6" then return nil end
+        return false
+    end
+    local shared = require "ZZ_GFL2ModernFirearmsSharedCompat"
+    if type(shared) ~= "table" or shared.active ~= true or type(shared.installSharedGuards) ~= "function" then
+        return false
+    end
+    shared.installSharedGuards()
+    return shared
+end
+
+local function keepPartStats(shared, upstream, upgraded)
+    local install = shared.installSharedGuards
+    shared.installSharedGuards = function()
+        if AWCWF_ApplyPartStats ~= upgraded then return install() end
+        -- Both existing part-stat layers are already in the correct order.
+        -- No work on the frequent tick path unless the damage mod needs its own guard.
+        if type(MFSDamageSandbox) ~= "table" or type(MFSDamageSandbox.Apply) ~= "function" then return end
+        AWCWF_ApplyPartStats = upstream
+        local ok, reason = pcall(install)
+        if AWCWF_ApplyPartStats == upstream then AWCWF_ApplyPartStats = upgraded end
+        if not ok then error(reason) end
+    end
+    print("[SuQingUpgradeRefresh] 0.14.2 stable GFL2 part-stat guard")
+end
+
+function Core.bindJavaBalance(bridge)
+    javaBalanceReady = bridge ~= nil and bridge == SuQingUpgradeRefreshBridge
+    if javaBalanceReady then Core.installCriticalHook() end
+    return javaBalanceReady and criticalHookReady
+end
+
 function Core.installCriticalHook()
-    if criticalHookReady then return end
+    if criticalHookReady or isClient() or isServer() then return end
+    if type(AWCWF_ApplyPartStats) ~= "function" or type(AWCWF_GetPartStatBonus) ~= "function" then return end
+    local ok, shared = pcall(sharedPartStats)
+    if not ok or shared == false then
+        print("[SuQingUpgradeRefresh] unknown GFL2 guard, leaving original part stats unchanged")
+        return
+    end
     local applyPartStats = AWCWF_ApplyPartStats
     if type(applyPartStats) ~= "function" or type(AWCWF_GetPartStatBonus) ~= "function" then return end
 
-    AWCWF_ApplyPartStats = function(player, weapon)
+    local upgraded = function(player, weapon)
         applyPartStats(player, weapon)
         if isClient() or isServer() or not Core.isSupported(weapon) then return end
         if SQBalanceMigration then SQBalanceMigration.apply(weapon) end
@@ -554,6 +650,8 @@ function Core.installCriticalHook()
         weapon:setCriticalChance(chance)
         weapon:setCriticalDamageMultiplier(multiplier)
     end
+    if shared then keepPartStats(shared, applyPartStats, upgraded) end
+    AWCWF_ApplyPartStats = upgraded
     criticalHookReady = true
 end
 

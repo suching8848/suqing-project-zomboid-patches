@@ -2,6 +2,32 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## B42.23.0 · 2026-12-26
+
+[2026.12.26-86](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928) · [Release checks](publishing/42.23.0-3832223928.json)
+
+Six updates. GFL2 0.8.8 stacks attachment bonuses with calibration and upgrades. Fixes recursive checks on 0.8.7 and adds Guerno and Njord support. Caffeine pills no longer qualify for New Music disassembly. Toy fluid tooltips now support 1.9.1. Single-player transfer, rack protection and gun refresh components support PZO 427c0395-dirty and ZombieBuddy 2.3.4. Review and reapprove the updated JARs.
+
+| Mod ID | Version | Changes |
+| --- | --- | --- |
+| [SuQingMFSFirearmUpgrade_4221](docs/patches/SuQingMFSFirearmUpgrade_4221.md) | 0.14.3 | Prevents recursive attachment checks with GFL2 0.8.7. The matching Java refresh bridge preserves upgrades and calibration after GFL2 0.8.8 recalculates stats, including when functional attachments are removed. |
+| [SuQingGFL2MFSParts_4222](docs/patches/SuQingGFL2MFSParts_4222.md) | 0.1.2 | Adds MFS attachment support to GFL2.Guerno and GFL2.Njord while keeping the original weapon models. |
+| [SuQingRecipeInputGuard_4221](docs/patches/SuQingRecipeInputGuard_4221.md) | 1.1.0 | Excludes caffeine pills from New Music device disassembly. Retains the Sapph strawberry recipe fix. |
+| [SuQingToyFluidTooltip_4223](docs/patches/SuQingToyFluidTooltip_4223.md) | 1.0.2 | Fixes fluid tooltips in My So-Called Toy 1.8.2, 1.9.0 and 1.9.1 and preserves model kit progress. Load immediately before P4MySoCalledToy. |
+| [Codex_InventoryTransferPerformance_4221](docs/patches/Codex_InventoryTransferPerformance_4221.md) | 1.3.0 | Optional Java acceleration supports PZO 427c0395-dirty without changing transfer rules. |
+| [SuQingDryingRackSaveGuard_4222](docs/patches/SuQingDryingRackSaveGuard_4222.md) | 0.2.2 | Rack protection supports PZO 427c0395-dirty and logs the build it actually checked. |
+
+### GitHub source only
+
+The two updates below cover published source files and build tools only. The Workshop collection still contains 75 modules.
+
+- [CodexPZOptimization_CN_4221](docs/patches/CodexPZOptimization_CN_4221.md) · 1.4.14 · Updates Simplified Chinese settings for PZO 427c0395-dirty, including pathfinding response and Linux lighting memory options. Only the translation helper is included. Install PZO separately.
+- [SuQingMoreItemInfoText_4222](docs/patches/SuQingMoreItemInfoText_4222.md) · 1.2.2 · Prevents tooltip drift when XingHe and weapon attachment details appear together. Rebuild with a local copy of More Item Information.
+
+Offline checks passed. All 869 files matched the anonymous Steam download. In-game testing is pending.
+
+## Earlier releases and usage notes
+
 ## B42.23.0 · 2026-12-23
 
 [2026.12.23-85](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928) · [Release checks](publishing/42.23.0-3832223928.json)

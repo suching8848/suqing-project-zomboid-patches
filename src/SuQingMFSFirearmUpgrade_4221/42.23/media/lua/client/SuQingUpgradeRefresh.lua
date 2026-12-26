@@ -11,28 +11,7 @@ local function warn(reason)
 end
 
 -- Same line-normalized ASCII signature as the existing inspection patch.
-local function matches(mod, path, hash, size)
-    local stream = getModFileReader(mod, "media/lua/" .. path, false)
-    if not stream then return false end
-    local h, n = 0, 0
-    local ok = pcall(function()
-        local first = true
-        while true do
-            local line = stream:readLine()
-            if line == nil then break end
-            if not first then
-                h, n = (h * 131 + 10) % 1000000007, n + 1
-            end
-            first = false
-            for i = 1, #line do
-                local b = line:byte(i)
-                if b > 0 and b < 128 then h, n = (h * 131 + b) % 1000000007, n + 1 end
-            end
-        end
-    end)
-    stream:close()
-    return ok and h == hash and n == size
-end
+local matches = Core.matchesScript
 
 local function bind()
     bridge = nil
@@ -42,14 +21,28 @@ local function bind()
     end
 end
 
+local function afterJava(item, preview)
+    if not bridge then return false end
+    return Core.afterGflRefresh(item, nil, nil, bridge, preview) == true
+end
+
 local function install()
     if installed or isClient() or isServer() then return end
     local active = getActivatedMods()
     if not active or not active:contains(id) or not active:contains(mfs) then return end
     bind()
+    local info = getModInfoByID and getModInfoByID(id)
+    if info and info.getModVersion and info:getModVersion() == "0.8.8" then
+        if not bridge or not bridge.listen(afterJava) or not Core.bindJavaBalance(bridge) then
+            warn("0.8.8 refresh unavailable, retaining original calculations")
+            return
+        end
+        print(tag .. "0.14.3 ready for GFL2 Java refresh")
+        return
+    end
     if not bridge and not (
-        matches(id, "shared/GFL2WeaponBalance.lua", 293605108, 48354)
-        and matches(id, "shared/GFL2WeaponAttachments.lua", 259445032, 76978)
+        matches(id, "shared/GFL2WeaponBalance.lua", 512324642, 48839)
+        and matches(id, "shared/GFL2WeaponAttachments.lua", 602980511, 126562)
         and matches(mfs, "shared/Gun_Vars/EFK_Part_Stat_Set.lua", 379911849, 6908)
         and matches(mfs, "client/WeaponAbility/CustomGunShotSound.lua", 962462753, 18759)) then
         warn("unverified upstream scripts, refresh hook inactive")
@@ -60,7 +53,7 @@ local function install()
     if type(balance) ~= "table" or type(balance.applyWeapon) ~= "function"
         or type(balance.previewStats) ~= "function" or type(balance.specs) ~= "table"
         or type(attachments) ~= "table" then return end
-    if balance.suqingRefresh0141 then installed = true return end
+    if balance.suqingRefresh0142 then installed = true return end
     Core.installCriticalHook()
     local original = balance.applyWeapon
     balance.applyWeapon = function(item, ...)
@@ -70,9 +63,9 @@ local function install()
         if not ok then warn(reason) end
         return result
     end
-    balance.suqingRefresh0141 = true
+    balance.suqingRefresh0142 = true
     installed = true
-    print(tag .. "0.14.1 active, backend=" .. (bridge and "Java" or "Lua"))
+    print(tag .. "0.14.3 active, backend=" .. (bridge and "Java" or "Lua"))
 end
 
 local function start()
@@ -90,5 +83,6 @@ if Events.OnMainMenuEnter then
     Events.OnMainMenuEnter.Add(function()
         if bridge then pcall(bridge.leave) end
         bridge = nil
+        Core.bindJavaBalance(nil)
     end)
 end

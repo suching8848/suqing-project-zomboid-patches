@@ -1,5 +1,19 @@
 # 蘇清的现代枪械强化补丁 / SuQing's Modern Firearm Upgrades
 
+## B42.23.0 · 2026-12-26
+
+SuQingMFSFirearmUpgrade_4221 · 0.14.3 · [创意工坊 / Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928)
+
+修复少前 0.8.7 反复装入配件检查导致的递归。少前 0.8.8 重新计算属性后保留强化与校准，拆下功能配件仍保留强化。需要匹配的 Java 刷新桥。
+
+Prevents recursive attachment checks with GFL2 0.8.7. The matching Java refresh bridge preserves upgrades and calibration after GFL2 0.8.8 recalculates stats, including when functional attachments are removed.
+
+[配件回归测试 / Attachment regression](../../tests/mfs_upgrade_refresh/run.py) · [Java](../../java/42.23.0/SuQingMFSFirearmUpgrade_4221)
+
+单人 / Single-player · ZombieBuddy 2.3.4 · PZO 427c0395-dirty
+
+## 历史说明 / Earlier notes
+
 ## B42.23.0 · 2026-12-23
 
 SuQingMFSFirearmUpgrade_4221 · 0.14.1 · [创意工坊 / Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928)

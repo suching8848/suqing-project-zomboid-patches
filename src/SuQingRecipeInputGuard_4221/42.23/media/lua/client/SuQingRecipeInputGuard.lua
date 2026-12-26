@@ -73,9 +73,56 @@ function G.Verify()
     return true
 end
 
+-- New Music is optional. Validate the input consuming the device, not the kept tool.
+local function verifyElectronics()
+    local entry = G.electronics
+    if not getActivatedMods():contains("NewMusic") then
+        if entry then entry.validationStatus = "skipped" end
+        return
+    end
+    if not entry or not entry.tag or ItemTag.get(ResourceLocation.of(entry.tagId)) ~= entry.tag then
+        error("early device tag registration missing or changed")
+    end
+    local recipe = getScriptManager():getCraftRecipe("NewMusic.DismantleNewMusicElectronics")
+    if not recipe then error("device recipe missing") end
+    local inputs, found = recipe:getInputs(), nil
+    for i = 0, inputs:size() - 1 do
+        local input = inputs:get(i)
+        local tags = input:getItemTags()
+        if tags and tags:contains(entry.tag) then
+            if found or tags:contains(nil) or input:isKeep() or input:isAcceptsAnyItem() then
+                error("unexpected device input")
+            end
+            found = input
+        end
+    end
+    if not found then error("tagged device input missing") end
+    local items = found:getPossibleInputItems()
+    if not items or items:size() == 0 then error("no device candidates") end
+    for i = 0, items:size() - 1 do
+        local item = items:get(i)
+        if not item or not item:getTags():contains(entry.tag) then
+            error("unrelated item in device candidates")
+        end
+    end
+    if not found:canUseItem("NewMusic.Earbuds") or found:canUseItem("Base.PillsVitamins") then
+        error("device input failed earbuds or vitamin check")
+    end
+    entry.validationStatus, entry.candidateCount = "verified", items:size()
+    print("[SuQingRecipeInputGuard] verified New Music input: " .. tostring(entry.candidateCount)
+        .. " tagged devices; Base.PillsVitamins rejected")
+end
+
 local function onStart()
     local ok, result = pcall(G.Verify)
     if not ok then fail("verification could not complete: " .. tostring(result)) end
+    local checked, err = pcall(verifyElectronics)
+    if not checked then
+        if G.electronics then
+            G.electronics.validationStatus, G.electronics.validationError = "failed", tostring(err)
+        end
+        print("[SuQingRecipeInputGuard] ERROR: New Music validation failed: " .. tostring(err))
+    end
 end
 
 Events.OnGameStart.Add(onStart)

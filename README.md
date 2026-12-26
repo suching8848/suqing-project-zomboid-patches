@@ -2,6 +2,32 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## B42.23.0 · 2026-12-26
+
+[2026.12.26-86](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928) · [发布核验](publishing/42.23.0-3832223928.json)
+
+更新 6 项。少前 0.8.8 的配件、校准和强化可以叠加，修复 0.8.7 配件检查递归。新增 Guerno 和 Njord 配件适配。咖啡因片不再用于拆卸音乐设备。玩具液位提示支持至 1.9.1。单人批量转移、晾晒架保护及枪械强化刷新适配 PZO 427c0395-dirty 与 ZombieBuddy 2.3.4。请核对并重新批准更新的 JAR。
+
+| Mod ID | 版本 | 改动 |
+| --- | --- | --- |
+| [SuQingMFSFirearmUpgrade_4221](docs/patches/SuQingMFSFirearmUpgrade_4221.md) | 0.14.3 | 修复少前 0.8.7 反复装入配件检查导致的递归。少前 0.8.8 重新计算属性后保留强化与校准，拆下功能配件仍保留强化。需要匹配的 Java 刷新桥。 |
+| [SuQingGFL2MFSParts_4222](docs/patches/SuQingGFL2MFSParts_4222.md) | 0.1.2 | 为 GFL2.Guerno 和 GFL2.Njord 增加 MFS 功能配件适配，保留武器原外观。 |
+| [SuQingRecipeInputGuard_4221](docs/patches/SuQingRecipeInputGuard_4221.md) | 1.1.0 | 启用 New Music 时，拆卸电子设备不再接受咖啡因片。保留 Sapph 草莓配方修复。 |
+| [SuQingToyFluidTooltip_4223](docs/patches/SuQingToyFluidTooltip_4223.md) | 1.0.2 | 支持 My So-Called Toy 1.8.2、1.9.0 和 1.9.1 的液位提示，保留模型拼装进度。请放在 P4MySoCalledToy 正前方。 |
+| [Codex_InventoryTransferPerformance_4221](docs/patches/Codex_InventoryTransferPerformance_4221.md) | 1.3.0 | 批量转移的可选 Java 加速支持 PZO 427c0395-dirty，转移规则不变。 |
+| [SuQingDryingRackSaveGuard_4222](docs/patches/SuQingDryingRackSaveGuard_4222.md) | 0.2.2 | 晾晒架保护适配 PZO 427c0395-dirty，日志显示实际通过检查的版本。 |
+
+### 仅 GitHub 源码
+
+以下两项只更新已公开的源码和重建工具。工坊合集仍为 75 项。
+
+- [CodexPZOptimization_CN_4221](docs/patches/CodexPZOptimization_CN_4221.md) · 1.4.14 · 简体中文设置适配 PZO 427c0395-dirty，含寻路响应和 Linux 光照内存选项。只提供翻译辅助脚本，需另装 PZO。
+- [SuQingMoreItemInfoText_4222](docs/patches/SuQingMoreItemInfoText_4222.md) · 1.2.2 · 修复星河与枪械配件详情合并时提示框持续上移的问题。需用本地 More Item Information 原件重建。
+
+离线检查通过，Steam 匿名下载的 869 个文件全部匹配。游戏内效果待验证。
+
+## 以往发布与使用说明
+
 ## B42.23.0 · 2026-12-23
 
 [2026.12.23-85](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928) · [发布核验](publishing/42.23.0-3832223928.json)

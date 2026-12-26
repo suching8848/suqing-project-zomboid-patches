@@ -21,6 +21,7 @@ local families = {
     ["GFL2.Planeta"] = "rifle556", ["GFL2.Skyhowl"] = "rifle556", ["GFL2.HeavyStrings"] = "rifle556",
     ["GFL2.Scylla"] = "rifle556", ["GFL2.AlvaAN94"] = "rifle556", ["GFL2.MaidsRules"] = "rifle556",
     ["GFL2.SavageBeast"] = "rifle556", ["GFL2.ConfessionCompass"] = "rifle556",
+    ["GFL2.Guerno"] = "rifle556", ["GFL2.Njord"] = "rifle308",
     ["GFL2.OmenKey"] = "rifle308", ["GFL2.GuardianSilverwing"] = "rifle308", ["GFL2.ThresholdStorm"] = "rifle308",
     ["GFL2.BittersweetCaramel"] = "rifle308", ["GFL2.NightRoaming"] = "sniper", ["GFL2.Sibyl"] = "sniper",
     ["GFL2.TidalNocturne"] = "sniper", ["GFL2.Radiance"] = "sniper",

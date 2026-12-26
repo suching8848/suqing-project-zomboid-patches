@@ -1,5 +1,21 @@
 # 蘇清的物品详情提示修复 / SuQing's More Item Information Tooltip Fix
 
+## B42.23.0 · 2026-12-26
+
+SuQingMoreItemInfoText_4222 · 1.2.2 · 仅提供部分源码 / Partial source only
+
+修复星河与枪械配件详情合并时提示框持续上移的问题。需用本地 More Item Information 原件重建。
+
+Prevents tooltip drift when XingHe and weapon attachment details appear together. Rebuild with a local copy of More Item Information.
+
+[本地重建 / Rebuild locally](../../tools/build_more_item_tooltip_4223.py) · [SHA-256](../../publishing/source-only-42.23.0.json)
+
+~~~shell
+python tools/build_more_item_tooltip_4223.py <input.lua> <output.lua>
+~~~
+
+## 历史说明 / Earlier notes
+
 ## B42.23.0 · 2026-12-23
 
 SuQingMoreItemInfoText_4222 · 1.2.1 · 仅提供部分源码 / Partial source only

@@ -1,5 +1,15 @@
 # 蘇清的 PZ Optimization 设置汉化 / SuQing’s PZ Optimization Chinese Settings
 
+## B42.23.0 · 2026-12-26
+
+CodexPZOptimization_CN_4221 · 1.4.14 · 仅提供部分源码 / Partial source only
+
+简体中文设置适配 PZO 427c0395-dirty，含寻路响应和 Linux 光照内存选项。只提供翻译辅助脚本，需另装 PZO。
+
+Updates Simplified Chinese settings for PZO 427c0395-dirty, including pathfinding response and Linux lighting memory options. Only the translation helper is included. Install PZO separately.
+
+## 历史说明 / Earlier notes
+
 ## B42.23.0 · 2026-12-23
 
 CodexPZOptimization_CN_4221 · 1.4.7 · 仅提供部分源码 / Partial source only

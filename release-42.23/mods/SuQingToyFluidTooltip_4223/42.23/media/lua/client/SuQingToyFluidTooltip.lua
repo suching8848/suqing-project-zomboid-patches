@@ -1,4 +1,4 @@
--- Optional bridge for P4MySoCalledToy 1.8.2. Load immediately BEFORE that mod.
+-- Optional bridge for P4MySoCalledToy 1.8.2, 1.9.0 and 1.9.1. Load immediately BEFORE that mod.
 -- The renderer it saves is local. Let the engine load its client module once
 -- here, retaining the very same predecessor (including earlier tooltip mods).
 if isServer() or not ISToolTipInv or ISToolTipInv._sqToyFluidGuard then return end
@@ -10,8 +10,9 @@ end
 
 local id = "P4MySoCalledToy"
 local info = getModInfoByID(id) or getModInfoByID("\\" .. id)
-if not info or not info.getModVersion or tostring(info:getModVersion()) ~= "1.8.2" then
-    return skip("unverified My So-Called Toy version")
+local version = info and info.getModVersion and tostring(info:getModVersion())
+if version ~= "1.8.2" and version ~= "1.9.0" and version ~= "1.9.1" then
+    return skip("unverified My So-Called Toy version " .. tostring(version))
 end
 
 local function path(value)
@@ -49,5 +50,5 @@ function ISToolTipInv:render(...)
     return renderKit(self, ...)
 end
 ISToolTipInv._sqToyFluidGuard = true
-print("[SuQingToyFluidTooltip] 1.0.0 ready for My So-Called Toy 1.8.2")
+print("[SuQingToyFluidTooltip] 1.0.2 ready for My So-Called Toy " .. version)
 

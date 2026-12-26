@@ -42,10 +42,10 @@ public final class Main {
     static boolean verified(Path clean) throws Exception {
         var build=new Properties();
         try(var stream=Files.newInputStream(Path.of("pzopt/build-info.properties"))) {build.load(stream);}
-        return "c6429016-dirty".equals(build.getProperty("commit")) && "bda9fe80f6".equals(build.getProperty("revision"))
+        return "427c0395-dirty".equals(build.getProperty("commit")) && "bda9fe80f6".equals(build.getProperty("revision"))
             && GAME.equals(build.getProperty("jar.sha256")) && GAME.equals(hash(Path.of("projectzomboid.jar")))
             && BUDDY.equals(hash(Path.of(Loader.class.getProtectionDomain().getCodeSource().getLocation().toURI())))
-            && "415435fcc1ac2addc7e9f8f87f8333c91d86985a9fda41a16cf97b7b45c98a15".equals(hash(Path.of("pzopt/agent/pzopt-agent.jar")))
+            && "0b15f5100e3625b0d237359bd7a8010d20d8ba758f2e66d9dfc8a8c6fac9b346".equals(hash(Path.of("pzopt/agent/pzopt-agent.jar")))
             && "420b03816a155a3ba0ce6b8a41d2b1fcac7be6cbcf0c0fe6048c4e556a82d883".equals(hash(Path.of("media/lua/shared/luautils.lua")))
             && "7a6a92a82a82e12bd332c1a2152f9d9528ad0e8cb2895c372cec3243f3dae0f4".equals(hash(clean.resolve("ISInventoryPane.lua")))
             && "b2dd65a72eaa7dcad29c3ca4bbbaabd0f5feda744cf89d867a2876120fbe655a".equals(hash(clean.resolve("ISInventoryPage.lua")));

@@ -12,7 +12,7 @@ def change(before,after):
     s=s.replace(before,after)
 change('        if getTextManager():MeasureStringX(font, INFO.TextVal[count]) + getTextManager():MeasureStringX(font, INFO.Text[count]) + 7 > width then\n            newWidth = getTextManager():MeasureStringX(font, INFO.TextVal[count]) + getTextManager():MeasureStringX(font, INFO.Text[count]) + 21\n','        local label = tostring(INFO.Text[count] or "")\n        local value = tostring(INFO.TextVal[count] or "")\n        local rowWidth = getTextManager():MeasureStringX(font, value) + getTextManager():MeasureStringX(font, label)\n        if rowWidth + 7 > width then\n            newWidth = rowWidth + 21\n')
 change('            self.tooltip:DrawText(font, INFO.Text[count], 7, height - 3, INFO.TextR[count], INFO.TextG[count], INFO.TextB[count], 1)\n            self.tooltip:DrawText(font, INFO.TextVal[count], newWidth - getTextManager():MeasureStringX(font, INFO.TextVal[count]) - 7, height - 3, INFO.TextValR[count], INFO.TextValG[count], INFO.TextValB[count], 1)\n','            local label = tostring(INFO.Text[count] or "")\n            local value = tostring(INFO.TextVal[count] or "")\n            self.tooltip:DrawText(font, label, 7, height - 3, INFO.TextR[count], INFO.TextG[count], INFO.TextB[count], 1)\n            self.tooltip:DrawText(font, value, newWidth - getTextManager():MeasureStringX(font, value) - 7, height - 3, INFO.TextValR[count], INFO.TextValG[count], INFO.TextValB[count], 1)\n')
-bridge="""-- SuQingMoreItemInfoText_4222 1.2.1. Keep one owner of the shared INFO rows.
+bridge="""-- SuQingMoreItemInfoText_4222 1.2.2. Keep one owner of the shared INFO rows.
 local function sqHasDetails()
     return type(XH_MII) == "table" and type(XH_MII.renderTick) == "number"
         and type(INFO) == "table" and type(INFO.SetItemInfo) == "function"
@@ -137,6 +137,72 @@ local function sqBackground(self, x, y, w, h, ...)
     return pass.draw(self,x,y,w,h,...)
 end
 
+-- MFS paints WeaponPart cards directly. It never calls DoTooltip, so the
+-- height written by XingHe would become the next frame's input. Measure the
+-- extra rows from a small fixed inset and merge them with the actual card
+-- at its first background draw. Do not cache the item or its screen position.
+local partInset = 4
+local function sqPartBorder(self, x, y, w, h, ...)
+    local p = self.__sqPart
+    if p.width and x == 0 and y == 0 then w, h = p.width, p.height end
+    return p.border(self, x, y, w, h, ...)
+end
+
+local function sqPartBackground(self, x, y, w, h, ...)
+    local p = self.__sqPart
+    if not p.width and x == 0 and y == 0 and self.drawRectBorder ~= sqPartBorder then
+        local t = p.inner
+        local extra = math.max(0, t:getHeight() - partInset)
+        local core = getCore()
+        local sw, sh = core:getScreenWidth(), core:getScreenHeight()
+        local mx, my = getMouseX(), getMouseY()
+        local gap = 24
+        local width = math.max(w, t:getWidth())
+        local height = h + extra
+        -- Follow MFS's roomier side, including when the detail column is wider.
+        local left, right = mx - gap, sw - mx - gap
+        local px, py = mx + gap, my + gap
+        if left >= width and (left >= right or right < width) then
+            px = left - width
+        elseif right < width and my - gap >= height and sh - py < height then
+            py = my - gap - height
+        end
+        px = math.max(0, math.min(px, sw - width - 1))
+        py = math.max(0, math.min(py, sh - height - 1))
+        p.width, p.height = width, height
+        p.setWidth(self, width)
+        p.setHeight(self, height)
+        p.setX(self, px)
+        p.setY(self, py)
+        -- XingHe draws the rows relative to the inner origin during the
+        -- border call. The custom title and part stats use the outer origin.
+        t:setX(px)
+        t:setY(py + h - partInset)
+        w, h = width, height
+    end
+    return p.draw(self, x, y, w, h, ...)
+end
+
+local function sqPartRender(self, previous, ...)
+    local t = self.tooltip
+    local p = {inner=t, draw=self.drawRect, border=self.drawRectBorder,
+        setWidth=self.setWidth, setHeight=self.setHeight, setX=self.setX, setY=self.setY}
+    local draw, border = rawget(self, "drawRect"), rawget(self, "drawRectBorder")
+    local w, h = t:getWidth(), t:getHeight()
+    t:setWidth(1)
+    t:setHeight(partInset)
+    self.__sqPart, self.drawRect, self.drawRectBorder = p, sqPartBackground, sqPartBorder
+    local ok, result = pcall(previous, self, ...)
+    self.drawRect, self.drawRectBorder, self.__sqPart = draw, border, nil
+    t:setWidth(w)
+    t:setHeight(h)
+    t:setX(self:getX())
+    t:setY(self:getY())
+    self.__sqItemDrawing120 = nil
+    if not ok then error(result) end
+    return result
+end
+
 local function sqInstall()
     if not sqHasDetails() or not ISToolTipInv then return end
     -- Both options scripts assign INFO.Options. Resolve the group after both finish.
@@ -152,6 +218,13 @@ local function sqInstall()
         if self.__sqItemDrawing120 then return end
         self.__sqItemDrawing120 = true
         self.__xhRenderTick = nil
+        if self.followMouse and not self.contextMenu and type(AWCWF_Tooltip) == "table"
+            and instanceof(self.item, "WeaponPart") and self.tooltip
+            and self.tooltip.setHeight and self.tooltip.setWidth
+            and not (ISContextMenu and ISContextMenu.instance and ISContextMenu.instance.visibleCheck) then
+            self.__sqMeasured = nil
+            return sqPartRender(self, previous, ...)
+        end
         local pass
         if sqArmor(self) then
             sqMeasure(self)
@@ -188,7 +261,7 @@ local function sqInstall()
             return result
         end
     end
-    print("[SuQingMoreItemInfoText_4222] 1.2.1 XingHe tooltip bridge ready")
+    print("[SuQingMoreItemInfoText_4222] 1.2.2 XingHe tooltip bridge ready")
 end
 if Events and Events.OnGameStart and Events.OnGameStart.Add then
     Events.OnGameStart.Add(sqInstall)

@@ -1,5 +1,17 @@
 # 蘇清的批量转移库存刷新优化补丁 / SuQing’s Bulk Transfer Inventory Refresh Optimization Patch
 
+## B42.23.0 · 2026-12-26
+
+Codex_InventoryTransferPerformance_4221 · 1.3.0 · [创意工坊 / Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928)
+
+批量转移的可选 Java 加速支持 PZO 427c0395-dirty，转移规则不变。
+
+Optional Java acceleration supports PZO 427c0395-dirty without changing transfer rules.
+
+单人 / Single-player · ZombieBuddy 2.3.4 · PZO 427c0395-dirty
+
+## 历史说明 / Earlier notes
+
 ## B42.23.0 · 2026-12-23
 
 Codex_InventoryTransferPerformance_4221 · 1.3.0 · [创意工坊 / Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3832223928)

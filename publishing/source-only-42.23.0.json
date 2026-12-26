@@ -18,8 +18,8 @@
       "media/lua/client/pzopt/CodexPZOptCN.lua"
     ],
     "workshop": false,
-    "version": "1.4.7",
-    "external_build": "c6429016-dirty",
+    "version": "1.4.14",
+    "external_build": "427c0395-dirty",
     "translation_only": true
   },
   "Codex_PrimitiveTooltip_4221": {
@@ -57,11 +57,11 @@
       "mod.info"
     ],
     "workshop": false,
-    "version": "1.2.1",
+    "version": "1.2.2",
     "build_tool": "tools/build_more_item_tooltip_4223.py",
     "input_sha256": "4f23f4fbc23adcd6499343da937c74a5e2546b90010fa9e34847f89cdb425555",
     "generated_file": "media/lua/client/ItemInfo.lua",
-    "output_sha256": "affde0b712ebacc9bdc90072c22dce086353e3bf08b6f1186d8498be6b82b2e9"
+    "output_sha256": "af7c79637b233533c1bddb36bff0056ba91f41e66a22556cb3c6528fcc4d1591"
   },
   "SuQingNarcoticsMoodlesCompat_4222": {
     "available_sources": [

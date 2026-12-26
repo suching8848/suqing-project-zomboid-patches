@@ -1,35 +1,40 @@
--- Registries load BEFORE item/recipe scripts. Do not move this into OnGameStart.
+-- Register before item/recipe parsing. A late registration leaves cached null tags in place.
 SuQingRecipeInputGuard = SuQingRecipeInputGuard or {}
 local G = SuQingRecipeInputGuard
-G.VERSION = "1.0.0"
+G.VERSION = "1.1.0"
 G.tagId = "sapphcooking:strawberry"
+G.electronics = { tagId = "newmusic:dismantleelectronic" }
 
-local ok, result = pcall(function()
-    if not ResourceLocation or not ResourceLocation.of or not ItemTag or not ItemTag.get
-        or not ItemTag.register then error("required B42 registry API unavailable") end
-    local tag = ItemTag.get(ResourceLocation.of(G.tagId))
-    if tag then
-        G.registration = "existing"
+local function ensureTag(entry)
+    local ok, result = pcall(function()
+        local location = ResourceLocation.of(entry.tagId)
+        local tag = ItemTag.get(location)
+        if tag then
+            entry.registration = "existing"
+            return tag
+        end
+        -- A duplicate registration can change the mapping before it throws.
+        tag = ItemTag.register(entry.tagId)
+        if not tag or ItemTag.get(location) ~= tag then error("tag lookup failed after registration") end
+        entry.registration = "registered"
         return tag
+    end)
+    if ok then
+        entry.tag, entry.error = result, nil
+        print("[SuQingRecipeInputGuard] " .. entry.registration .. " " .. entry.tagId
+            .. " before item and recipe parsing")
+    else
+        entry.tag, entry.error = nil, tostring(result)
+        entry.registration = "registration-failed"
+        print("[SuQingRecipeInputGuard] ERROR: " .. entry.tagId .. " early registration failed: " .. entry.error)
     end
-    -- Never try to register an existing tag: native duplicate registration can
-    -- mutate registry mappings before reporting its error.
-    tag = ItemTag.register(G.tagId)
-    if not tag then error("strawberry tag registration returned nil") end
-    G.registration = "registered"
-    return tag
-end)
-
-if ok then
-    G.tag = result
-    G.error = nil
-    print("[SuQingRecipeInputGuard] " .. G.registration .. " " .. G.tagId
-        .. " before item and recipe parsing")
-else
-    G.tag = nil
-    G.registration = "registration-failed"
-    G.error = tostring(result)
-    print("[SuQingRecipeInputGuard] ERROR: early registration failed: " .. G.error)
 end
 
+ensureTag(G)
+local mods = getActivatedMods and getActivatedMods()
+if mods and mods:contains("NewMusic") then
+    ensureTag(G.electronics)
+else
+    G.electronics.registration = "skipped"
+end
 return G

@@ -1,9 +1,9 @@
 {
   "app_id": 108600,
   "workshop_id": "3832223928",
-  "version": "2026.12.23-85",
-  "workshop_manifest": "6299692858608102342",
-  "content_tree_sha256": "7a1d70b6a9e2577254b27f03c12e3afe577d4dfe378d0ea1c79d8972f0bba8c2",
+  "version": "2026.12.26-86",
+  "workshop_manifest": "2691814077952048168",
+  "content_tree_sha256": "1f7529102d0f9f71a1a8ee9556e5e7268522dc511b115736ad2001d8876fd0ef",
   "mod_versions": {
     "Codex_AmmoBox_CN_TextFix_4221": "1.2.2",
     "Codex_AttachedGrouping_4221": "1.0.1",
@@ -35,7 +35,7 @@
     "SuQingClothingSlotCompat_4222": "1.5.0",
     "SuQingDryingRackSaveGuard_4222": "0.2.2",
     "SuQingFavouriteRecipeMaterials_4221": "0.1.1-rc.2",
-    "SuQingGFL2MFSParts_4222": "0.1.1",
+    "SuQingGFL2MFSParts_4222": "0.1.2",
     "SuQingIsometricThrowPreview_4222": "0.1.1",
     "SuQingKnoxwaveAudioFix_4222": "0.1.2",
     "SuQingKoroeCapLight_4222": "0.1.0",
@@ -52,7 +52,7 @@
     "SuQingMFSAmmoWeight_4222": "1.0.1",
     "SuQingMFSEnergyBatteryReload_4222": "0.1.0",
     "SuQingMFSFirearmUpgradeWeight_4222": "0.1.0",
-    "SuQingMFSFirearmUpgrade_4221": "0.14.1",
+    "SuQingMFSFirearmUpgrade_4221": "0.14.3",
     "SuQingMFSSingleTrigger_4222": "1.1.0",
     "SuQingMRELegendaryLighter_4222": "0.1.1",
     "SuQingMustangProtectionRepair": "1.0.0",
@@ -63,13 +63,13 @@
     "SuQingProjectIronCN_4221": "1.0.2-rc.5",
     "SuQingProteinTrainingBoost": "1.1.1-rc.5",
     "SuQingREAPWatchCompat_4222": "0.1.0",
-    "SuQingRecipeInputGuard_4221": "1.0.0",
+    "SuQingRecipeInputGuard_4221": "1.1.0",
     "SuQingTailorClothingWeight_4222": "1.2.1",
     "SuQingTailorCorpseCoop_4222": "0.1.2",
     "SuQingTailorTwoDimension_4222": "0.3.1",
     "SuQingTailorVGE_CN_4222": "1.0.1",
     "SuQingTerziMasasiCN_4222": "1.0.1",
-    "SuQingToyFluidTooltip_4223": "1.0.0",
+    "SuQingToyFluidTooltip_4223": "1.0.2",
     "SuQingTrustyAxeConditionGuard_4222": "0.1.0",
     "SuQingUIInteractionFixes": "1.0.9",
     "SuQingVanillaPryUpgrade": "0.1.5",
@@ -81,81 +81,81 @@
     "Codex_TheyKnew_CN_TextFix_4221": "1.0.2",
     "Codex_TrueMusic_Headphones_4221": "1.0.0"
   },
-  "content_bytes": 3564078,
+  "content_bytes": 3575623,
   "content_file_count": 869,
-  "verified_at_bjt": "2026-12-23 01:14:14",
-  "published_at_bjt": "2026-12-23T01:12:12+08:00",
+  "verified_at_bjt": "2026-12-26 12:38:09",
+  "published_at_bjt": "2026-12-26T12:37:32+08:00",
   "anonymous_download_matches": true,
   "in_game_tested": false,
-  "previous_workshop_manifest": "1157392328002471499",
+  "previous_workshop_manifest": "6299692858608102342",
   "changed_mod_ids": [
-    "SuQingUIInteractionFixes",
-    "SuQingLuckyStrikeMenuFix_4221",
-    "SuQingCleanUIContainerDrag_4222",
-    "Codex_InventoryTransferPerformance_4221",
-    "SuQingDryingRackSaveGuard_4222",
     "SuQingMFSFirearmUpgrade_4221",
-    "SuQingViewpointAimEnhancement_4222",
-    "SuQingViewpointSimulation_4222"
+    "SuQingGFL2MFSParts_4222",
+    "SuQingRecipeInputGuard_4221",
+    "SuQingToyFluidTooltip_4223",
+    "Codex_InventoryTransferPerformance_4221",
+    "SuQingDryingRackSaveGuard_4222"
   ],
   "changed_files": [
     "mods/InventoryTransferPerformance_4221_Local/42.23/media/java/client/SuQingInventoryTransfer.jar",
-    "mods/InventoryTransferPerformance_4221_Local/42.23/media/lua/client/Codex_InventoryTransferPerformance.lua",
     "mods/InventoryTransferPerformance_4221_Local/42.23/mod.info",
-    "mods/SuQingCleanUIContainerDrag_4222/42.23/media/lua/client/SuQing_CleanUIContainerDrag.lua",
-    "mods/SuQingCleanUIContainerDrag_4222/42.23/mod.info",
     "mods/SuQingDryingRackSaveGuard_4222/42.23/media/java/client/SuQingDryingRackSaveGuard.jar",
     "mods/SuQingDryingRackSaveGuard_4222/42.23/mod.info",
-    "mods/SuQingLuckyStrikeMenuFix_4221/42.23/media/lua/client/SuQing_LuckyStrikeMenuFix.lua",
-    "mods/SuQingLuckyStrikeMenuFix_4221/42.23/mod.info",
+    "mods/SuQingGFL2MFSParts_4222/42.23/media/lua/shared/SuQingGFL2MFSParts/Parts.lua",
+    "mods/SuQingGFL2MFSParts_4222/42.23/mod.info",
     "mods/SuQingMFSFirearmUpgrade_4221/42.23/media/java/client/SuQingUpgradeRefresh.jar",
-    "mods/SuQingUIInteractionFixes/42.23/media/lua/client/SuQing_ProximitySelectionFix.lua",
-    "mods/SuQingUIInteractionFixes/42.23/mod.info",
-    "mods/SuQingViewpointAimEnhancement_4222/42.23/media/java/client/SuQingViewpointAimEnhancement.jar",
-    "mods/SuQingViewpointSimulation_4222/42.23/media/java/client/SuQingViewpointSimulation.jar"
+    "mods/SuQingMFSFirearmUpgrade_4221/42.23/media/lua/client/SuQingUpgradeRefresh.lua",
+    "mods/SuQingMFSFirearmUpgrade_4221/42.23/media/lua/shared/SuQingMFSFirearmUpgrade/Core.lua",
+    "mods/SuQingMFSFirearmUpgrade_4221/42.23/mod.info",
+    "mods/SuQingRecipeInputGuard_4221/42.23/media/lua/client/SuQingRecipeInputGuard.lua",
+    "mods/SuQingRecipeInputGuard_4221/42.23/media/registries.lua",
+    "mods/SuQingRecipeInputGuard_4221/42.23/mod.info",
+    "mods/SuQingToyFluidTooltip_4223/42.23/media/lua/client/SuQingToyFluidTooltip.lua",
+    "mods/SuQingToyFluidTooltip_4223/42.23/media/lua/shared/Translate/CN/Mod.json",
+    "mods/SuQingToyFluidTooltip_4223/42.23/media/lua/shared/Translate/EN/Mod.json",
+    "mods/SuQingToyFluidTooltip_4223/42.23/mod.info"
   ],
   "added_mod_ids": [],
-  "workshop_description_sha256": "1a1941cf4671d8786f6cf3ce34c24fb9dc61c72ef840419d9f2a56f074adb15d",
+  "workshop_description_sha256": "8662b95d6b91a7f30513687427a02cd0986dd02618f47e9e87d3312c249169d6",
   "offline_tests": {
     "lua_compilation": true,
-    "json_parsing": true
+    "json_parsing": true,
+    "mfs": "PASS: 5 Lua files, 7 suites incl. legacy + Java GFL2 refresh + 5 guard scenarios, 69 CN/EN keys",
+    "tooltip_rebuild": true,
+    "lua": 258,
+    "json": 312,
+    "jar": 16,
+    "files": 869
   },
   "java": {
-    "Codex_InventoryTransferPerformance_4221": {
-      "jar_sha256": "968e682658110b69317d1e2923b412a85f39fdefaf874f0cbe89bd974ca2b735",
+    "SuQingMFSFirearmUpgrade_4221": {
+      "jar_sha256": "9424246e3dac8250bc067d36ffa19275f71ee7bbee72fd9e8ca04b358b98f844",
       "reproduced_classes": 3,
       "updated_classes": [
-        "suqingtransfer/Main$World.class",
+        "suqingupgraderefresh/BalanceExit.class",
+        "suqingupgraderefresh/Main$World.class",
+        "suqingupgraderefresh/Main.class"
+      ],
+      "gfl2_088_sha256": "f3fc80e5156e913b3a2a690a0dced07668773722daada11a4da6eba237b8d598"
+    },
+    "Codex_InventoryTransferPerformance_4221": {
+      "jar_sha256": "66168a019afc9f3dcf354cb066c88f7ae90244203038449f066f71e4e7ba580d",
+      "reproduced_classes": 3,
+      "updated_classes": [
         "suqingtransfer/Main.class"
       ]
     },
     "SuQingDryingRackSaveGuard_4222": {
-      "jar_sha256": "a4b9d2018aa93ed51d13eef03290d22a926beafa4c8b671bea07753f0f64481b",
+      "jar_sha256": "adc248593bb4e877407c8dc39ad8b3bdbb7efaabe4df1abf7daec826b2379f91",
       "reproduced_classes": 19,
       "updated_classes": [
         "suqingdryingrack/Compatibility.class"
       ]
-    },
-    "SuQingMFSFirearmUpgrade_4221": {
-      "jar_sha256": "a4a4cc0f1efd214b545105edea6fd7cd27011616b5141b640e43abbff12de314",
-      "reproduced_classes": 2,
-      "updated_classes": [
-        "suqingupgraderefresh/Main.class"
-      ]
-    },
-    "SuQingViewpointAimEnhancement_4222": {
-      "jar_sha256": "e19485fcf549cf3e0d35b5327c7b0451785df9f251f61f14994b46609d14d171",
-      "reproduced_classes": 10,
-      "updated_classes": [
-        "suqingviewpointaim/Main.class"
-      ]
-    },
-    "SuQingViewpointSimulation_4222": {
-      "jar_sha256": "5212c5e73568439b36808e429bfb210184449c1cee37a93de885097aa5cab2e8",
-      "reproduced_classes": 4,
-      "updated_classes": [
-        "suqingviewpointsimulation/Main.class"
-      ]
     }
+  },
+  "sandbox_changes": {
+    "added": 0,
+    "removed": 0,
+    "default_changed": 0
   }
 }
